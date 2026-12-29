@@ -27,11 +27,10 @@ const schema = {
   typ="WebPage"
   titel="Hilfe und häufige Fragen zu Stellplatz, Garage und Lagerraum"
   beschreibung="Antworten auf häufige Fragen zu Kosten, Kaution, Kündigung und Mietvertrag beim privaten Mieten und Vermieten von Stellplatz, Garage und Lagerraum."
-  kicker="Hilfe & Kontakt"
   einleitung="Antworten auf die häufigsten Fragen. Wenn etwas offen bleibt, schreiben Sie uns einfach."
   verwandt={['soFunktionierts', 'preise', 'sicherheit']}
 >
-  <Fragment slot="h1">Wie können wir <span class="markiert">helfen</span>?</Fragment>
+  <Fragment slot="h1">Wie können wir helfen?</Fragment>
   <script type="application/ld+json" set:html={jsonLd(schema)} />
 
   <section class="abschnitt">
@@ -63,6 +62,7 @@ const schema = {
         <p class="einleitung">Ihr persönlicher Ansprechpartner hilft gern weiter.</p>
       </div>
       <KontaktKarten />
+      <a class="btn btn-dunkel" href="/kontakt/#nachricht">Nachricht schreiben</a>
     </div>
   </section>
 </Ratgeber>

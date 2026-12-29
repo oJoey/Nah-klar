@@ -1,13 +1,14 @@
 ---
 import Basis from '../../layouts/Basis.astro';
-import { site, betreiber, betreiberAnschrift, emailHref } from '../../config/site';
+import { site, betreiberAnschrift } from '../../config/site';
+import { anbieterVollstaendig as fertig } from '../../lib/startklar';
+import Anbieter from '../../components/Anbieter.astro';
 import { zahlung } from '../../config/zahlung';
 import { aktionsEnde } from '../../lib/texte';
 // ENTWURF zur anwaltlichen Prüfung. Gilt für die Phase OHNE Stripe (zahlungLive: false).
 // Vor zahlungLive: true müssen die Punkte aus docs/stripe-connect.md (Checkliste AGB) eingearbeitet werden.
 // Offene Fragen: docs/rechtstexte-pruefung.md
 if (site.zahlungLive) console.warn('AGB: zahlungLive ist an, die AGB beschreiben aber noch die Zahlung ohne Stripe.');
-const fertig = !betreiber.name.includes('[');
 const prozent = `${Math.round(zahlung.servicegebuehr * 100)} %`;
 const v = site.vermittlungsgebuehr;
 const aktionBis = aktionsEnde.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' });
@@ -20,6 +21,7 @@ const stand = 'November 2026';
     <div class="wrap rechtstext">
       <h1>Allgemeine Geschäftsbedingungen</h1>
       <p class="einleitung">Für Mieter und Vermieter von Stellplätzen, Garagen und Lagerflächen bei {site.name}.</p>
+      {!fertig && <Anbieter />}
 
       <ol class="inhaltsverzeichnis">
         <li><a href="#p1">Geltungsbereich und Anbieter</a></li>
@@ -37,18 +39,18 @@ const stand = 'November 2026';
       </ol>
 
       <h2 id="p1">§ 1 Geltungsbereich und Anbieter</h2>
-      <p>(1) Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Leistungen, die {betreiberAnschrift} (nachfolgend „wir“) unter dem Namen {site.name} erbringt.</p>
+      <p>(1) Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Leistungen, {fertig ? `die ${betreiberAnschrift}` : 'die der im Impressum genannte Betreiber'} (nachfolgend „wir“) unter dem Namen {site.name} erbringt.</p>
       <p>(2) Nutzer sind Personen, die einen Platz suchen (nachfolgend „Mieter“), und Personen, die einen Platz zur Miete anbieten (nachfolgend „Vermieter“). Das Angebot richtet sich an Privatpersonen mit Wohnsitz oder Fläche in {site.region}.</p>
       <p>(3) Abweichende Bedingungen der Nutzer gelten nicht, es sei denn, wir stimmen ihnen ausdrücklich in Textform zu.</p>
 
       <h2 id="p2">§ 2 Unsere Leistungen</h2>
       <p>(1) Wir bringen Mieter und Vermieter von Stellplätzen, Garagen, Hallen, Scheunen und Lagerräumen zusammen. Dazu prüfen wir die Angaben und Fotos angebotener Flächen, schlagen passende Flächen bzw. Interessenten vor, stimmen Besichtigungstermine ab und stellen einen Mustermietvertrag zur Verfügung.</p>
-      <p>(2) Während eines Mietverhältnisses, das über uns zustande gekommen ist, stehen wir beiden Seiten als Ansprechpartner per WhatsApp und E-Mail zur Verfügung, erinnern bei Bedarf an offene Zahlungen, stellen Vorlagen (z. B. für Übergabeprotokoll und Kündigung) bereit und suchen nach dem Ende eines Mietverhältnisses auf Wunsch kostenlos einen neuen Mieter bzw. Platz.</p>
+      <p>(2) Während eines Mietverhältnisses, das über uns zustande gekommen ist, stehen wir beiden Seiten als Ansprechpartner zur Verfügung, erinnern bei Bedarf an offene Zahlungen, stellen Vorlagen (z. B. für Übergabeprotokoll und Kündigung) bereit und suchen nach dem Ende eines Mietverhältnisses auf Wunsch kostenlos einen neuen Mieter bzw. Platz.</p>
       <p>(3) Wir sind nicht Partei des Mietvertrags. Für die Erfüllung des Mietvertrags, insbesondere für den Zustand der Fläche, die Zahlung der Miete und die Rückzahlung der Kaution, sind ausschließlich Mieter und Vermieter verantwortlich.</p>
       <p>(4) Einen Erfolg, also den Abschluss eines Mietvertrags, schulden wir nicht. Wir erbringen keine Rechts-, Steuer- oder Versicherungsberatung.</p>
 
       <h2 id="p3">§ 3 Suchauftrag und Platz anbieten</h2>
-      <p>(1) Der Suchauftrag und das Anbieten eines Platzes über unsere Formulare sind kostenlos und unverbindlich. Mit dem Absenden kommt ein unentgeltlicher Nutzungsvertrag zustande. Beide Seiten können ihn jederzeit ohne Frist beenden, etwa über das Formular <a href="/daten-loeschen/">Daten löschen</a> oder per E-Mail.</p>
+      <p>(1) Der Suchauftrag und das Anbieten eines Platzes über unsere Formulare sind kostenlos und unverbindlich. Durch den Suchauftrag entsteht keine Zahlungspflicht. Mit dem Absenden kommt ein unentgeltlicher Nutzungsvertrag zustande. Beide Seiten können ihn jederzeit ohne Frist beenden, etwa über das Formular <a href="/daten-loeschen/">Daten löschen</a> oder per E-Mail.</p>
       <p>(2) Nutzer sichern zu, dass ihre Angaben wahr und vollständig sind, und teilen uns Änderungen unverzüglich mit, insbesondere wenn ein Platz nicht mehr frei ist oder nicht mehr gesucht wird.</p>
       <p>(3) Wir können Suchaufträge und Angebote ohne Angabe von Gründen ablehnen, etwa wenn eine Fläche nicht geeignet erscheint oder Angaben unplausibel sind.</p>
 
@@ -60,7 +62,7 @@ const stand = 'November 2026';
 
       <h2 id="p5">§ 5 Mietvertrag</h2>
       <p>(1) Der Mietvertrag kommt ausschließlich zwischen Mieter und Vermieter zustande. Wir stellen dafür einen Mustervertrag bereit. Die Parteien können ihn anpassen und sind für seinen Inhalt selbst verantwortlich.</p>
-      <p>(2) Im Mustervertrag vorgesehen sind insbesondere eine Kaution in Höhe einer Monatsmiete, mindestens {zahlung.kautionMinEuro} €, die direkt an den Vermieter gezahlt wird, eine Kündigungsfrist von {frist} sowie ein Übergabeprotokoll mit Fotos bei Ein- und Auszug.</p>
+      <p>(2) Im Mustervertrag vorgesehen sind insbesondere eine Kaution in Höhe einer Monatsmiete, mindestens {zahlung.kautionMinEuro} €, die direkt an den Vermieter gezahlt und von ihm innerhalb von {zahlung.kautionRueckzahlungWochen} Wochen nach dem Auszug abzüglich belegter Schäden zurückgezahlt wird, eine Kündigungsfrist von {frist} sowie ein Übergabeprotokoll mit Fotos bei Ein- und Auszug.</p>
       <p>(3) Die Miete zahlt der Mieter direkt an den Vermieter. Wir nehmen weder Miete noch Kaution entgegen.</p>
 
       <h2 id="p6">§ 6 Entgelte für Mieter</h2>
@@ -72,7 +74,7 @@ const stand = 'November 2026';
         </>
       )}
       {site.servicegebuehrManuell && (
-        <p>({v.aktiv ? (site.startaktion.aktiv ? 4 : 3) : 1}) <strong>Servicegebühr:</strong> Für Vertragsvorlage, Abwicklung und Betreuung nach § 2 Abs. 1 und 2 zahlt der Mieter für die Dauer des Mietverhältnisses eine monatliche Servicegebühr von {prozent} der im Mietvertrag vereinbarten Monatsmiete (ohne Kaution). Wir nennen dem Mieter stets den Gesamtpreis pro Monat (Miete und Servicegebühr) und schlüsseln ihn vor Abschluss des Mietvertrags in Textform auf: Miete, Servicegebühr, Gesamtpreis, Abschlussgebühr und Kaution. Für angefangene Monate am Beginn und Ende des Mietverhältnisses wird die Servicegebühr anteilig nach Tagen berechnet.</p>
+        <p>({v.aktiv ? (site.startaktion.aktiv ? 4 : 3) : 1}) <strong>Servicegebühr:</strong> Für Vertragsvorlage, Organisation und Betreuung nach § 2 Abs. 1 und 2 zahlt der Mieter für die Dauer des Mietverhältnisses eine monatliche Servicegebühr von {prozent} der im Mietvertrag vereinbarten Monatsmiete (ohne Kaution). Wir nennen dem Mieter stets den Gesamtpreis pro Monat (Miete und Servicegebühr) und schlüsseln ihn vor Abschluss des Mietvertrags in Textform auf: Miete, Servicegebühr, Gesamtpreis, Abschlussgebühr und Kaution. Für angefangene Monate am Beginn und Ende des Mietverhältnisses wird die Servicegebühr anteilig nach Tagen berechnet.</p>
       )}
       <p>Alle Beträge sind Endpreise.{kleinunternehmer}</p>
 
@@ -103,7 +105,7 @@ const stand = 'November 2026';
       <p>Verbraucher haben bei entgeltlichen Verträgen, die ausschließlich über Fernkommunikationsmittel geschlossen werden, ein Widerrufsrecht. Das betrifft Mieter mit Blick auf Abschlussgebühr und Servicegebühr.</p>
       <h3>Widerrufsrecht</h3>
       <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
-      <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns ({betreiberAnschrift}, E-Mail: {site.email}) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+      <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns {fertig ? `(${betreiberAnschrift}, E-Mail: ${site.email})` : '(Anschrift und E-Mail-Adresse siehe Impressum)'} mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
       <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
       <h3>Folgen des Widerrufs</h3>
       <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
@@ -111,7 +113,7 @@ const stand = 'November 2026';
       <h3>Muster-Widerrufsformular</h3>
       <p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
       <ul>
-        <li>An {betreiberAnschrift}, E-Mail: {site.email}</li>
+        <li>An {fertig ? `${betreiberAnschrift}, E-Mail: ${site.email}` : '(Anschrift und E-Mail-Adresse siehe Impressum)'}</li>
         <li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung (*)</li>
         <li>Bestellt am (*)</li>
         <li>Name des/der Verbraucher(s)</li>
@@ -121,7 +123,7 @@ const stand = 'November 2026';
       </ul>
       <p>(*) Unzutreffendes streichen.</p>
 
-      <p class="stand">Stand: {stand} · Fragen zu den AGB? <a href={emailHref}>{site.email}</a></p>
+      <p class="stand">Stand: {stand} · Fragen zu den AGB? <a href="/kontakt/#nachricht">Schreiben Sie uns</a></p>
     </div>
   </section>
 </Basis>

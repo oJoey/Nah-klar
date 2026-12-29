@@ -20,7 +20,7 @@ const gruppen = [
   {gruppen.map((g) => (
     <div id={`ablauf-${g.id}`} role={umschaltbar ? 'tabpanel' : undefined} aria-labelledby={umschaltbar ? `tab-${g.id}` : undefined}>
       {umschaltbar && <h3 class="schritte-gruppe">{g.titel}</h3>}
-      <ol class="schritt-liste">
+      <ol class="ablauf-liste">
         {g.schritte!.map((s) => <li><h3>{s.titel}</h3><p>{s.text}</p></li>)}
       </ol>
       {g.id === 'vermieter' && !umschaltbar && <p class="kostenlos">Für Vermieter immer kostenlos</p>}
@@ -55,24 +55,15 @@ const gruppen = [
 <style>
 .schritte { text-align: left; }
   .umschalter {
-    display: flex; width: fit-content; margin: 0 auto 2.5rem; padding: 0.25rem;
-    background: rgb(31 42 18 / 0.07); border-radius: 999px;
+    display: flex; gap: 0.25rem; width: fit-content; margin: 0 0 2.5rem; padding: 0.25rem;
+    border: 1px solid var(--linie); border-radius: var(--r-knopf); background: var(--hintergrund);
   }
   .umschalter button {
-    min-height: 3rem; padding: 0.5rem 1.5rem; border: 0; border-radius: 999px;
+    min-height: 2.75rem; padding: 0.4rem 1.25rem; border: 0; border-radius: 8px;
     font: inherit; font-weight: 600; background: transparent; color: var(--text); cursor: pointer;
-    transition: background-color 200ms ease, box-shadow 200ms ease;
+    transition: background-color 150ms ease, color 150ms ease;
   }
-  .umschalter button[aria-selected='true'] { background: var(--hintergrund); color: var(--ueberschrift); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 4px 10px rgb(0 0 0 / 0.06); }
-  .schritt-liste { list-style: none; counter-reset: schritt; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-  .abschnitt-grau .schritt-liste li { background: var(--hintergrund); border-color: transparent; box-shadow: var(--schatten); }
-  .schritt-liste li { counter-increment: schritt; background: var(--hintergrund); border: 1px solid var(--linie); border-radius: var(--r-gross); padding: 1.75rem; }
-  .schritt-liste li::before {
-    content: counter(schritt); display: block; margin-bottom: 0.75rem;
-    font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--salbei-text);
-    font-variant-numeric: tabular-nums;
-  }
-  .schritt-liste p { margin: 0; color: var(--text); }
+  .umschalter button[aria-selected='true'] { background: var(--anker); color: var(--hintergrund); }
   .schritte-gruppe { margin-top: 1.5rem; }
   [role='tabpanel'] > .kostenlos { text-align: center; }
 </style>

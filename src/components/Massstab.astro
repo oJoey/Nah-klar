@@ -1,0 +1,97 @@
+---
+// Fahrzeuge im gemeinsamen Maßstab auf einem Meterband, daneben die Richtwerte der passenden Größenklasse.
+// Zeichnung: 100 Einheiten = 1 m. Preise aus src/data/richtwerte.json.
+import richtwerte from '../data/richtwerte.json';
+import { texte } from '../lib/texte';
+const METER = 9;
+const preis = (art: string, klasse: string) => {
+  const w = (richtwerte.arten.find((a) => a.wert === art)?.preise as Record<string, number[] | null> | undefined)?.[klasse];
+  return w ? `${w[0]} bis ${w[1]} €` : null;
+};
+const zeilen = [
+  { id: 'auto', titel: 'Auto, Motorrad, kleiner Anhänger', laenge: 4.5, hoehe: 1.6, klasse: '5' },
+  { id: 'wohnwagen', titel: 'Wohnwagen, Camper', laenge: 6.8, hoehe: 2.7, klasse: '7' },
+  { id: 'wohnmobil', titel: 'Großes Wohnmobil, Boot auf Trailer', laenge: 8.4, hoehe: 3.1, klasse: '9' },
+];
+const plaetze = [
+  { art: 'stellplatz-frei', titel: 'Im Freien' },
+  { art: 'stellplatz-ueberdacht', titel: 'Überdacht' },
+  { art: 'halle-scheune', titel: 'Halle, Scheune' },
+];
+const m = (n: number) => `${n.toLocaleString('de-DE', { minimumFractionDigits: 1 })} m`;
+const lager = richtwerte.arten.find((a) => a.proQm)!;
+---
+<div class="massstab">
+  <ul>
+    {zeilen.map((z) => (
+      <li>
+        <div class="bild" aria-hidden="true">
+          <svg viewBox={`0 0 ${METER * 100} ${z.hoehe * 100 + 10}`} style={`--h:${z.hoehe * 100 + 10}`}>
+            {z.id === 'auto' && (
+              <g>
+                <path class="k" d="M8 118 C6 96 14 84 40 80 L112 72 C150 34 176 22 226 22 L282 22 C326 24 350 42 378 72 L420 82 C440 88 446 100 444 120 L440 128 L12 128 Z" />
+                <path class="g" d="M132 72 C158 44 180 36 216 36 L222 36 L222 72 Z M236 36 L280 36 C310 37 330 50 350 72 L236 72 Z" />
+                <circle class="r" cx="94" cy="128" r="32" /><circle class="n" cx="94" cy="128" r="14" />
+                <circle class="r" cx="354" cy="128" r="32" /><circle class="n" cx="354" cy="128" r="14" />
+              </g>
+            )}
+            {z.id === 'wohnwagen' && (
+              <g>
+                <path class="d" d="M4 222 L128 214 M24 222 L24 262" />
+                <path class="k" d="M124 226 L112 92 C112 40 136 18 190 18 L632 18 C664 18 676 36 676 66 L676 226 Z" />
+                <path class="s" d="M122 150 L673 150 L673 170 L123 170 Z" />
+                <rect class="g" x="146" y="60" width="120" height="66" rx="12" /><rect class="g" x="300" y="60" width="90" height="66" rx="12" /><rect class="g" x="540" y="60" width="104" height="66" rx="12" />
+                <path class="l" d="M426 224 L426 52 Q426 44 434 44 L498 44 Q506 44 506 52 L506 224" />
+                <circle class="r" cx="350" cy="232" r="33" /><circle class="n" cx="350" cy="232" r="14" />
+              </g>
+            )}
+            {z.id === 'wohnmobil' && (
+              <g>
+                <path class="k" d="M8 236 C6 196 18 180 60 168 L112 154 C124 92 116 78 98 62 C92 40 112 20 152 18 L804 18 C828 18 838 30 838 54 L838 266 L10 266 Z" />
+                <path class="s" d="M526 186 L835 186 L835 208 L526 208 Z" />
+                <path class="g" d="M96 158 L128 104 L196 104 L196 158 Z" />
+                <rect class="g" x="262" y="78" width="130" height="68" rx="12" /><rect class="g" x="570" y="78" width="100" height="68" rx="12" /><rect class="g" x="706" y="78" width="100" height="68" rx="12" />
+                <path class="l" d="M214 264 L214 100 M438 264 L438 72 Q438 64 446 64 L514 64 Q522 64 522 72 L522 264" />
+                <circle class="r" cx="120" cy="272" r="36" /><circle class="n" cx="120" cy="272" r="15" />
+                <circle class="r" cx="640" cy="272" r="36" /><circle class="n" cx="640" cy="272" r="15" />
+              </g>
+            )}
+          </svg>
+          <p class="mass" style={`width:${(z.laenge / METER) * 100}%`}>{m(z.laenge)}</p>
+        </div>
+        <div class="daten">
+          <h3>{z.titel}</h3>
+          <dl>
+            {plaetze.map((p) => preis(p.art, z.klasse) && <div><dt>{p.titel}</dt><dd>{preis(p.art, z.klasse)}</dd></div>)}
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="fuss-notiz">
+    Monatsmiete als Richtwert für den {richtwerte.region}, überwiegend geschätzt. Lagerraum: {lager.proQm![0]} bis {lager.proQm![1]} € pro m².
+    {texte.servicegebuehr && <> Ohne die Servicegebühr von {texte.prozent}. Im Vorschlag steht der Gesamtpreis.</>}
+  </p>
+</div>
+<style>
+  .massstab ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie); }
+  .massstab li { display: grid; gap: 1.25rem; padding-block: 1.75rem; border-bottom: 1px solid var(--linie); }
+  @media (min-width: 48rem) { .massstab li { grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; } }
+  /* Meterband im Hintergrund: ein Strich je Meter, in allen Zeilen gleich */
+  .bild { background: repeating-linear-gradient(90deg, var(--linie) 0 1px, transparent 1px calc(100% / 9)); }
+  .bild svg { display: block; width: 100%; height: auto; }
+  .mass { margin-top: 0.6rem; }
+  .k { fill: var(--hintergrund); stroke: var(--ueberschrift); stroke-width: 5; stroke-linejoin: round; }
+  .g { fill: #cfe0d6; stroke: var(--ueberschrift); stroke-width: 4; stroke-linejoin: round; }
+  .s { fill: var(--anker); }
+  .l, .d { fill: none; stroke: var(--ueberschrift); stroke-width: 4; stroke-linecap: round; }
+  .d { stroke-width: 8; }
+  .r { fill: var(--ueberschrift); }
+  .n { fill: var(--sekundaer); }
+  h3 { margin-bottom: 0.5rem; }
+  dl { margin: 0; }
+  dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.35rem; }
+  dt { color: var(--text-leise); }
+  dd { margin: 0; font-weight: 600; color: var(--ueberschrift); font-variant-numeric: tabular-nums; }
+  .fuss-notiz { margin: 1.25rem 0 0; max-width: 46rem; font-size: 0.9375rem; color: var(--text-leise); }
+</style>

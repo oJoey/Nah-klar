@@ -2,17 +2,18 @@
 import Basis from '../../layouts/Basis.astro';
 import FlaecheMelden from '../../components/FlaecheMelden.astro';
 import FormSkript from '../../components/FormSkript.astro';
-import { site, whatsappLink, emailHref } from '../../config/site';
+import { site } from '../../config/site';
+import { kontaktHtml } from '../../lib/kontakt';
 ---
 <Basis
-  titel="Platz anbieten: Garage, Stellplatz, Scheune oder Lagerraum vermieten"
+  titel="Platz anbieten und vermieten"
   beschreibung="Bieten Sie Ihren freien Platz in Baden-Württemberg an. Für Vermieter immer kostenlos: Sie bestimmen den Preis, wir melden uns mit passenden Mietern."
   brotkruemel={[{ name: 'Vermieten', pfad: '/vermieten/' }, { name: 'Platz anbieten', pfad: '/platz-anbieten/' }]}
 >
   <section class="abschnitt abschnitt-grau formular-seite">
     <div class="wrap schmal">
       <h1>Platz anbieten</h1>
-      <p class="einleitung">Wenige kurze Schritte. Wir prüfen Fotos und Angaben und melden uns persönlich, {site.antwortzeit}. Fragen? Schreiben Sie uns per <a href={whatsappLink} rel="noopener">WhatsApp</a> oder <a href={emailHref}>E-Mail</a>.</p>
+      <p class="einleitung">Wenige kurze Schritte. Wir gehen Fotos und Angaben durch und melden uns persönlich, {site.antwortzeit}. Fragen? Schreiben Sie uns <Fragment set:html={kontaktHtml} />.</p>
       <FlaecheMelden />
     </div>
   </section>

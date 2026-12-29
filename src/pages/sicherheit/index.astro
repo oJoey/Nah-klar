@@ -9,10 +9,10 @@ import type { IconName } from '../../lib/icons';
 
 // Nur aufführen, was wirklich gemacht wird. Mieterprüfung hängt am Schalter in site.ts.
 const punkte: { icon: IconName; titel: string; text: string }[] = [
-  { icon: 'schild', titel: 'Jede Fläche von Hand geprüft', text: 'Wir prüfen Fotos und Angaben jeder Fläche, bevor wir sie vorschlagen, und fragen nach, wenn etwas unklar ist.' },
+  { icon: 'schild', titel: 'Angaben jeder Fläche durchgesehen', text: 'Bevor wir eine Fläche vorschlagen, gehen wir Fotos und Angaben durch und fragen nach, wenn etwas fehlt. Vor Ort sind wir nicht. Sehen Sie sich den Platz deshalb vor der Unterschrift selbst an.' },
   { icon: 'vertrag', titel: 'Schriftlicher Mustervertrag', text: 'Miete, Kaution, Kündigung, Zufahrt und Hausregeln sind schriftlich geregelt, für beide Seiten nachlesbar.' },
-  { icon: 'euro', titel: 'Kaution verpflichtend', text: `Eine Monatsmiete, mindestens ${zahlung.kautionMinEuro} €, direkt an den Vermieter. Zurück innerhalb von ${zahlung.kautionRueckzahlungWochen} Wochen nach dem Auszug, abzüglich belegter Schäden.` },
-  { icon: 'kamera', titel: 'Fotos bei Ein- und Auszug', text: 'Der Zustand wird bei Übergabe und Rückgabe mit Fotos festgehalten. So gibt es später keinen Streit über Schäden.' },
+  { icon: 'euro', titel: 'Kaution im Mustervertrag geregelt', text: `Eine Monatsmiete, mindestens ${zahlung.kautionMinEuro} €, direkt an den Vermieter. Der Vermieter zahlt sie laut Mustervertrag innerhalb von ${zahlung.kautionRueckzahlungWochen} Wochen nach dem Auszug zurück, abzüglich belegter Schäden.` },
+  { icon: 'kamera', titel: 'Fotos bei Ein- und Auszug', text: 'Der Zustand wird bei Übergabe und Rückgabe mit Fotos festgehalten. Das hilft, wenn später etwas unklar ist.' },
   { icon: 'ort', titel: 'Adresse geschützt', text: 'Interessenten erfahren zuerst nur den Ortsteil. Die genaue Adresse gibt es erst, wenn eine Besichtigung vereinbart ist.' },
   { icon: 'person', titel: site.mieterPruefung ? 'Geprüfte Mieter' : 'Sie entscheiden, wer einzieht', text: site.mieterPruefung
       ? 'Vor der Besichtigung prüfen wir jeden Mieter: Ausweis, bei Fahrzeugen auch Fahrzeugschein und Nachweis der Kfz-Versicherung.'
@@ -25,14 +25,13 @@ const punkte: { icon: IconName; titel: string; text: string }[] = [
   seite="sicherheit"
   eltern={null}
   typ="WebPage"
-  titel="Sicherheit beim privaten Mieten und Vermieten von Stellplätzen"
-  beschreibung="Geprüfte Flächen, Mustervertrag, Kaution, Fotos bei Ein- und Auszug und geschützte Adresse: So sorgen wir für Sicherheit beim privaten Mieten und Vermieten von Stellplatz, Garage und Lagerraum."
-  kicker="Sicherheit"
+  titel="Stellplatz privat mieten: So ist es sicher"
+  beschreibung="Durchgesehene Angaben, Mustervertrag, Kaution, Fotos bei Ein- und Auszug: So mieten und vermieten Sie Stellplatz, Garage und Lagerraum sicherer."
   einleitung="Wer seinen Hof oder seine Garage an Fremde vermietet, will sich darauf verlassen können. Wer sein Wohnmobil abstellt, auch. Das tun wir dafür."
   verwandt={['soFunktionierts', 'preise', 'hilfe']}
   fuer="vermieter"
 >
-  <Fragment slot="h1">Sicher mieten, <span class="markiert">sicher</span> vermieten</Fragment>
+  <Fragment slot="h1">Sicher mieten, sicher vermieten</Fragment>
 
   <section class="abschnitt">
     <div class="wrap">

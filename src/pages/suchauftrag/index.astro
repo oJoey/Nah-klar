@@ -5,14 +5,14 @@ import FormSkript from '../../components/FormSkript.astro';
 import { link } from '../../config/seiten';
 ---
 <Basis
-  titel="Suchauftrag anlegen: Stellplatz, Garage oder Lagerraum"
-  beschreibung="Suchauftrag für Stellplatz, Garage, Winterplatz oder Lagerraum in Baden-Württemberg. Der Suchauftrag ist kostenlos und unverbindlich, keine Werbemails, jederzeit löschbar."
+  titel="Suchauftrag für Stellplatz oder Garage"
+  beschreibung="Suchauftrag für Stellplatz, Garage, Winterplatz oder Lagerraum in Baden-Württemberg. Kostenlos, unverbindlich und jederzeit löschbar."
   brotkruemel={[{ name: 'Mieten', pfad: '/mieten/' }, { name: 'Suchauftrag', pfad: '/suchauftrag/' }]}
 >
   <section class="abschnitt abschnitt-grau formular-seite">
     <div class="wrap schmal">
       <h1>Suchauftrag anlegen</h1>
-      <p class="einleitung">In einer Minute, ohne Konto. Wir melden uns mit passenden Plätzen, mit Fotos, Preis und Ortsteil.</p>
+      <p class="einleitung">In wenigen Minuten, ohne Konto. Wir melden uns mit passenden Plätzen, mit Fotos, Preis und Ortsteil.</p>
       <SuchauftragFormular />
       <p class="mt">Sie möchten selbst Platz vermieten? <a href={link('platzAnbieten')}>Platz anbieten</a>, für Vermieter kostenlos.</p>
     </div>
@@ -22,5 +22,6 @@ import { link } from '../../config/seiten';
 <style>
   .formular-seite { padding-top: clamp(1.5rem, 5vw, 3.5rem); }
   .formular-seite h1 { font-size: clamp(2.1rem, 6vw, 3.25rem); }
+  .formular-seite .einleitung { margin-bottom: 2rem; }
   .schmal { max-width: 46rem; }
 </style>

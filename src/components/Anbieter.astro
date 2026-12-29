@@ -1,0 +1,18 @@
+---
+// Name und Anschrift des Betreibers. Solange Angaben in site.ts fehlen, erscheint ein ehrlicher Hinweis statt Platzhaltern.
+import { site, betreiber, emailHref, whatsappLink } from '../config/site';
+import { anbieterVollstaendig } from '../lib/startklar';
+interface Props { mitMail?: boolean }
+const { mitMail = false } = Astro.props;
+const zeilen = [betreiber.name, betreiber.zusatz, betreiber.strasse, betreiber.plzOrt, 'Deutschland'].filter((z) => z && !z.includes('['));
+---
+{anbieterVollstaendig ? (
+  <address>
+    {zeilen.map((z) => <>{z}<br /></>)}
+    {mitMail && <>E-Mail: <a href={emailHref}>{site.email}</a></>}
+    {mitMail && whatsappLink && <><br />WhatsApp: <a href={whatsappLink} rel="noopener">{site.whatsappAnzeige}</a></>}
+  </address>
+) : (
+  <p class="offene-angabe">Vorschau: Name und Anschrift des Betreibers werden vor der Veröffentlichung ergänzt. Bis dahin ist diese Website nicht für Suchmaschinen freigegeben.</p>
+)}
+<style>address { font-style: normal; margin-bottom: 1rem; }</style>

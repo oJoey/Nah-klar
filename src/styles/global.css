@@ -1,66 +1,59 @@
-/* Gestaltung: ruhige Flächen statt Kästen, Hierarchie über Größe, Gewicht und Weißraum. */
+/* Gestaltung: Hof, Streuobstwiese, Zollstock. Ruhige Flächen, große Fotos, Tannengrün als Anker, Orange nur für Haupt-Buttons.
+   Erkennungszeichen ist die Maßlinie (.mass): sie steht überall dort, wo es darum geht, ob etwas passt. */
 :root {
-  /* Palette (verbindlich), abgeleitet aus dem Unzertrennlichen (Vogelfoto):
-     Creme als Grund, Pistazie vom Gefieder, Apricot vom Gesicht, Gold vom Scheitel, tiefes Oliv als Tinte.
-     Ein Hintergrund (Creme). Pistazie und Pfirsich nur als kleine Flächen (Badges, Platzhalter), nie als Sektion.
-     Kontraste geprüft (WCAG AA). */
-  --flaeche: #fdfcf8;       /* Seitenhintergrund: fast Weiß, nur ein Hauch Creme */
-  --sekundaer: #eef3dc;     /* helles Pistazie: kleine Flächen; Text auf Dunkel (13,2:1) */
-  --pfirsich-hell: #fde8da; /* helles Pfirsich: Badges */
+  /* Flächen */
+  --flaeche: #fdfcf8;       /* Seitenhintergrund */
+  --sekundaer: #f3f0e6;     /* Sand: zweite Sektionsfläche, Text auf Dunkel */
   --hintergrund: #ffffff;   /* Karten, Formularfelder */
-  --ueberschrift: #1f2a12;  /* Tinte (tiefes Oliv): Überschriften, Icons (14,2:1) */
-  --text: #3b4231;          /* Fließtext (9,9:1) */
-  --text-leise: #646a58;    /* Unterzeilen (5,3:1) */
-  --akzent: #f4935a;        /* Apricot: Icons und Punkte, auch auf Dunkel (6,1:1). Nie als Schrift auf Hell */
-  --knopf: #ff8a4c;         /* CTA-Orange, gesättigt: NUR Haupt-Buttons, Schrift in Oliv (6,4:1) */
-  --knopf-hover: #ff9a62;   /* Oliv darauf 7,1:1 */
-  --knopf-rand: #d9622a;    /* feste Unterkante, wirkt drückbar */
-  --knopf-text: #1f2a12;
-  --akzent-hell: #fde8da;   /* Badge-Grund */
-  --gold: #f7cb45;          /* Scheitel-Gold: Links und Labels auf Dunkel (9,1:1), Markierungen */
-  --salbei: #8db43c;        /* Pistaziengrün: Häkchen, Fortschritt (Icons) */
-  --salbei-text: #4d6b1b;   /* grüne Schrift auf Weiß (6,1:1) */
-  --tertiaer: #e3edc4;      /* Hinweisboxen, Tags */
-  --koralle: #e8735a;       /* Aufmerksamkeit (Icons, Punkte) */
-  --koralle-text: #b4472f;  /* Korallfarbene Schrift, z. B. Labels (5,1:1) */
+  --tertiaer: #e6eedb;      /* helles Grün: Hinweise, Ergebnisse, Auswahl */
+  --pfirsich-hell: #fde8da;
+  --linie: #e2ddcd;
+  --linie-feld: #8b8d7c;    /* Rand von Eingabefeldern, 3:1 auf Weiß */
 
-  /* Anker: dunkle Flächen (Sektionen, Fuß, Buttons, Icons), kühles Tannengrün statt Oliv. Weiß 8,6:1, Pistazie 7,6:1, Gold 5,6:1, --auf-dunkel-leise 5,2:1 */
-  --anker: #22553f;
+  /* Schrift */
+  --ueberschrift: #1d2a1c;  /* 14:1 auf --flaeche */
+  --text: #3d4536;          /* 9,6:1 */
+  --text-leise: #5f6656;    /* 5,8:1 auf --flaeche, 5,2:1 auf --sekundaer */
+  --salbei-text: #22553f;
+
+  /* Farbe */
+  --anker: #22553f;         /* Tannengrün: Weiß darauf 8,6:1 */
   --anker-hover: #1b4633;
-  --auf-dunkel-leise: #c3ccb1;
-  /* Route: das wiederkehrende Motiv (dünne gestrichelte Linie wie auf einer Karte) */
-  --route-farbe: rgb(31 42 18 / 0.32);
-  --route-strich: 1.5px;
-  --route-muster: 6 7;
-  /* Radien: Karten 16 px, Buttons 10 px */
+  --auf-dunkel-leise: #cfd8c9;
+  --salbei: #3f7d5c;        /* Häkchen, Fortschritt */
+  --knopf: #ff8a4c;         /* Orange: NUR Haupt-Buttons und die Maßlinie auf Fotos */
+  --knopf-hover: #ff9a62;
+  --knopf-text: #1d2a1c;    /* 7:1 auf --knopf */
+  --akzent: #ff8a4c;        /* nie als Schrift auf Hell */
+  --akzent-hell: #fde8da;
+  --gold: #f7cb45;          /* Links auf Dunkel, aktiver Schritt */
+  --koralle: #e8735a;
+  --koralle-text: #a8421f;
+
+  /* Radien: Karten 16, innen 10, Knöpfe 10 */
   --r-karte: 16px;
-  --r-knopf: 10px;
-  /* Typo-Stufen: nur die Hero-Headline ist riesig, H2 ca. 60 % davon */
-  --h1-gross: clamp(2.8rem, 6vw, 4.6rem);
-  --h2-gross: clamp(1.8rem, 3.4vw, 2.75rem);
-  /* Abstand zwischen Sektionen */
-  --abstand-sektion: clamp(4.5rem, 10vw, 8rem);
-  /* Warme, einheitliche Fotobehandlung */
-  --foto-filter: saturate(0.95) sepia(0.08) contrast(1.02);
-
-  /* Abgeleitet */
-  --linie: #e6e2d0;
-  --akzent-hover: #f6a676;
-  --dunkel-hover: #10170a;
-  --schatten-karte: 0 1px 2px rgb(31 42 18 / 0.05), 0 12px 32px rgb(31 42 18 / 0.08);
-  --schatten-karte-hoch: 0 2px 4px rgb(31 42 18 / 0.06), 0 20px 44px rgb(31 42 18 / 0.12);
-
-  --r: 10px;
   --r-gross: 16px;
+  --r-knopf: 10px;
+  --r: 10px;
   --r-klein: 8px;
-  --schrift: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --h1-gross: clamp(2.6rem, 5.4vw, 4.25rem);
+  --h2-gross: clamp(1.9rem, 3.4vw, 2.75rem);
+  --abstand-sektion: clamp(4rem, 8vw, 7rem);
+  --abstand: clamp(3.5rem, 7vw, 6rem);
+
+  --fehler: #a32a1c;
+  --dunkel-hover: #0f170d;
+  --schatten-karte: 0 1px 2px rgb(29 42 28 / 0.06), 0 0 0 1px rgb(29 42 28 / 0.06);
+  --schatten-karte-hoch: 0 1px 2px rgb(29 42 28 / 0.06), 0 16px 40px rgb(29 42 28 / 0.12);
+  --schatten: var(--schatten-karte);
+
+  --schrift: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --schrift-titel: var(--schrift);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --breite: 76rem;
-  --rand-seite: 1rem;
-  --abstand: clamp(3.5rem, 9vw, 6.5rem);
-  --kopf-hoehe: 4rem;
-  --schatten: var(--schatten-karte);
+  --breite: 78rem;
+  --rand-seite: 1.25rem;
+  --kopf-hoehe: 4.5rem;
 }
 @media (min-width: 48rem) { :root { --rand-seite: 2rem; } }
 
@@ -69,32 +62,22 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--kopf-hoehe
 body {
   margin: 0;
   font-family: var(--schrift);
-  font-size: 1.125rem; /* 18 px */
-  line-height: 1.6;
+  font-size: 1.0625rem; /* 17 px */
+  line-height: 1.55;
   color: var(--text);
-  /* Weiche Farbtupfer (Pistazie, Pfirsich) wie im Hero, verschieden groß über die ganze Seite verteilt */
-  background:
-    radial-gradient(circle 340px at 92% 9%, rgb(238 243 220 / 0.9), transparent 70%),
-    radial-gradient(circle 220px at 4% 18%, rgb(253 232 218 / 0.7), transparent 70%),
-    radial-gradient(circle 420px at 98% 31%, rgb(253 232 218 / 0.55), transparent 70%),
-    radial-gradient(circle 280px at 2% 44%, rgb(238 243 220 / 0.85), transparent 70%),
-    radial-gradient(circle 180px at 70% 55%, rgb(238 243 220 / 0.6), transparent 70%),
-    radial-gradient(circle 360px at 6% 68%, rgb(253 232 218 / 0.6), transparent 70%),
-    radial-gradient(circle 260px at 95% 79%, rgb(238 243 220 / 0.85), transparent 70%),
-    radial-gradient(circle 200px at 30% 92%, rgb(253 232 218 / 0.55), transparent 70%),
-    var(--flaeche);
+  background: var(--flaeche);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 img, svg { max-width: 100%; }
 
 /* Typografie: große Schrift enger laufen lassen, Fließtext neutral */
-h1, h2, h3 { color: var(--text); margin: 0 0 0.75rem; text-wrap: balance; font-weight: 700; }
-/* Eine Schrift für alles: Manrope (selbst gehostet), Hierarchie über Größe und Gewicht */
+h1, h2, h3 { color: var(--text); margin: 0 0 0.75rem; text-wrap: balance; font-weight: 640; }
+/* Eine Schrift für alles: Schibsted Grotesk (selbst gehostet), Hierarchie über Größe, nicht über Fettung */
 h1, h2, h3 { font-family: var(--schrift-titel); color: var(--ueberschrift); font-optical-sizing: auto; }
-h1 { font-size: clamp(2.5rem, 7.5vw, 4.5rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
-h2 { font-size: var(--h2-gross); line-height: 1.1; letter-spacing: -0.035em; font-weight: 750; }
-h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 640; }
+h2 { font-size: var(--h2-gross); line-height: 1.12; letter-spacing: -0.025em; font-weight: 640; }
+h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; font-weight: 640; }
 p { margin: 0 0 1rem; text-wrap: pretty; }
 a { color: var(--ueberschrift); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { color: var(--dunkel-hover); }
@@ -116,12 +99,11 @@ ul, ol { padding-left: 1.25rem; }
 .kopfzeile { max-width: 46rem; margin: 0 0 clamp(2rem, 5vw, 3.5rem); }
 .zentriert .kopfzeile, .kopfzeile.mitte { text-align: center; margin-inline: auto; }
 .kopfzeile p { margin-bottom: 0; }
-.einleitung { font-size: clamp(1.2rem, 2.4vw, 1.4rem); line-height: 1.45; color: var(--text); letter-spacing: -0.01em; max-width: 42rem; }
-.kicker { display: inline-flex; align-items: flex-start; gap: 0.6rem; font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 1rem; }
-.kicker::before { content: ''; flex: none; margin-top: 0.7em; width: 1.5rem; height: 2px; background: currentColor; opacity: 0.5; }
-.weiter { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 3rem; font-weight: 600; text-decoration: none; }
-.weiter::after { content: '→'; transition: transform 200ms var(--ease-out); }
-@media (hover: hover) { .weiter:hover::after { transform: translateX(3px); } }
+.einleitung { font-size: clamp(1.125rem, 1.8vw, 1.25rem); line-height: 1.5; color: var(--text); max-width: 40rem; }
+/* Pfeil hängt per geschütztem Leerzeichen am letzten Wort, auch bei zwei Zeilen */
+.weiter { display: inline-block; padding-block: 0.75rem; line-height: 1.4; font-weight: 600; text-decoration: none; }
+.weiter::after { content: '\00a0→'; }
+@media (hover: hover) { .weiter:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
 
 /* Buttons: leicht gerundet, Rückmeldung sofort beim Drücken */
 .btn {
@@ -133,23 +115,22 @@ ul, ol { padding-left: 1.25rem; }
   transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
+/* hidden muss gegen display: flex gewinnen, sonst bleiben ohne JavaScript tote Knöpfe stehen */
+.btn[hidden], .fortschritt[hidden] { display: none; }
 .btn:active { transform: scale(0.97); }
-/* Haupt-Button: kräftige Fläche ohne Rand, feste dunklere Unterkante statt weichem Schein. Hebt sich beim Hover, sinkt beim Drücken ein */
-.btn-primaer { background: var(--knopf); border-color: var(--knopf); color: var(--knopf-text); font-weight: 800; box-shadow: 0 4px 0 var(--knopf-rand); transition: background-color 150ms ease, transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
-.btn-primaer:hover { background: var(--knopf-hover); border-color: var(--knopf-hover); color: var(--knopf-text); transform: translateY(-2px); box-shadow: 0 6px 0 var(--knopf-rand); }
-.btn-primaer:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--knopf-rand); }
-.btn-rahmen { background: transparent; color: var(--ueberschrift); border-width: 2px; }
+/* Haupt-Button: kräftige, flache Fläche. Es gibt pro Ansicht nur einen */
+.btn-primaer { background: var(--knopf); border-color: var(--knopf); color: var(--knopf-text); font-weight: 640; }
+.btn-primaer:hover { background: var(--knopf-hover); border-color: var(--knopf-hover); color: var(--knopf-text); }
+.btn-rahmen { background: transparent; color: var(--ueberschrift); border-color: var(--linie-feld); }
 .btn-dunkel { background: var(--anker); border-color: var(--anker); color: var(--hintergrund); }
 .btn-dunkel:hover { background: var(--anker-hover); border-color: var(--anker-hover); color: var(--hintergrund); }
 .btn-rahmen:hover { background: var(--hintergrund); color: var(--ueberschrift); }
-.btn-gross { min-height: 3.5rem; font-size: 1.2rem; padding-inline: 2rem; }
+.btn-gross { min-height: 3.5rem; font-size: 1.125rem; padding-inline: 1.75rem; }
 .btn-voll { width: 100%; }
 
-/* Hervorgehobenes Wort in Überschriften: gelbe Unterstreichung hinter dem Text */
-.markiert { background: linear-gradient(transparent 64%, var(--gold) 64%, var(--gold) 92%, transparent 92%); padding-inline: 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* „Kostenlos“: warmer Akzent, sparsam */
-.kostenlos { color: var(--ueberschrift); font-weight: 600; text-decoration: underline; text-decoration-color: var(--akzent); text-decoration-thickness: 0.3em; text-underline-offset: 0.08em; text-decoration-skip-ink: none; }
+.kostenlos { color: var(--salbei-text); font-weight: 640; }
 .kostenlos-pille {
   display: inline-flex; align-items: center; gap: 0.4rem;
   background: var(--tertiaer); color: var(--salbei-text);
@@ -174,10 +155,12 @@ ul, ol { padding-left: 1.25rem; }
 .abschnitt-dunkel, .abschnitt-kobalt { background: var(--anker); color: var(--sekundaer); }
 .abschnitt-dunkel :is(h1, h2, h3), .abschnitt-kobalt :is(h1, h2, h3) { color: var(--hintergrund); }
 .abschnitt-dunkel :is(p, li, .einleitung, .kicker), .abschnitt-kobalt :is(p, li, .einleitung, .kicker) { color: var(--sekundaer); }
-.abschnitt-dunkel .karte { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.14); }
+.abschnitt-dunkel .karte { background: rgb(255 255 255 / 0.06); }
 .abschnitt-dunkel .symbol { color: var(--gold); }
 .abschnitt-dunkel a:not(.btn), .abschnitt-kobalt a:not(.btn) { color: var(--gold); }
 /* Formulare und Karten in dunklen Abschnitten sind hell: dort gelten wieder die hellen Regeln */
+:is(.abschnitt-dunkel, .vermieter-raster, .aktion) :is(a, summary, button):focus-visible { outline-color: var(--gold); }
+:is(.formular-karte, .schnell) :is(a, button):focus-visible { outline-color: var(--ueberschrift); }
 :is(.abschnitt-dunkel, .abschnitt-kobalt) .formular-karte :is(p, li, label, legend) { color: var(--text); }
 :is(.abschnitt-dunkel, .abschnitt-kobalt) .formular-karte :is(h2, h3) { color: var(--ueberschrift); }
 :is(.abschnitt-dunkel, .abschnitt-kobalt) .formular-karte a:not(.btn) { color: var(--ueberschrift); }
@@ -195,7 +178,7 @@ ul, ol { padding-left: 1.25rem; }
 details.klapp { border-bottom: 1px solid var(--linie); }
 details.klapp > summary {
   list-style: none; cursor: pointer; min-height: 3.5rem; padding: 1.15rem 3rem 1.15rem 0;
-  font-family: var(--schrift-titel); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.015em; position: relative;
+  font-family: var(--schrift-titel); font-weight: 560; font-size: 1.125rem; position: relative;
 }
 details.klapp > summary::-webkit-details-marker { display: none; }
 details.klapp > summary::after {
@@ -217,7 +200,7 @@ details.klapp > .klapp-inhalt p:last-child { margin-bottom: 0; }
 input[type='text'], input[type='email'], input[type='tel'], input[type='number'], select, textarea {
   width: 100%; min-height: 3.25rem; padding: 0.65rem 0.95rem;
   font: inherit; font-size: 1.125rem; color: var(--text);
-  background: var(--hintergrund); border: 1px solid #cdd2b8; border-radius: var(--r-klein);
+  background: var(--hintergrund); border: 1px solid var(--linie-feld); border-radius: var(--r-klein);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 select { appearance: none; padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233b4231' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
@@ -227,7 +210,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
 .wahl-raster { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 .wahl {
   display: flex; align-items: center; gap: 0.7rem; min-height: 3.5rem; padding: 0.6rem 1rem;
-  border: 1px solid #cdd2b8; border-radius: var(--r-klein); background: var(--hintergrund);
+  border: 1px solid var(--linie-feld); border-radius: var(--r-klein); background: var(--hintergrund);
   cursor: pointer; font-weight: 500; transition: border-color 150ms ease, background-color 150ms ease;
 }
 .wahl input { width: 1.35rem; height: 1.35rem; accent-color: var(--ueberschrift); flex: none; margin: 0; }
@@ -239,50 +222,59 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
 
 /* Auswahl als Chips: Radio/Checkbox im Label, gut zu treffen am Handy */
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chip { position: relative; display: inline-flex; align-items: center; min-height: 3rem; padding: 0.55rem 1.15rem; border: 1px solid var(--linie); border-radius: 999px; background: var(--hintergrund); font-weight: 600; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; user-select: none; }
+.chip { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.5rem 1rem; border: 1px solid var(--linie-feld); border-radius: var(--r); background: var(--hintergrund); font-weight: 560; line-height: 1.25; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; user-select: none; }
 .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .chip:has(input:checked) { border-color: var(--anker); background: var(--anker); color: var(--hintergrund); }
 .chip:has(input:focus-visible) { outline: 3px solid var(--ueberschrift); outline-offset: 2px; }
 .chip:active { transform: scale(0.97); }
 @media (hover: hover) { .chip:hover { border-color: var(--ueberschrift); } }
-.chips-gross .chip { flex: 1 1 12rem; min-height: 3.5rem; }
-fieldset > legend { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.chips-gross { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
+.chips-gross .chip { min-height: 4rem; }
+.chip .symbol { width: 1.6rem; height: 1.6rem; color: var(--anker); }
+.chip:has(input:checked) .symbol { color: var(--hintergrund); }
+fieldset > legend { padding: 0; font-size: 1.05rem; margin-bottom: 0.6rem; }
+.feld-fehler { margin: 0.4rem 0 0; font-size: 1rem; font-weight: 600; color: var(--fehler); }
+[aria-invalid='true']:is(input:not([type='radio']), select, textarea) { border-color: var(--fehler); }
+.chips:has([aria-invalid='true']) .chip { border-color: var(--fehler); }
+.wisch { display: none; margin: 0 0 0.5rem; font-size: 1rem; color: var(--text-leise); }
+@media (max-width: 48rem) { .wisch { display: block; } }
 .optional { color: var(--text); font-weight: 400; font-size: 1rem; }
 
 
-/* Hero mit Formular (/vermieten/, /mieten/): Text links, Formular rechts, Straßenmuster im Hintergrund */
-.held-formular { position: relative; overflow: hidden; padding-block: clamp(1.5rem, 6vw, 4.5rem) clamp(3rem, 8vw, 5rem); }
-/* Dezentes Straßenmuster aus OpenStreetMap-Daten, zur Mitte hin ausgeblendet */
-.held-muster { position: absolute; inset: 0; background: url('/bilder/karte-osm-hell.svg') left bottom / 1100px auto no-repeat;
-  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 0% 100%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 0% 100%, #000 30%, transparent 75%); pointer-events: none; }
+/* Hero mit Formular (/vermieten/, /mieten/): Text links, Formular rechts */
+.held-formular { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
 .held-raster { position: relative; display: grid; gap: 2.5rem; }
-@media (min-width: 56rem) { .held-raster { grid-template-columns: 55fr 45fr; align-items: center; gap: 3.5rem; } }
+@media (min-width: 56rem) { .held-raster { grid-template-columns: 1fr 1fr; align-items: start; gap: 4rem; } .held-text { padding-top: 2rem; } }
 .held-formular h1 { margin-bottom: 1.25rem; }
 .held-formular .einleitung { margin-bottom: 1.75rem; }
 .held-punkte { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.85rem; }
-.held-punkte li { display: flex; align-items: center; gap: 0.85rem; font-size: 1.15rem; font-weight: 600; color: var(--ueberschrift); }
-.held-icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r); background: var(--anker); }
-.held-icon .symbol { width: 1.35rem; height: 1.35rem; color: var(--akzent); }
-/* Beispiel-Karte: füllt die Spalte unten und führt zum Rechner */
-.beispiel { display: flex; gap: 1rem; align-items: center; max-width: 30rem; padding: 1.1rem 1.25rem; background: var(--hintergrund); border: 0; border-radius: var(--r-gross); box-shadow: var(--schatten-karte); text-decoration: none; color: var(--text); transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
-@media (hover: hover) { .beispiel:hover { transform: translateY(-3px); box-shadow: var(--schatten-karte-hoch); color: var(--text); } }
-.beispiel-icon { flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: var(--r); background: var(--tertiaer); }
-.beispiel-icon .symbol { width: 1.75rem; height: 1.75rem; }
-.beispiel-text { display: grid; gap: 0.1rem; }
-.beispiel-label { font-size: 0.95rem; }
-.beispiel strong { font-size: 1.3rem; font-weight: 800; color: var(--ueberschrift); letter-spacing: -0.02em; }
-.beispiel-link { font-size: 0.95rem; font-weight: 700; color: var(--ueberschrift); text-decoration: underline; text-underline-offset: 0.2em; }
-@media (prefers-reduced-motion: reduce) { .beispiel:hover { transform: none; } }
+.held-punkte li { display: flex; align-items: center; gap: 0.75rem; font-weight: 560; color: var(--ueberschrift); }
+.held-icon { flex: none; display: grid; }
+.held-icon .symbol { width: 1.5rem; height: 1.5rem; color: var(--anker); }
 
 /* Liste mit Häkchen */
 .haken { list-style: none; padding: 0; margin: 0 0 1rem; }
 .haken li { padding-left: 2rem; position: relative; margin-bottom: 0.6rem; }
-.haken li::before { content: ''; position: absolute; left: 0; top: 0.3em; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--salbei) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 75% no-repeat; }
+.haken li::before { content: ''; position: absolute; left: 0; top: 0.22em; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--salbei) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 75% no-repeat; }
 
-/* Label über Überschriften (z. B. „Ablauf“, „Für Vermieter“) */
-.label { display: block; margin: 0 0 0.75rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--koralle-text); }
-.label-leise { color: var(--text-leise); }
+/* Zwei Spalten (Text und Foto/Karte) und Abschlusszeile mit Button */
+.zwei { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 60rem) { .zwei { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+.abschluss-zeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+/* Letzter Aufruf vor dem Fuß: helles Band, damit es nicht mit dem grünen Fuß verschmilzt */
+.abschnitt-band { background: var(--tertiaer); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.abschnitt-band h2 { margin-bottom: 0.25rem; }
+.abschluss-zeile > div { max-width: 40rem; }
+.abschluss-zeile p { margin: 0; }
+.abschnitt-dunkel .kostenlos { color: inherit; }
+
 .sektion { padding-block: var(--abstand-sektion); }
+
+/* Maßlinie: waagerechte Linie mit Endstrichen und Maß in der Mitte. Das Erkennungszeichen der Seite. */
+.mass { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 0.9375rem; font-weight: 560; line-height: 1; color: var(--ueberschrift); white-space: nowrap; }
+.mass::before, .mass::after { content: ''; flex: 1; height: 0.75rem; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat; }
+.mass::before { border-left: 1.5px solid; }
+.mass::after { border-right: 1.5px solid; }
 
 /* Einblenden beim Scrollen: nur mit JavaScript und nur ohne „Bewegung reduzieren“. Ohne beides ist alles sofort sichtbar. */
 @media (prefers-reduced-motion: no-preference) {
@@ -292,27 +284,29 @@ fieldset > legend { font-size: 1.05rem; margin-bottom: 0.6rem; }
 
 /* Fotos und Platzhalter: gleiche Ecken, warmer Ton, festes Seitenverhältnis */
 .foto { position: relative; overflow: hidden; border-radius: var(--r-karte); background: var(--sekundaer); aspect-ratio: var(--seiten, 4 / 3); }
-.foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--foto-filter); }
-.foto-platzhalter { display: grid; place-items: center; padding: 1.25rem; background: #ece6d8; color: var(--text-leise); text-align: center; font-size: 0.9rem; line-height: 1.4; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto-platzhalter { display: grid; place-items: center; padding: 1.25rem; background: var(--sekundaer); color: var(--text-leise); text-align: center; font-size: 0.9rem; line-height: 1.4; }
 .foto-platzhalter span { max-width: 24ch; }
 .foto-platzhalter small { display: block; margin-top: 0.35rem; font-size: 0.75rem; opacity: 0.8; }
 
 /* Kleines Label „Beispiel“ in UI-Karten */
-.beispiel-label { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-leise); border: 1px solid var(--linie); border-radius: 6px; padding: 0.1rem 0.4rem; }
+.beispiel-label { display: inline-block; flex: none; font-size: 0.8125rem; font-weight: 500; line-height: 1.4; color: var(--text-leise); border: 1px solid var(--linie); border-radius: 6px; padding: 0.05rem 0.4rem; }
 
-/* Schwebende UI-Karte: die einzige Stelle mit Schatten */
+/* UI-Karte: zeigt, was Nutzer von uns bekommen */
 .ui-karte { background: var(--hintergrund); border-radius: var(--r-karte); box-shadow: var(--schatten-karte-hoch); padding: 1.1rem 1.25rem; color: var(--text); font-size: 0.95rem; line-height: 1.4; }
 .ui-karte strong { color: var(--ueberschrift); }
 .check { display: inline-grid; place-items: center; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--salbei) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 75% no-repeat; }
-.offen { display: inline-block; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 2px solid var(--linie); }
+.offen { display: inline-block; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 2px solid var(--linie-feld); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
-  .btn:active, .btn-primaer:active, .chip:active { transform: none; }
+  .btn:active, .chip:active { transform: none; }
 }
 
 /* Textseiten (Ratgeber): angenehme Zeilenlänge, ruhige Abstände */
-.inhalt { max-width: 46rem; }
+.inhalt > * { max-width: 46rem; }
+.inhalt ol > li::marker, .inhalt-nav li::marker { font-variant-numeric: normal; }
+.gruppen-titel { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1.5rem; }
 .inhalt h2 { margin-top: 2.5rem; font-size: clamp(1.6rem, 3.5vw, 2.1rem); }
 .inhalt h2:first-child { margin-top: 0; }
 .inhalt h3 { margin-top: 1.75rem; }
@@ -320,16 +314,32 @@ fieldset > legend { font-size: 1.05rem; margin-bottom: 0.6rem; }
 .hinweis-box { background: var(--tertiaer); border-radius: var(--r); padding: 1.1rem 1.25rem; margin: 1.5rem 0; }
 .hinweis-box p:last-child { margin: 0; }
 @media print {
-  .kopf, .fuss, .aktion, .brotkruemel, .abschnitt-dunkel, .nicht-drucken { display: none !important; }
+  .kopf, .fuss, .aktion, .brotkruemel, .abschnitt-dunkel, .abschnitt-band, .nicht-drucken { display: none !important; }
   .abschnitt, .ratgeber-kopf { padding-block: 0.5rem !important; background: none !important; }
-  .held-muster { display: none; }
 }
 
 /* Rechtstexte (Impressum, Datenschutz, AGB) */
-.rechtstext { max-width: 48rem; }
+.rechtstext { max-width: 48rem; overflow-wrap: break-word; hyphens: auto; }
+.rechtstext h1 { font-size: clamp(1.75rem, 7vw, 3.25rem); }
 .rechtstext h2 { margin-top: 2.5rem; font-size: clamp(1.35rem, 3vw, 1.7rem); }
 .rechtstext h3 { margin-top: 1.5rem; font-size: 1.15rem; }
 .rechtstext li { margin-bottom: 0.4rem; }
 .rechtstext .stand { margin-top: 3rem; font-size: 0.95rem; color: var(--text); }
 .rechtstext .inhaltsverzeichnis { columns: 2 16rem; padding-left: 1.25rem; }
 .rechtstext [id] { scroll-margin-top: 5rem; }
+
+/* Hinweis auf offene Betreiberangaben in Rechtstexten (verschwindet automatisch, siehe src/lib/startklar.ts) */
+.offene-angabe { padding: 1rem 1.25rem; border-radius: var(--r); background: var(--pfirsich-hell); color: var(--ueberschrift); }
+
+/* Ablauf in Schritten: Linie mit nummerierten Ringen, auf dem Handy senkrecht (Ablauf.astro, Schritte.astro) */
+.ablauf-liste { list-style: none; counter-reset: schritt; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.ablauf-liste li { counter-increment: schritt; position: relative; padding-left: 4.25rem; }
+.ablauf-liste li::before { content: counter(schritt); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--hintergrund); border: 2px solid var(--anker); color: var(--anker); font-weight: 640; font-size: 1.25rem; }
+.ablauf-liste li:not(:last-child)::after { content: ''; position: absolute; left: calc(1.5rem - 1px); top: 3rem; bottom: -2rem; width: 2px; background: var(--anker); opacity: 0.35; }
+.ablauf-liste h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
+.ablauf-liste p { margin: 0; }
+@media (min-width: 56rem) {
+  .ablauf-liste { grid-template-columns: repeat(4, 1fr); }
+  .ablauf-liste li { padding: 4.25rem 1rem 0 0; }
+  .ablauf-liste li:not(:last-child)::after { left: 3rem; right: -2rem; top: calc(1.5rem - 1px); bottom: auto; width: auto; height: 2px; }
+}

@@ -9,4 +9,4 @@ export const zahlung = {
 };
 
 /** Monatspreis für den Mieter: Miete plus Servicegebühr, als Gesamtpreis. */
-export const mieterpreis = (miete: number) => Math.round(miete * (1 + zahlung.servicegebuehr));
+export const mieterpreis = (miete: number) => Math.round(miete * (1 + zahlung.servicegebuehr) * 100) / 100;

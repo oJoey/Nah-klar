@@ -9,7 +9,7 @@ import FormSkript from '../../components/FormSkript.astro';
 import FaqBlock from '../../components/FaqBlock.astro';
 import NachfrageHinweis from '../../components/NachfrageHinweis.astro';
 import Vorteile from '../../components/Vorteile.astro';
-import { seiten, link } from '../../config/seiten';
+import { seiten, link, type SeitenSchluessel } from '../../config/seiten';
 import { vermietKategorien, type VermietKategorie } from '../../data/vermietKategorien';
 
 export function getStaticPaths() {
@@ -18,7 +18,23 @@ export function getStaticPaths() {
     .map((k) => ({ params: { kategorie: seiten[k.seite].pfad.split('/').filter(Boolean).pop() }, props: { k } }));
 }
 const { k } = Astro.props as { k: VermietKategorie };
+// Foto im Kopfbereich je Kategorie
+const bilder: Partial<Record<SeitenSchluessel, [string, string]>> = {
+  vermietenGarage: ['garage', 'Garage an einem Wohnhaus'],
+  vermietenEinfahrt: ['wohnmobil', 'Wohnmobil in der Einfahrt eines Wohnhauses'],
+  vermietenKeller: ['kategorie-lagerraum', 'Heller Kellerraum mit Regalen, Kisten und Reifen'],
+  vermietenScheune: ['scheune-leer', 'Leere Holzscheune mit offenem Tor'],
+};
+const [bild, bildAlt] = bilder[k.seite] ?? [];
 const andere = vermietKategorien.filter((x) => x.seite !== k.seite && link(x.seite));
+// Startwert des Rechners: untere Grenze des Richtwerts (Fahrzeugplätze bis 7 m, Lagerraum 15 m²)
+import richtwerte from '../../data/richtwerte.json';
+const startmiete = (art: string) => {
+  const w = richtwerte.arten.find((a) => a.wert === art);
+  if (w?.proQm) return w.proQm[0] * 15;
+  const p = w?.preise as Record<string, number[] | null> | undefined;
+  return p?.[art === 'halle-scheune' ? '7' : '5']?.[0] ?? 60;
+};
 ---
 <Ratgeber
   seite={k.seite}
@@ -26,12 +42,13 @@ const andere = vermietKategorien.filter((x) => x.seite !== k.seite && link(x.sei
   typ="WebPage"
   titel={k.titel}
   beschreibung={k.beschreibung}
-  kicker={`Vermieten · ${seiten[k.seite].titel.replace(' vermieten', '')}`}
   einleitung={k.einleitung}
+  bild={bild}
+  bildAlt={bildAlt}
   verwandt={k.verwandt}
   fuer="vermieter"
 >
-  <Fragment slot="h1">{k.h1[0]}<span class="markiert">{k.h1[1]}</span>{k.h1[2]}</Fragment>
+  <Fragment slot="h1">{k.h1[0]}{k.h1[1]}{k.h1[2]}</Fragment>
 
   <section class="abschnitt">
     <div class="wrap kat-start">
@@ -41,7 +58,6 @@ const andere = vermietKategorien.filter((x) => x.seite !== k.seite && link(x.sei
         <NachfrageHinweis />
       </div>
       <div class="karte kat-hinweis">
-        <span class="kat-icon" aria-hidden="true"><Icon name={k.icon} /></span>
         <h2>Ihre Vorteile</h2>
         <Vorteile nur="vermieter" />
         <a class="btn btn-primaer btn-gross" href="#anbieten">Platz anbieten</a>
@@ -53,16 +69,19 @@ const andere = vermietKategorien.filter((x) => x.seite !== k.seite && link(x.sei
     <div class="wrap">
       <div class="kopfzeile">
         <h2>Größen und Richtpreise</h2>
-        <p class="einleitung">Was Mieter für vergleichbare Plätze üblicherweise zahlen. Es sind Richtwerte, den Preis legen Sie selbst fest.</p>
+        <p class="einleitung">Was Mieter für vergleichbare Plätze nach unserer Einschätzung zahlen. Es sind Richtwerte, den Preis legen Sie selbst fest.</p>
       </div>
       <Richtwerte {...k.richtwerte} />
     </div>
   </section>
 
   <section class="abschnitt" id="rechner">
-    <div class="wrap">
-      <div class="kopfzeile"><h2>Was bringt Ihr Platz im Jahr?</h2></div>
-      <Ertragsrechner />
+    <div class="wrap zwei">
+      <div>
+        <h2>Was bringt Ihr Platz im Jahr?</h2>
+        <p class="einleitung">Tragen Sie Ihre Wunschmiete ein. Anzahl und Preis übernehmen wir ins Formular, wenn Sie den Platz anbieten.</p>
+      </div>
+      <Ertragsrechner art={k.art} start={startmiete(k.art)} />
     </div>
   </section>
 
@@ -98,10 +117,9 @@ const andere = vermietKategorien.filter((x) => x.seite !== k.seite && link(x.sei
   .kat-start, .kat-formular { display: grid; gap: 2.5rem; align-items: start; }
   @media (min-width: 56rem) { .kat-start { grid-template-columns: 1.2fr 1fr; gap: 4rem; } .kat-formular { grid-template-columns: 1fr 1.4fr; gap: 4rem; } }
   .kat-start :global(.nachfrage-hinweis) { margin-top: 1.5rem; }
-  .kat-hinweis { border: 1.5px solid var(--ueberschrift); box-shadow: 6px 6px 0 var(--ueberschrift); }
+  .kat-hinweis { box-shadow: var(--schatten-karte); }
   .kat-hinweis h2 { font-size: 1.4rem; }
-  .kat-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r); background: var(--anker); margin-bottom: 1rem; }
-  .kat-icon :global(.symbol) { color: var(--akzent); }
   .checkliste { max-width: 46rem; }
   .andere { color: var(--text); }
+  .kat-hinweis > .btn { margin-top: 1.25rem; }
 </style>

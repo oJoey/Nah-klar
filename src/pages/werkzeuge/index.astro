@@ -21,11 +21,10 @@ const gruppen: { titel: string; eintraege: { seite: SeitenSchluessel; icon: Icon
   typ="CollectionPage"
   titel="Werkzeuge und Ratgeber rund ums Unterstellen und Vermieten"
   beschreibung="Passt mein Wohnmobil, Diebstahlschutz, Einwinterungs-Checkliste, Winterplatz-Vergleich und Verdienstrechner: kostenlose Werkzeuge rund um Stellplatz, Garage und Lagerraum."
-  kicker="Werkzeuge und Ratgeber"
   einleitung="Kostenlose Hilfen rund ums Unterstellen und Vermieten, ohne Anmeldung."
   stand="2026-11-01"
 >
-  <Fragment slot="h1">Gut vorbereitet <span class="markiert">unterstellen</span></Fragment>
+  <Fragment slot="h1">Gut vorbereitet unterstellen</Fragment>
   {gruppen.map((g, i) => (
     <section class:list={['abschnitt', { 'abschnitt-grau': i % 2 === 1 }]}>
       <div class="wrap">
@@ -45,16 +44,13 @@ const gruppen: { titel: string; eintraege: { seite: SeitenSchluessel; icon: Icon
   ))}
 </Ratgeber>
 <style>
-  .gruppen-titel { font-size: clamp(1.5rem, 3vw, 2rem); }
-  .werkzeug-liste { gap: 1.25rem; }
-  .werkzeug-karte { position: relative; padding: 1.5rem; border: 1.5px solid var(--ueberschrift); border-radius: var(--r-gross); background: var(--hintergrund); box-shadow: 4px 4px 0 var(--ueberschrift); transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
-  @media (hover: hover) { .werkzeug-karte:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ueberschrift); } }
-  .werkzeug-symbol { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r); background: var(--anker); margin-bottom: 1rem; }
-  .werkzeug-symbol :global(.symbol) { color: var(--akzent); }
-  .werkzeug-art { margin: 0 0 0.25rem; font-size: 0.875rem; font-weight: 700; }
+  .werkzeug-liste { gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .werkzeug-karte { position: relative; padding: 1.5rem; border-radius: var(--r-gross); background: var(--hintergrund); box-shadow: var(--schatten-karte); }
+  .werkzeug-symbol { display: block; margin-bottom: 1rem; }
+  .werkzeug-symbol :global(.symbol) { color: var(--anker); }
+  .werkzeug-art { margin: 0 0 0.25rem; font-size: 0.9375rem; color: var(--text-leise); }
   .werkzeug-karte h3 a { color: inherit; text-decoration: none; }
   .werkzeug-karte h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-gross); }
   .werkzeug-karte:has(a:focus-visible) { outline: 3px solid var(--ueberschrift); outline-offset: 3px; }
   .werkzeug-karte p:last-child { margin: 0; }
-  @media (prefers-reduced-motion: reduce) { .werkzeug-karte:hover { transform: none; } }
 </style>

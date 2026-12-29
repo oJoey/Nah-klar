@@ -17,19 +17,18 @@ const ortLink = (ort: string) => (such ? `${such}?ort=${encodeURIComponent(ort)}
   seite="regionen"
   eltern={null}
   typ="CollectionPage"
-  titel={`Stellplatz, Garage und Lagerraum in ganz ${site.region}`}
-  beschreibung={`Stellplatz, Garage, Wohnmobil-Winterplatz oder Lagerraum mieten und vermieten in ${site.region}: in Stuttgart, Karlsruhe, Mannheim, Freiburg, Ulm, Heilbronn und auf dem Land.`}
-  kicker="Regionen"
-  einleitung={`Wir bringen Mieter und Vermieter in ganz ${site.region} zusammen: in Städten wie Stuttgart, Karlsruhe, Freiburg oder Ulm und auf dem Land.`}
+  titel={`Stellplatz, Garage und Lagerraum in ${site.region}`}
+  beschreibung={`Stellplatz, Garage, Wohnmobil-Winterplatz oder Lagerraum mieten und vermieten in ${site.region}: von Mannheim bis Freiburg und Ulm.`}
+  einleitung={`Wir sind neu und beginnen rund um Böblingen. Suchaufträge und Angebote nehmen wir aus ganz ${site.region} an, außerhalb der Startregion kann es deutlich länger dauern.`}
   verwandt={['mieten', 'vermieten', 'preise']}
 >
-  <Fragment slot="h1">Platz finden in ganz <span class="markiert">{site.region}</span></Fragment>
+  <Fragment slot="h1">Platz suchen in {site.region}</Fragment>
 
   <section class="abschnitt">
     <div class="wrap">
       <div class="kopfzeile">
         <h2>Wo suchen Sie?</h2>
-        <p class="einleitung">Wählen Sie Ihre Stadt, der Ort wird im Suchauftrag schon eingetragen. Ihr Ort ist nicht dabei? Kein Problem, wir suchen überall im Land.</p>
+        <p class="einleitung">Wählen Sie Ihre Stadt, der Ort wird im Suchauftrag schon eingetragen. Ihr Ort ist nicht dabei? Tragen Sie ihn einfach im Suchauftrag ein.</p>
       </div>
       {link('regionBoeblingen') && <p class="region-link"><a class="weiter" href={link('regionBoeblingen')}>Alles zum Landkreis Böblingen</a></p>}
       <div class="bezirke">
@@ -51,7 +50,7 @@ const ortLink = (ort: string) => (such ? `${such}?ort=${encodeURIComponent(ort)}
       <h3>In den Städten</h3>
       <p>In Stuttgart, Mannheim, Karlsruhe oder Freiburg sind Garagen und Stellplätze knapp und teurer. Für Wohnmobile gibt es in der Stadt selbst kaum Platz, oft findet sich aber etwas in den Orten am Stadtrand.</p>
       <h3>Im Umland und auf dem Land</h3>
-      <p>Scheunen, Hallen und große Höfe gibt es vor allem außerhalb der Städte. Hier finden sich die meisten Winterplätze für Wohnmobil, Wohnwagen und Boot, meist günstiger als in der Stadt.</p>
+      <p>Scheunen, Hallen und große Höfe gibt es vor allem außerhalb der Städte. Dort sind die Chancen auf einen Winterplatz für Wohnmobil, Wohnwagen oder Boot meist besser als in der Stadt.</p>
       <p>Wie schnell wir einen Platz finden, hängt davon ab, wie viele Angebote es in Ihrer Gegend gibt. Nach Ihrem Suchauftrag sagen wir Ihnen ehrlich, wie die Chancen stehen.</p>
       <p>Sie haben selbst Platz frei? <a href={link('platzAnbieten')}>Platz anbieten</a>, für Vermieter kostenlos.</p>
     </div>

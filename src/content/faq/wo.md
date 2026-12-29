@@ -4,4 +4,4 @@ seiten: [start]
 reihenfolge: 30
 ---
 
-In ganz Baden-Württemberg, von Mannheim bis zum Bodensee. Wie schnell wir einen Platz finden, hängt davon ab, wie viele Angebote es in Ihrer Gegend gibt. Nach Ihrem Suchauftrag sagen wir Ihnen ehrlich, wie die Chancen stehen.
+Wir sind neu und beginnen im Landkreis Böblingen und im Großraum Stuttgart. Suchaufträge und Angebote nehmen wir aus ganz Baden-Württemberg an, außerhalb der Startregion kann es deutlich länger dauern. Nach Ihrem Suchauftrag sagen wir Ihnen ehrlich, wie die Chancen stehen.

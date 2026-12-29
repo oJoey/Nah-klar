@@ -8,11 +8,11 @@
 ---
 <script>
   const params = new URLSearchParams(location.search);
-  let herkunft = '';
-  try {
-    const h = JSON.parse(sessionStorage.getItem('herkunft') ?? '{}');
-    herkunft = Object.entries(h).map(([k, v]) => `${k}=${v}`).join('; ');
-  } catch {}
+  // Persönliche Angaben (E-Mail im Lösch-Link) stehen hinter #, damit sie weder beim Server noch in einer Statistik landen
+  if (location.hash.startsWith('#email=')) try { params.set('email', decodeURIComponent(location.hash.slice(7))); } catch { /* defekter Link */ }
+  // Herkunft (Flyer, Kampagne) steht in der Adresszeile, siehe Basis.astro
+  const HERKUNFT = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'quelle', 'ref'];
+  const herkunft = HERKUNFT.filter((k) => params.get(k)).map((k) => `${k}=${params.get(k)!.slice(0, 80)}`).join('; ');
 
   const MAX_GESAMT = 7.5 * 1024 * 1024;
 
@@ -36,12 +36,12 @@
 
     // Vorausfüllen
     for (const [k, v] of params) {
-      if (['form-name', 'bot-feld', 'quelle'].includes(k)) continue;
+      if (['form-name', 'bot-feld', ...HERKUNFT].includes(k)) continue;
       const werte = v.split(',').map((w) => w.slice(0, 60));
-      form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(`[name="${k}"], [name="${k}[]"]`).forEach((feld) => {
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(`[name="${CSS.escape(k)}"], [name="${CSS.escape(k)}[]"]`).forEach((feld) => {
         if (feld instanceof HTMLInputElement && (feld.type === 'radio' || feld.type === 'checkbox')) feld.checked = werte.includes(feld.value);
         else if (feld instanceof HTMLSelectElement) { if ([...feld.options].some((o) => o.value === v)) feld.value = v; }
-        else if (feld instanceof HTMLInputElement && feld.type !== 'file') feld.value = v.slice(0, 60);
+        else if (feld instanceof HTMLInputElement && feld.type !== 'file') feld.value = v.slice(0, feld.maxLength > 0 ? feld.maxLength : 60);
       });
     }
 
@@ -49,20 +49,54 @@
     form.querySelectorAll<HTMLElement>('[data-wenn-ausgefuellt]').forEach((el) => {
       const quelle = form.querySelector<HTMLInputElement>(`[name="${el.dataset.wennAusgefuellt}"]`);
       if (!quelle) return;
-      const pruefe = () => {
+      const zeigeFeld = () => {
         const an = quelle.value.trim().length > 0;
         el.hidden = !an;
         el.querySelectorAll<HTMLInputElement>('input').forEach((f) => { f.disabled = !an; if (!an) f.checked = false; });
       };
-      quelle.addEventListener('input', pruefe);
-      pruefe();
+      quelle.addEventListener('input', zeigeFeld);
+      zeigeFeld();
     });
 
-    // Eigene Hinweise für Pflichtauswahlen (data-meldung am ersten Feld der Gruppe)
-    form.querySelectorAll<HTMLInputElement>('[data-meldung]').forEach((f) => {
-      f.addEventListener('invalid', () => f.setCustomValidity(f.dataset.meldung!));
-      form.querySelectorAll<HTMLInputElement>(`[name="${f.name}"]`).forEach((g) => g.addEventListener('change', () => f.setCustomValidity('')));
-    });
+    // Fehler stehen unter dem Feld statt in der Sprechblase des Browsers (deren Sprache sich nach dem Gerät richtet)
+    form.noValidate = true;
+    const meldung = (f: HTMLInputElement) => {
+      if (f.dataset.meldung) return f.dataset.meldung;
+      if (f.type === 'radio') return 'Bitte wählen Sie eine Möglichkeit.';
+      if (f.validity.badInput) return 'Bitte geben Sie eine Zahl ein.';
+      if (f.validity.valueMissing) return 'Bitte füllen Sie dieses Feld aus.';
+      if (f.type === 'email') return 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+      if (f.name === 'plz') return 'Bitte geben Sie eine fünfstellige Postleitzahl ein.';
+      if (f.validity.rangeUnderflow) return `Bitte mindestens ${f.min} eintragen.`;
+      if (f.validity.rangeOverflow) return `Bitte höchstens ${f.max} eintragen.`;
+      if (f.validity.stepMismatch) return 'Bitte geben Sie eine ganze Zahl ein.';
+      return 'Bitte prüfen Sie diese Angabe.';
+    };
+    const rahmen = (f: HTMLElement) => f.closest<HTMLElement>('.feld, .form-gruppe') ?? f.parentElement!;
+    const loesche = (box: HTMLElement) => {
+      box.querySelector('.feld-fehler')?.remove();
+      box.querySelectorAll('[aria-invalid]').forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
+    };
+    const pruefe = (bereich: HTMLElement) => {
+      const falsch = [...bereich.querySelectorAll<HTMLInputElement>('input, select, textarea')].filter((f) => !f.disabled && !f.checkValidity());
+      const gesehen = new Set<HTMLElement>();
+      falsch.forEach((f, i) => {
+        const box = rahmen(f);
+        if (gesehen.has(box)) return;
+        gesehen.add(box);
+        loesche(box);
+        const p = document.createElement('p');
+        p.className = 'feld-fehler';
+        p.id = `fehler-${f.name.replace(/\W/g, '')}-${i}`;
+        p.textContent = meldung(f);
+        box.append(p);
+        f.setAttribute('aria-invalid', 'true');
+        f.setAttribute('aria-describedby', p.id);
+      });
+      falsch[0]?.focus();
+      return falsch.length === 0;
+    };
+    ['input', 'change'].forEach((art) => form.addEventListener(art, (e) => { if (e.target !== form) loesche(rahmen(e.target as HTMLElement)); }));
 
     // Bedingte Feldgruppen
     const gruppen = [...form.querySelectorAll<HTMLElement>('[data-wenn]')];
@@ -74,6 +108,8 @@
         g.hidden = !an;
         g.querySelectorAll<HTMLInputElement>('input, select').forEach((f) => {
           f.disabled = !an;
+          // Ausgeblendete Auswahl lösen, sonst gilt die Pflichtgruppe als ausgefüllt, ohne dass ein Wert ankommt
+          if (!an && f.type === 'radio' && f.closest('.chip') && !g.querySelector('input[checked]')) f.checked = false;
           if (f.hasAttribute('data-pflicht')) f.required = an;
         });
       }
@@ -96,24 +132,35 @@
         if (scrollen) {
           const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
           form.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
-          schritte[i].querySelector<HTMLElement>('legend, h3')?.focus({ preventScroll: true });
+          schritte[i].querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
         }
-      };
-      const gueltig = (s: HTMLElement) => {
-        const felder = [...s.querySelectorAll<HTMLInputElement>('input, select, textarea')].filter((f) => !f.disabled);
-        const falsch = felder.find((f) => !f.checkValidity());
-        if (falsch) { falsch.reportValidity(); return false; }
-        return true;
       };
       form.addEventListener('click', (e) => {
         const t = (e.target as HTMLElement).closest('[data-weiter], [data-zurueck]');
         if (!t) return;
         e.preventDefault();
-        if (t.hasAttribute('data-weiter')) { if (gueltig(schritte[aktiv])) zeige(aktiv + 1); }
+        if (t.hasAttribute('data-weiter')) { if (pruefe(schritte[aktiv])) zeige(aktiv + 1); }
         else zeige(aktiv - 1);
+      });
+      // Enter (auch „Öffnen“ auf der Handytastatur) führt zum nächsten Schritt statt zu einem stummen Absendeversuch
+      form.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || !(e.target instanceof HTMLInputElement) || e.target.type === 'file' || aktiv >= schritte.length - 1) return;
+        e.preventDefault();
+        if (pruefe(schritte[aktiv])) zeige(aktiv + 1);
       });
       zeige(0, false);
     }
+
+    // Absenden: Knopf sperren, damit nichts doppelt ankommt. Beim Zurückblättern wieder freigeben.
+    const senden = form.querySelector<HTMLButtonElement>('[type=submit]');
+    const sendeText = senden?.textContent ?? '';
+    const sperre = (text?: string) => { if (senden) { senden.disabled = !!text; senden.textContent = text ?? sendeText; } };
+    form.addEventListener('submit', (e) => {
+      if (!pruefe(form)) { e.preventDefault(); return; }
+      sperre('Wird gesendet …');
+    });
+    // Der Browser stellt die Eingaben erst danach wieder her, deshalb die bedingten Felder noch einmal abgleichen.
+    window.addEventListener('pageshow', () => { sperre(); setTimeout(() => form.dispatchEvent(new Event('change'))); });
 
     // Fotos: eine Auswahl, verkleinert verteilt auf foto_1 … foto_5
     form.querySelectorAll<HTMLElement>('[data-fotos]').forEach((box) => {
@@ -125,7 +172,9 @@
       auswahl.addEventListener('change', async () => {
         const dateien = [...(auswahl.files ?? [])].slice(0, ziele.length);
         liste.textContent = dateien.length ? 'Fotos werden vorbereitet …' : '';
+        if (dateien.length) sperre('Fotos werden vorbereitet …');
         const klein = await Promise.all(dateien.map(verkleinere));
+        sperre();
         const gesamt = klein.reduce((s, d) => s + d.size, 0);
         ziele.forEach((z, i) => {
           const dt = new DataTransfer();
@@ -141,22 +190,24 @@
 </script>
 <style is:global>
   .fortschritt { display: flex; gap: 0.5rem; list-style: none; margin: 0 0 1.75rem; padding: 0; counter-reset: s; }
-  .fortschritt li { flex: 1; font-size: 0.875rem; font-weight: 700; color: var(--text); counter-increment: s; }
+  .fortschritt li { flex: 1; font-size: 0.875rem; font-weight: 600; color: var(--text); counter-increment: s; }
   .fortschritt li::before { content: ''; display: block; height: 5px; border-radius: 3px; background: var(--linie); margin-bottom: 0.45rem; }
   .fortschritt li[data-aktiv], .fortschritt li[data-fertig] { color: var(--ueberschrift); }
   .fortschritt li[data-aktiv]::before, .fortschritt li[data-fertig]::before { background: var(--anker); }
-  .form-schritt { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
+  .form-schritt { border: 0; padding: 0; margin: 0; min-width: 0; }
   .form-schritt[hidden], [data-wenn][hidden] { display: none; }
-  .form-schritt > h3 { font-size: 1.35rem; margin-bottom: 1.25rem; outline: none; }
+  .form-schritt > h2 { font-size: 1.35rem; margin-bottom: 1.25rem; outline: none; }
   .form-gruppe { margin-bottom: 1.5rem; }
-  .form-gruppe > legend, .form-gruppe > .gruppen-titel { display: block; font-weight: 700; margin-bottom: 0.6rem; }
+  .form-gruppe > legend, .form-gruppe > .gruppen-titel { display: block; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
   .form-knoepfe { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
   .form-knoepfe .btn { flex: 1; }
   .form-knoepfe [data-zurueck] { flex: 0 0 auto; }
   .feld-paar { display: grid; gap: 0 1rem; grid-template-columns: 1fr 1fr; }
   .feld-plz { display: grid; gap: 0 1rem; grid-template-columns: 7rem 1fr; }
   .haken-wahl { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin: -0.5rem 0 1.25rem; font-weight: 600; cursor: pointer; }
-  .haken-wahl[hidden] { display: none; }
+  .feld > label.haken-wahl { display: flex; margin: 0.25rem 0 0; }
+  .haken-wahl[hidden], .feld > label.haken-wahl[hidden] { display: none; }
+  [data-foto-js]:has(input:focus-visible) > label { outline: 3px solid var(--ueberschrift); outline-offset: 3px; }
   .haken-wahl input { width: 1.3rem; height: 1.3rem; accent-color: var(--ueberschrift); margin: 0; }
   .foto-liste { margin: 0.5rem 0 0; font-size: 1rem; color: var(--text); min-height: 1.6em; }
 </style>

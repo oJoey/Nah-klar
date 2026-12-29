@@ -1,13 +1,14 @@
 ---
 import Basis from '../../../layouts/Basis.astro';
 import Empfehlung from '../../../components/Empfehlung.astro';
-import { site, whatsappLink, emailHref } from '../../../config/site';
+import { site } from '../../../config/site';
+import { kontaktHtml } from '../../../lib/kontakt';
 import { link } from '../../../config/seiten';
 import { texte } from '../../../lib/texte';
 
 const erwartung = [
   { art: 'Garage und Auto-Stellplatz', text: 'Garagen sind vielerorts knapp. Es kann länger dauern, bis ein passender Platz frei wird.' },
-  { art: 'Wohnmobil und Wohnwagen', text: 'Wir fragen gezielt bei Höfen, Scheunen und großen Grundstücken in Ihrer Umgebung nach.' },
+  { art: 'Wohnmobil und Wohnwagen', text: 'Am ehesten passen Höfe, Scheunen und große Grundstücke. Wir beginnen rund um Böblingen und suchen dort zuerst.' },
   { art: 'Lagerraum', text: 'Freie Lagerräume sind seltener. Auch hier kann es etwas länger dauern.' },
   { art: 'Anhänger und Boot', text: 'Oft passt eine Einfahrt oder Hoffläche. Je genauer die Maße, desto besser.' },
 ];
@@ -23,7 +24,7 @@ const erwartung = [
         {erwartung.map((e) => <li><strong>{e.art}:</strong> {e.text}</li>)}
       </ul>
       <p>Der Suchauftrag ist kostenlos und unverbindlich.</p>
-      <p>Fragen? {site.ansprechpartner} per <a href={whatsappLink} rel="noopener">WhatsApp</a> oder <a href={emailHref}>E-Mail</a>.</p>
+      <p>Fragen? Schreiben Sie uns <Fragment set:html={kontaktHtml} />.</p>
       <Empfehlung />
       <p class="mt"><a href={link('start')}>Zur Startseite</a></p>
     </div>

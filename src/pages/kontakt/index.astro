@@ -1,13 +1,17 @@
 ---
 import Ratgeber from '../../layouts/Ratgeber.astro';
+import FormVersteckt from '../../components/FormVersteckt.astro';
+import FormSkript from '../../components/FormSkript.astro';
 import KontaktKarten from '../../components/KontaktKarten.astro';
+import Vorstellung from '../../components/Vorstellung.astro';
 import { site } from '../../config/site';
 import { link } from '../../config/seiten';
+import { kontaktText } from '../../lib/kontakt';
 
 const anliegen = [
   { titel: 'Sie suchen einen Platz?', text: 'Mit einem Suchauftrag geht es am schnellsten. Wir melden uns mit passenden Vorschlägen.', href: link('suchauftrag'), knopf: 'Suchauftrag anlegen' },
   { titel: 'Sie haben Platz frei?', text: 'Bieten Sie ihn über unser Formular an. Für Vermieter immer kostenlos.', href: link('platzAnbieten'), knopf: 'Platz anbieten' },
-  { titel: 'Sie haben eine Frage?', text: 'Viele Antworten finden Sie schon in unserer Hilfe.', href: link('hilfe'), knopf: 'Zur Hilfe' },
+  { titel: 'Schnell nachlesen?', text: 'Viele Antworten finden Sie schon in unserer Hilfe.', href: link('hilfe'), knopf: 'Zur Hilfe' },
   { titel: 'Daten löschen?', text: 'Sie können Ihre Angaben jederzeit löschen lassen.', href: '/daten-loeschen/', knopf: 'Daten löschen' },
 ].filter((a) => a.href);
 ---
@@ -16,15 +20,41 @@ const anliegen = [
   eltern={null}
   typ="ContactPage"
   titel="Kontakt"
-  beschreibung={`So erreichen Sie ${site.name}: per WhatsApp oder E-Mail, persönlich und ${site.antwortzeit}.`}
-  kicker="Kontakt"
-  einleitung={`Ihr persönlicher Ansprechpartner, per WhatsApp oder E-Mail. Wir antworten ${site.antwortzeit}.`}
+  beschreibung={`So erreichen Sie ${site.name} ${kontaktText}. Antwort ${site.antwortzeit}.`}
+  einleitung={`Fragen zu einem Platz, zum Ablauf oder zu den Kosten? Wir antworten ${site.antwortzeit}.`}
 >
-  <Fragment slot="h1">Schreiben Sie uns, wir <span class="markiert">antworten</span> persönlich</Fragment>
+  <Fragment slot="h1">Schreiben Sie uns, wir antworten persönlich</Fragment>
 
   <section class="abschnitt">
-    <div class="wrap"><KontaktKarten /></div>
+    <div class="wrap kontakt-raster">
+      <div>
+        <KontaktKarten />
+        <h2>Was uns hilft</h2>
+        <ul class="haken">
+          <li>Ihr Ort oder die Postleitzahl</li>
+          <li>Worum es geht: Fahrzeug, Garage, Lagerraum oder Scheune</li>
+          <li>Bei einem laufenden Suchauftrag die E-Mail-Adresse, mit der Sie ihn angelegt haben</li>
+        </ul>
+      </div>
+      <form id="nachricht" class="formular-karte" name="kontakt" method="POST" action="/kontakt/danke/" data-netlify="true" netlify-honeypot="bot-feld" data-formular>
+        <FormVersteckt name="kontakt" />
+        <h2 class="formular-titel">Nachricht schreiben</h2>
+        <div class="feld">
+          <label for="ko-anliegen">Anliegen</label>
+          <select id="ko-anliegen" name="anliegen">
+            {['Ich suche einen Platz', 'Ich habe Platz zu vermieten', 'Frage zu Kosten oder Vertrag', 'Etwas anderes'].map((a) => <option>{a}</option>)}
+          </select>
+        </div>
+        <div class="feld"><label for="ko-name">Name</label><input id="ko-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
+        <div class="feld"><label for="ko-email">E-Mail</label><input id="ko-email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" autocomplete="email" required maxlength="100" /></div>
+        <div class="feld"><label for="ko-text">Nachricht</label><textarea id="ko-text" name="nachricht" rows="5" required maxlength="3000"></textarea></div>
+        <button class="btn btn-primaer btn-gross btn-voll" type="submit">Nachricht senden</button>
+        <p class="datenschutz-hinweis">Wir nutzen Ihre Angaben nur, um Ihre Nachricht zu beantworten. Mehr in der <a href={link('datenschutz')}>Datenschutzerklärung</a>.</p>
+      </form>
+    </div>
   </section>
+
+  <Vorstellung />
 
   <section class="abschnitt abschnitt-grau">
     <div class="wrap">
@@ -40,7 +70,11 @@ const anliegen = [
       </ul>
     </div>
   </section>
+  <FormSkript />
 </Ratgeber>
 <style>
+  .kontakt-raster { display: grid; gap: 2.5rem; align-items: start; }
+  .kontakt-raster h2 { font-size: 1.5rem; }
+  @media (min-width: 56rem) { .kontakt-raster { grid-template-columns: 1fr 1.2fr; gap: 5rem; } }
   .anliegen p { color: var(--text); }
 </style>

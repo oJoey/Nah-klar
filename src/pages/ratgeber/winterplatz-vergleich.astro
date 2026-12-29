@@ -36,16 +36,17 @@ const faq = [
 ];
 const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   ['Schutz vor Regen und Schnee', 'schutz'], ['Schutz vor Sonne', 'sonne'], ['Feuchtigkeit', 'feucht'], ['Zugang', 'zugang'], ['Für hohe Fahrzeuge', 'hoehe'],
-  ['Übliche Monatsmiete bis 7 m (Richtwert)', 'preis7'], ['Übliche Monatsmiete bis 9 m (Richtwert)', 'preis9'],
+  ['Geschätzte Monatsmiete bis 7 m', 'preis7'], ['Geschätzte Monatsmiete bis 9 m', 'preis9'],
 ];
 ---
 <Ratgeber
   eltern="ratgeber"
   seite="winterplatzVergleich"
-  titel="Winterplatz für Wohnmobil und Wohnwagen: Halle, Garage oder Carport?"
-  beschreibung="Halle, Scheune, Garage, überdachter Stellplatz oder Freifläche: Welcher Winterplatz passt zu Ihrem Wohnmobil oder Wohnwagen? Vergleich mit Vor- und Nachteilen und Richtpreisen."
-  kicker="Ratgeber · Vergleich"
+  titel="Winterplatz: Halle, Garage oder Carport?"
+  beschreibung="Halle, Scheune, Garage, überdachter Stellplatz oder Freifläche: Welcher Winterplatz passt zu Ihrem Wohnmobil oder Wohnwagen? Der Vergleich."
   einleitung="Halle, Garage, überdacht oder im Freien: Was schützt Ihr Fahrzeug wirklich, was kostet es, und worauf sollten Sie achten?"
+  bild="scheune-wohnwagen"
+  bildAlt="Zwei Wohnwagen in einer offenen Holzscheune"
   stand="2026-11-02"
   autor="Redaktion"
   lesezeit={4}
@@ -53,12 +54,13 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   kurz={kurz}
   verwandt={['einwinterung', 'diebstahlschutz', 'passtWohnmobil', 'mietenWohnmobil']}
 >
-  <Fragment slot="h1">Welcher <span class="markiert">Winterplatz</span> passt zu Ihrem Fahrzeug?</Fragment>
+  <Fragment slot="h1">Welcher Winterplatz passt zu Ihrem Fahrzeug?</Fragment>
 
   <section class="abschnitt" id="vergleich">
     <div class="wrap">
       <h2 class="sr-only">Die Plätze im Vergleich</h2>
-      <div class="tabelle-huelle">
+      <p class="wisch" aria-hidden="true">Tabelle seitlich wischen →</p>
+      <div class="tabelle-huelle" tabindex="0" role="region" aria-label="Winterplätze im Vergleich, seitlich scrollbar">
         <table class="vergleich-tabelle">
           <thead><tr><td></td>{plaetze.map((p) => <th scope="col">{p.titel}</th>)}</tr></thead>
           <tbody>
@@ -66,7 +68,7 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
           </tbody>
         </table>
       </div>
-      <p class="unter-hinweis">Übliche Monatsmiete in der Region (Richtwert), pro Platz, erhoben für den {richtwerte.region}. Die tatsächliche Miete hängt von Lage und Ausstattung ab.</p>
+      <p class="unter-hinweis">Unsere Schätzung für den {richtwerte.region}, pro Platz und Monat. Die tatsächliche Miete hängt von Lage und Ausstattung ab. Mieten Sie über uns, kommen 10 % Servicegebühr hinzu.</p>
     </div>
   </section>
 
@@ -101,9 +103,9 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   .tabelle-huelle { overflow-x: auto; margin-bottom: 0.75rem; }
   .vergleich-tabelle { width: 100%; min-width: 48rem; border-collapse: collapse; font-size: 1rem; }
   .vergleich-tabelle th, .vergleich-tabelle td { text-align: left; vertical-align: top; padding: 0.9rem 0.85rem; border-bottom: 1px solid var(--linie); }
-  .vergleich-tabelle thead th { background: var(--anker); color: var(--hintergrund); font-weight: 800; }
+  .vergleich-tabelle thead th { background: var(--anker); color: var(--hintergrund); font-weight: 600; }
   .vergleich-tabelle thead th:first-of-type { border-radius: var(--r) 0 0 0; }
   .vergleich-tabelle thead th:last-child { border-radius: 0 var(--r) 0 0; }
-  .vergleich-tabelle tbody th { font-weight: 700; color: var(--ueberschrift); width: 17%; }
+  .vergleich-tabelle tbody th { font-weight: 600; color: var(--ueberschrift); width: 17%; }
   .vergleich-tabelle tbody tr:nth-child(even) td { background: var(--sekundaer); }
 </style>

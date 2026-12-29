@@ -4,4 +4,6 @@ seiten: [mieten]
 reihenfolge: 30
 ---
 
-Der Vertrag ist monatlich kündbar, mit einer Frist von einem Monat.
+Unser Mustervertrag ist monatlich kündbar, mit einer Frist von einem Monat. Das gilt für beide Seiten.
+
+Wenn Sie den Platz sicher über den Winter brauchen, vereinbaren Sie mit dem Vermieter eine feste Mietzeit.

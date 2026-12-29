@@ -1,20 +1,22 @@
 ---
 // Richtwerte je Art und Größe aus src/data/richtwerte.json: übliche Monatsmiete in der Region als Spanne.
 // Für Mieter und Vermieter dieselbe Spanne, ohne Umrechnung.
+import { texte } from '../lib/texte';
 import richtwerte from '../data/richtwerte.json';
 // arten/klassen: nur diese Zeilen bzw. Spalten zeigen. lager: Zeile für Lagerraum (pro m²) anzeigen.
 interface Props { arten?: string[]; klassen?: string[]; lager?: boolean }
 const { arten, klassen: klassenFilter, lager: mitLager = true } = Astro.props;
 const klassen = richtwerte.klassen.filter((k) => !klassenFilter || klassenFilter.includes(k.wert));
 
-const richtwertLabel = 'Übliche Monatsmiete in der Region (Richtwert)';
+const richtwertLabel = 'Geschätzte Monatsmiete in der Region (Richtwert)';
 type Preise = Record<string, number[] | null>;
 const fahrzeug = richtwerte.arten.filter((a) => a.preise && (!arten || arten.includes(a.wert))).map((a) => ({ titel: a.titel, preise: a.preise as Preise }));
 const lager = mitLager ? richtwerte.arten.find((a) => a.proQm) : undefined;
 const zelle = (w: number[] | null | undefined) => (w ? `${w[0]} bis ${w[1]} €` : 'selten');
 ---
 <p class="richtwert-label">{richtwertLabel}, pro Platz</p>
-{fahrzeug.length > 0 && (<div class="tabelle-huelle">
+{fahrzeug.length > 0 && klassen.length > 2 && <p class="wisch" aria-hidden="true">Tabelle seitlich wischen →</p>}
+{fahrzeug.length > 0 && (<div class="tabelle-huelle" tabindex="0" role="region" aria-label="Richtwerte nach Art und Größe, seitlich scrollbar">
   <table class="richtwert-tabelle">
     <caption class="sr-only">{richtwertLabel}, pro Platz, {richtwerte.region}</caption>
     <thead><tr><th scope="col">Art</th>{klassen.map((k) => <th scope="col">{k.titel}<span>{k.passt}</span></th>)}</tr></thead>
@@ -27,18 +29,15 @@ const zelle = (w: number[] | null | undefined) => (w ? `${w[0]} bis ${w[1]} €`
 </div>)}
 <p class="unter-hinweis">
   {lager && <>{lager.titel}: {lager.proQm![0]} bis {lager.proQm![1]} € pro m² und Monat, mindestens {lager.mindestens} €. </>}
-  {richtwertLabel}, erhoben für den {richtwerte.region}. Die tatsächliche Miete hängt von Lage, Zufahrt und Ausstattung ab.
+  Unsere Einschätzung für den {richtwerte.region}, Stand November 2026. Nur Garagen und Pkw-Stellplätze im Freien bis 5 m haben wir mit 22 Inseraten aus dem Landkreis Böblingen verglichen, alle anderen Werte sind geschätzt. Lage, Zufahrt und Ausstattung verschieben den Preis nach oben oder unten.{texte.servicegebuehr && ` Für Mieter kommen ${texte.prozent} Servicegebühr hinzu, in unseren Vorschlägen ist sie schon eingerechnet.`}
 </p>
 <style>
-  .richtwert-label { margin: 0 0 0.6rem; font-weight: 700; color: var(--ueberschrift); }
+  .richtwert-label { margin: 0 0 0.6rem; font-weight: 600; color: var(--ueberschrift); }
   .tabelle-huelle { overflow-x: auto; }
   .richtwert-tabelle { width: 100%; min-width: min(40rem, 100%); border-collapse: collapse; font-size: 1rem; }
   .richtwert-tabelle th, .richtwert-tabelle td { text-align: left; vertical-align: top; padding: 0.85rem; border-bottom: 1px solid var(--linie); }
-  .richtwert-tabelle thead th { background: var(--anker); color: var(--hintergrund); font-weight: 800; }
+  .richtwert-tabelle thead th { color: var(--ueberschrift); border-bottom: 1.5px solid var(--ueberschrift); font-weight: 600; }
   .richtwert-tabelle thead th span { display: block; font-size: 0.85rem; font-weight: 500; opacity: 0.85; }
-  .richtwert-tabelle thead th:first-child { border-radius: var(--r) 0 0 0; }
-  .richtwert-tabelle thead th:last-child { border-radius: 0 var(--r) 0 0; }
   .richtwert-tabelle tbody th { color: var(--ueberschrift); }
   .richtwert-tabelle td { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .richtwert-tabelle tbody tr:nth-child(even) > * { background: var(--sekundaer); }
 </style>

@@ -44,6 +44,7 @@ const formular = link('platzAnbieten') ?? '/platz-anbieten/';
       <p class="rechner-label">Möglicher Ertrag im Jahr</p>
       <p class="rechner-jahr" data-jahr>&nbsp;</p>
       <p class="rechner-monat" data-monat>&nbsp;</p>
+      <noscript><p>Der Rechner braucht JavaScript. Alle Richtwerte stehen auch auf der <a href="/preise/">Preisseite</a>.</p></noscript>
       <p class="unter-hinweis">Richtwerte für den {richtwerte.region}. Schätzung, keine Zusage. Sie bestimmen den Preis selbst und erhalten die volle Miete.</p>
       <a class="btn btn-primaer btn-voll" href={formular} data-melden>Platz jetzt anbieten</a>
       {vollerRechner && <p class="rechner-mehr"><a class="weiter" href={vollerRechner}>Ausführlicher Verdienstrechner</a></p>}
@@ -85,6 +86,7 @@ const formular = link('platzAnbieten') ?? '/platz-anbieten/';
       let index = verfuegbar.findIndex((k) => k.wert === klasseWert);
       if (!lager && index < 0) { index = verfuegbar.length - 1; klasseWert = verfuegbar[index].wert; }
       regler.value = String(lager ? qm : index);
+      regler.setAttribute('aria-valuetext', lager ? `${qm} Quadratmeter` : verfuegbar[index].titel);
       const klasse = verfuegbar[index];
 
       ausstattung.hidden = !art.ausstattung;
@@ -127,14 +129,14 @@ const formular = link('platzAnbieten') ?? '/platz-anbieten/';
   .rechner fieldset[hidden] { display: none; }
   .rechner .chip { min-height: 2.75rem; padding: 0.45rem 0.85rem; font-size: 1rem; }
   input[type='range'] { width: 100%; min-height: 2.75rem; accent-color: var(--ueberschrift); cursor: pointer; }
-  .rechner label output { font-weight: 800; color: var(--ueberschrift); }
+  .rechner label output { font-weight: 600; color: var(--ueberschrift); }
   .klassen-skala { display: flex; justify-content: space-between; font-size: 0.8125rem; font-weight: 600; color: var(--text); margin-top: -0.25rem; }
   .passt { margin: 0.6rem 0 0; padding: 0.5rem 0.75rem; background: var(--tertiaer); border-radius: var(--r-klein); font-size: 0.95rem; font-weight: 600; color: var(--ueberschrift); min-height: 2.6rem; }
   .passt[hidden] { display: block; visibility: hidden; }
   .rechner-ausgabe { background: var(--sekundaer); border-radius: var(--r); padding: 1.5rem; }
-  .rechner-label { margin: 0; font-weight: 700; color: var(--text); }
-  .rechner-jahr { margin: 0.25rem 0 0; font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--ueberschrift); font-variant-numeric: tabular-nums; }
-  .rechner-monat { margin: 0.25rem 0 1rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .rechner-label { margin: 0; font-weight: 600; color: var(--text); }
+  .rechner-jahr { margin: 0.25rem 0 0; font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--ueberschrift); }
+  .rechner-monat { margin: 0.25rem 0 1rem; font-weight: 600; color: var(--text); }
   .rechner-ausgabe .btn { margin-top: 1rem; }
   .rechner-mehr { margin: 0.5rem 0 0; }
 </style>

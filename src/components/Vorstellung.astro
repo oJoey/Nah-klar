@@ -1,0 +1,23 @@
+---
+// Wer steht dahinter? Erscheint erst, wenn in site.ts unter person Name und Text eingetragen sind.
+import Foto from './Foto.astro';
+import { site } from '../config/site';
+import { kontaktHtml } from '../lib/kontakt';
+const p = site.person;
+---
+{p.name && p.text && (
+  <section class="abschnitt">
+    <div class:list={['wrap vorstellung', { 'mit-foto': !!p.foto }]}>
+      {p.foto && <Foto name={p.foto} alt={p.name} seiten="4 / 5" breiten={[320, 640]} sizes="(min-width: 48rem) 20rem, 90vw" />}
+      <div>
+        <h2>{p.name}, {p.rolle}</h2>
+        <p class="einleitung">{p.text}</p>
+        <p>Sie erreichen mich <Fragment set:html={kontaktHtml} />.</p>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .vorstellung { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 48rem) { .mit-foto { grid-template-columns: 20rem 1fr; gap: 4rem; } }
+</style>

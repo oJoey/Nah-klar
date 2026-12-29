@@ -5,12 +5,12 @@ import Basis from './Basis.astro';
 import { site } from '../config/site';
 import { seiten, link, type SeitenSchluessel } from '../config/seiten';
 import { jsonLd } from '../lib/texte';
+import Foto from '../components/Foto.astro';
 
 interface Props {
   seite: SeitenSchluessel;
   titel: string;          // <title> für Google
   beschreibung: string;   // Meta-Beschreibung
-  kicker: string;
   einleitung: string;
   stand?: string;         // z. B. '2026-11-01', nur bei Ratgebern angezeigt
   verwandt?: SeitenSchluessel[];
@@ -21,9 +21,11 @@ interface Props {
   autor?: string;                        // z. B. 'Redaktion'
   lesezeit?: number;                     // Minuten
   inhalt?: { id: string; titel: string }[]; // Inhaltsverzeichnis
+  bild?: string;                         // Foto rechts im Kopfbereich (src/assets/bilder/<name>.jpg)
+  bildAlt?: string;
   kurz?: string[];                       // „Das Wichtigste in Kürze“
 }
-const { seite, titel, beschreibung, kicker, einleitung, stand, verwandt = [], fuer = 'mieter', eltern = 'werkzeuge', typ = 'Article', autor, lesezeit, inhalt = [], kurz = [] } = Astro.props;
+const { seite, titel, beschreibung, einleitung, stand, verwandt = [], fuer = 'mieter', eltern = 'werkzeuge', typ = 'Article', autor, lesezeit, inhalt = [], kurz = [], bild, bildAlt = '' } = Astro.props;
 const s = seiten[seite];
 const kruemel = [...(eltern && eltern !== seite ? [{ name: seiten[eltern].titel, pfad: seiten[eltern].pfad }] : []), { name: s.titel, pfad: s.pfad }];
 const standText = stand ? new Date(stand).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }) : '';
@@ -53,20 +55,21 @@ const artikel = typ === 'Article'
     ...(typ === 'AboutPage' || typ === 'ContactPage' ? { mainEntity: { '@id': `${site.url}/#organisation` } } : {}),
   };
 const cta = fuer === 'vermieter'
-  ? { titel: 'Sie haben Platz frei?', text: 'Bieten Sie ihn in zwei Minuten an. Für Vermieter immer kostenlos.', knopf: 'Platz anbieten', href: link('platzAnbieten') }
-  : { titel: 'Sie suchen einen Platz?', text: 'Legen Sie einen Suchauftrag an. Wir melden uns mit passenden Plätzen in Ihrer Nähe.', knopf: 'Platz finden', href: link('suchauftrag') };
+  ? { titel: 'Sie haben Platz frei?', text: 'Bieten Sie ihn in wenigen Minuten an. Für Vermieter immer kostenlos.', knopf: 'Platz anbieten', href: link('platzAnbieten') }
+  : { titel: 'Sie suchen einen Platz?', text: 'Legen Sie einen Suchauftrag an. Wir melden uns mit passenden Plätzen in Ihrer Nähe.', knopf: 'Suchauftrag starten', href: link('suchauftrag') };
 ---
 <Basis titel={titel} beschreibung={beschreibung} brotkruemel={kruemel}>
   <script type="application/ld+json" set:html={jsonLd(artikel)} />
-  <section class="ratgeber-kopf abschnitt-grau">
-    <div class="held-muster" aria-hidden="true"></div>
-    <div class="wrap">
-      <p class="kicker">{kicker}</p>
+  <section class="ratgeber-kopf">
+    <div class:list={['wrap', { 'mit-bild': bild }]}>
+      <div>
       <h1><slot name="h1" /></h1>
       <p class="einleitung">{einleitung}</p>
       {(standText || autor || lesezeit) && (
         <p class="stand">{[standText && `Stand: ${standText}`, lesezeit && `Lesezeit: ${lesezeit} Minuten`, autor && `Von: ${autor}`].filter(Boolean).join(' · ')}</p>
       )}
+      </div>
+      {bild && <Foto name={bild} alt={bildAlt} seiten="4 / 3" breiten={[480, 720, 1024]} sizes="(min-width: 56rem) 40vw, 100vw" eager />}
     </div>
   </section>
 
@@ -102,8 +105,8 @@ const cta = fuer === 'vermieter'
     </section>
   )}
 
-  <section class="abschnitt abschnitt-dunkel">
-    <div class="wrap ratgeber-cta">
+  <section class="abschnitt-band">
+    <div class="wrap abschluss-zeile">
       <div>
         <h2>{cta.titel}</h2>
         <p class="einleitung">{cta.text}</p>
@@ -113,16 +116,15 @@ const cta = fuer === 'vermieter'
   </section>
 </Basis>
 <style>
-  .ratgeber-kopf { position: relative; overflow: hidden; padding-block: clamp(2rem, 6vw, 4.5rem); }
-  .ratgeber-kopf .wrap { position: relative; }
-  .ratgeber-kopf h1 { max-width: 20ch; }
+  .ratgeber-kopf { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem); }
+  .ratgeber-kopf + :global(.abschnitt:not(.abschnitt-grau)) { border-top: 1px solid var(--linie); }
+  .mit-bild { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 56rem) { .mit-bild { grid-template-columns: 1.15fr 1fr; gap: 4rem; } }
+  .ratgeber-kopf h1 { max-width: 20ch; margin-bottom: 1.25rem; }
   .ratgeber-kopf .einleitung { margin-bottom: 0.75rem; }
-  .stand { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--text); }
+  .stand { margin: 0; font-size: 0.9375rem; color: var(--text-leise); }
   .weitere-titel { font-size: clamp(1.5rem, 3vw, 2rem); }
   .weitere { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
-  .ratgeber-cta { display: grid; gap: 1.5rem; align-items: center; }
-  .ratgeber-cta .einleitung { margin: 0; }
-  @media (min-width: 52rem) { .ratgeber-cta { grid-template-columns: 1fr auto; gap: 3rem; } }
   .artikel-start { padding-bottom: 0; }
   .artikel-start-raster { display: grid; gap: 1.5rem; align-items: start; }
   @media (min-width: 56rem) { .artikel-start-raster { grid-template-columns: 1.4fr 1fr; gap: 3rem; } }

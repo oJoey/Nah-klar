@@ -1,14 +1,14 @@
 ---
 // Suchauftrag für Mieter: 3 Schritte, fast nur Auswahl. Feldnamen = spätere Datenbankspalten (siehe docs/plan-inserate.md).
-// mitWohnmobilZahl: Hinweis mit der KBA-Zahl bei Art Wohnmobil. Auf /mieten/ aus (Zahl nur im Wohnmobil-Kontext).
-import { wohnmobilHinweis } from '../data/nachfrage';
 import Chips from './Chips.astro';
 import FormVersteckt from './FormVersteckt.astro';
 import Datenschutzhinweis from './Datenschutzhinweis.astro';
 import o from '../data/optionen.json';
 import { zahlung } from '../config/zahlung';
-interface Props { mitWohnmobilZahl?: boolean; art?: string }
-const { mitWohnmobilZahl = true, art } = Astro.props;
+import { site } from '../config/site';
+import { texte, abschlussHinweis } from '../lib/texte';
+interface Props { art?: string }
+const { art } = Astro.props;
 const fahrzeuge = o.mieter_art.filter((a) => a.groesse === 'fahrzeug').map((a) => a.wert).join(',');
 const mitHoehe = o.mieter_art.filter((a) => a.hoehe).map((a) => a.wert).join(',');
 const lager = o.mieter_art.filter((a) => a.groesse === 'flaeche').map((a) => a.wert).join(',');
@@ -19,34 +19,33 @@ const mitStrom = o.mieter_art.filter((a) => a.strom).map((a) => a.wert).join(','
   <ol class="fortschritt" hidden><li>Was</li><li>Größe und Ort</li><li>Wünsche</li><li>Kontakt</li></ol>
 
   <fieldset class="form-schritt">
-    <h3 tabindex="-1">Was suchen Sie?</h3>
+    <h2 tabindex="-1"><span class="sr-only">Schritt 1 von 4: </span>Was suchen Sie?</h2>
     <fieldset class="form-gruppe">
       <legend class="sr-only">Art</legend>
       <Chips name="mieter_art" optionen={o.mieter_art} pflicht gross vorwahl={art} />
     </fieldset>
-    {mitWohnmobilZahl && <p class="wohnmobil-hinweis" data-wenn="mieter_art" data-werte="wohnmobil-wohnwagen" hidden>{wohnmobilHinweis}</p>}
     <div class="form-knoepfe"><button class="btn btn-primaer btn-gross" type="button" data-weiter hidden>Weiter</button></div>
   </fieldset>
 
   <fieldset class="form-schritt">
-    <h3 tabindex="-1">Wie groß, und wo?</h3>
+    <h2 tabindex="-1"><span class="sr-only">Schritt 2 von 4: </span>Wie groß, und wo?</h2>
     <div data-wenn="mieter_art" data-werte={fahrzeuge}>
       <fieldset class="form-gruppe">
         <legend>Länge des Fahrzeugs</legend>
-        <Chips name="laenge_max" optionen={o.laenge_max} pflichtWennSichtbar />
+        <Chips name="laenge_max" optionen={o.laenge_max} pflichtWennSichtbar meldung="Bitte wählen Sie eine Länge." bedingt={{ 'kein-fahrzeug': { wenn: 'mieter_art', werte: 'garage' } }} />
       </fieldset>
       <fieldset class="form-gruppe" data-wenn="mieter_art" data-werte={mitHoehe}>
         <legend>Höhe des Fahrzeugs</legend>
-        <Chips name="hoehe_max" optionen={o.hoehe_max} pflichtWennSichtbar />
+        <Chips name="hoehe_max" optionen={o.hoehe_max} pflichtWennSichtbar meldung="Bitte wählen Sie eine Höhe." />
       </fieldset>
     </div>
     <fieldset class="form-gruppe" data-wenn="mieter_art" data-werte={lager}>
       <legend>Benötigte Fläche</legend>
-      <Chips name="flaeche_max" optionen={o.flaeche_max} pflichtWennSichtbar />
+      <Chips name="flaeche_max" optionen={o.flaeche_max} pflichtWennSichtbar meldung="Bitte wählen Sie eine Fläche." />
     </fieldset>
     <div class="feld">
       <label for="sa-ort">PLZ oder Ort</label>
-      <input id="sa-ort" name="ort" type="text" autocomplete="postal-code" required maxlength="60" placeholder="z. B. 71032 oder Böblingen" />
+      <input id="sa-ort" name="ort" type="text" autocomplete="off" required maxlength="60" placeholder="z. B. 71032 oder Böblingen" />
     </div>
     <fieldset class="form-gruppe">
       <legend>Umkreis</legend>
@@ -59,19 +58,27 @@ const mitStrom = o.mieter_art.filter((a) => a.strom).map((a) => a.wert).join(','
   </fieldset>
 
   <fieldset class="form-schritt">
-    <h3 tabindex="-1">Was ist Ihnen wichtig?</h3>
+    <h2 tabindex="-1"><span class="sr-only">Schritt 3 von 4: </span>Was ist Ihnen wichtig?</h2>
     <fieldset class="form-gruppe">
       <legend>Wünsche <span class="optional">(optional, Mehrfachauswahl)</span></legend>
       <Chips name="wuensche" optionen={o.wuensche} mehrfach bedingt={{ strom: { wenn: 'mieter_art', werte: mitStrom } }} />
     </fieldset>
     <fieldset class="form-gruppe">
-      <legend>Budget pro Monat</legend>
+      <legend>Budget pro Monat <span class="optional">(inklusive Servicegebühr)</span></legend>
       <Chips name="budget_max" optionen={o.budget_max} vorwahl="egal" />
     </fieldset>
     <fieldset class="form-gruppe">
       <legend>Ab wann?</legend>
       <Chips name="ab_wann" optionen={o.ab_wann} vorwahl="sofort" />
     </fieldset>
+    <fieldset class="form-gruppe">
+      <legend>Wie lange?</legend>
+      <Chips name="mietdauer" optionen={o.mietdauer} vorwahl="offen" />
+    </fieldset>
+    <div class="feld">
+      <label for="sa-bemerkung">Was sollten wir noch wissen? <span class="optional">(optional)</span></label>
+      <textarea id="sa-bemerkung" name="bemerkung" rows="3" maxlength="600" placeholder="z. B. Breite, Gewicht oder ein Wunschtermin"></textarea>
+    </div>
     <div class="form-knoepfe">
       <button class="btn btn-rahmen btn-gross" type="button" data-zurueck hidden>Zurück</button>
       <button class="btn btn-primaer btn-gross" type="button" data-weiter hidden>Weiter</button>
@@ -79,21 +86,21 @@ const mitStrom = o.mieter_art.filter((a) => a.strom).map((a) => a.wert).join(','
   </fieldset>
 
   <fieldset class="form-schritt">
-    <h3 tabindex="-1">Wohin dürfen wir Vorschläge schicken?</h3>
+    <h2 tabindex="-1"><span class="sr-only">Schritt 4 von 4: </span>Wohin dürfen wir Vorschläge schicken?</h2>
     <div class="feld">
       <label for="sa-vorname">Vorname</label>
       <input id="sa-vorname" name="vorname" type="text" autocomplete="given-name" required maxlength="60" />
     </div>
     <div class="feld">
       <label for="sa-email">E-Mail</label>
-      <input id="sa-email" name="email" type="email" autocomplete="email" required maxlength="100" />
+      <input id="sa-email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" autocomplete="email" required maxlength="100" />
     </div>
     <div class="feld">
       <label for="sa-telefon">Telefon <span class="optional">(optional)</span></label>
       <input id="sa-telefon" name="telefon" type="tel" autocomplete="tel" maxlength="30" />
-      <label class="haken-wahl" data-wenn-ausgefuellt="telefon"><input type="checkbox" name="whatsapp_ok" value="ja" /> Ich bin per WhatsApp erreichbar</label>
+      {site.whatsappNummer && <label class="haken-wahl" data-wenn-ausgefuellt="telefon"><input type="checkbox" name="whatsapp_ok" value="ja" /> Sie dürfen mir per WhatsApp schreiben (jederzeit widerrufbar)</label>}
     </div>
-    <p class="hinweis">Gut zu wissen: Bei einer Miete zahlen Sie eine Kaution von einer Monatsmiete (mindestens {zahlung.kautionMinEuro} €) direkt an den Vermieter.</p>
+    <p class="hinweis">Der Suchauftrag kostet nichts. Erst wenn Sie einen Platz mieten, zahlen Sie jeden Monat die Miete an den Vermieter{texte.servicegebuehr && ` und ${texte.prozent} davon als Servicegebühr an uns. In unseren Vorschlägen ist beides schon zusammengerechnet`}. Einmalig kommt die Kaution an den Vermieter dazu: eine Monatsmiete, mindestens {zahlung.kautionMinEuro} €. {site.vermittlungsgebuehr.aktiv && <Fragment set:html={abschlussHinweis()} />}</p>
     <div class="form-knoepfe">
       <button class="btn btn-rahmen btn-gross" type="button" data-zurueck hidden>Zurück</button>
       <button class="btn btn-primaer btn-gross" type="submit">Suchauftrag absenden</button>
@@ -101,7 +108,3 @@ const mitStrom = o.mieter_art.filter((a) => a.strom).map((a) => a.wert).join(','
     <Datenschutzhinweis />
   </fieldset>
 </form>
-
-<style>
-  .wohnmobil-hinweis { margin: 0.75rem 0 0; padding: 0.75rem 1rem; background: var(--tertiaer); border-radius: var(--r); font-weight: 600; color: var(--ueberschrift); }
-</style>

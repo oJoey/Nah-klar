@@ -12,7 +12,7 @@ Die Seiten bleiben `noindex` und stehen nicht in der Sitemap, bis in `src/config
   - eine **Abschlussgebühr** von 19 € bzw. 39 €, nur wenn ein Mietvertrag zustande kommt (Startaktion: entfällt bis 31.01.2027),
   - eine monatliche **Servicegebühr** von 10 % der Miete für die Dauer des Mietverhältnisses (Betreuung, Zahlungserinnerung, Vorlagen, Nachvermittlung).
 - Miete und Kaution fließen direkt zwischen Mieter und Vermieter. Später geplant: Einzug der Miete über Stripe Connect (dann DAC7-Meldung, Empfangsvollmacht usw., siehe `docs/stripe-connect.md`).
-- Mustermietvertrag wird gestellt (noch nicht erstellt).
+- Mustermietvertrag wird gestellt (Entwurf: `docs/mustermietvertrag-entwurf.docx`).
 
 ## Wichtigste offene Fragen (nach Risiko sortiert)
 
@@ -28,10 +28,20 @@ Die Seiten bleiben `noindex` und stehen nicht in der Sitemap, bis in `src/config
 4. **Servicegebühr als Dauerschuldverhältnis.** Wirksamkeit der Kopplung an die Laufzeit des Mietvertrags (§ 309 Nr. 9 BGB) und der Leistungsbeschreibung in § 2 Abs. 2. Reicht die Gegenleistung, damit die Gebühr nicht als verdeckte Provision ohne Leistung gilt?
 5. **Umgehungsklausel** (§ 6 Abs. 2 bzw. 3 AGB: Gebühr auch bei Vertragsschluss ohne uns binnen 12 Monaten). Mit Maklerrecht (§ 652 BGB, Kausalität) und AGB-Recht vereinbar?
 6. **Rechtsdienstleistungsgesetz.** Zahlungserinnerungen im Auftrag des Vermieters und Hilfe bei Problemen zwischen den Parteien: wo ist die Grenze zur erlaubnispflichtigen Rechtsdienstleistung oder zum Inkasso? Der Entwurf vermeidet „Streitschlichtung“ bewusst.
-7. **Herkunfts-Speicherung im Session Storage** (`src/layouts/Basis.astro`, für UTM- und Flyer-Parameter). Nach § 25 TDDDG braucht jede Speicherung auf dem Endgerät eine Einwilligung, außer sie ist unbedingt erforderlich. Das ist hier fraglich. Alternativen: entfernen (Umami erfasst UTM-Parameter ohnehin) oder Einwilligung einholen. **Ich empfehle das Entfernen.**
+7. **Herkunft (UTM- und Flyer-Parameter): erledigt.** Die Angaben wandern nur noch in der Adresszeile von Seite zu Seite, im Browser wird nichts mehr gespeichert (`src/layouts/Basis.astro`).
 8. **Datenweitergabe an die Gegenseite** (Datenschutz, Abschnitt „Weitergabe“) beschreibt den *geplanten* Ablauf (erst Ortsteil, Vorname, dann Name und Adresse nach Zustimmung beider). Er muss genau der Praxis entsprechen.
 9. **Mahnpauschale 2,50 €** (§ 7 Abs. 3 AGB): Höhe und Formulierung nach § 309 Nr. 5 BGB.
 10. **Haftungsklausel** (§ 9): Standardformulierung, bitte auf aktuelle Rechtsprechung prüfen.
+
+11. **AGB in den Vertrag einbeziehen.** Das Suchformular verweist nicht auf die AGB. Vorschlag: Vor dem Mietvertrag Preise, AGB und Widerrufsbelehrung in Textform schicken und die ausdrückliche Zustimmung des Mieters einholen, sonst sind Service- und Abschlussgebühr kaum durchsetzbar (§ 305 Abs. 2 BGB). Eine Zahlungspflicht direkt im Formular würde einen Bestellknopf nach § 312j BGB verlangen.
+12. **Impressum vor dem ersten öffentlichen Aufruf.** `noindex` ersetzt keine Anbieterangaben (§ 5 DDG, Art. 13 DSGVO). Bis alles eingetragen ist, die Vorschau mit Passwort schützen.
+13. **KI-Bilder.** Impressum und Fußzeile kennzeichnen sie. Reicht das nach Art. 50 der KI-Verordnung?
+
+14. **Mustermietvertrag (Entwurf).** Bitte besonders prüfen:
+    - Kündigungsfrist ein Monat zum Monatsende: kürzer als § 580a Abs. 1 Nr. 3 BGB (dritter Werktag zum Ablauf des übernächsten Monats). Als vorformulierte Klausel für beide Seiten zulässig?
+    - Haftung: Ausschluss der verschuldensunabhängigen Haftung für anfängliche Mängel (§ 536a Abs. 1 BGB) und Begrenzung bei leichter Fahrlässigkeit (§ 309 Nr. 7 BGB).
+    - Kaution ohne Verzinsung, Ausschluss von § 545 BGB, feste Mietzeit ohne ordentliche Kündigung.
+    - Wer gilt als Verwender der Klauseln (Vermieter oder Plattform), und ist das Bereitstellen des Musters mit dem Rechtsdienstleistungsgesetz vereinbar?
 
 ## Vom Betreiber selbst zu erledigen
 
@@ -40,7 +50,7 @@ Die Seiten bleiben `noindex` und stehen nicht in der Sitemap, bis in `src/config
 - [ ] Gewerbe anmelden
 - [ ] Auftragsverarbeitungsverträge abschließen: Netlify, Umami, später Resend (jeweils im Konto)
 - [ ] Prüfen, ob Netlify auf der Liste des EU-US Data Privacy Framework steht (dataprivacyframework.gov), sonst Text anpassen
-- [ ] Mustermietvertrag erstellen und mitprüfen lassen
+- [ ] Mustermietvertrag (`docs/mustermietvertrag-entwurf.docx`) prüfen lassen
 - [ ] Nach der Prüfung: „Stand“-Datum in Datenschutz und AGB anpassen
 
 ## Bewusst weggelassen
