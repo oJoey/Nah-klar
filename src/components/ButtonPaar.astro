@@ -1,6 +1,6 @@
 ---
 import { link } from '../config/seiten';
-// mieterZuerst: „Platz finden“ als Haupt-Button (Startseite), sonst „Platz anbieten“.
+// mieterZuerst: „Platz suchen“ als Haupt-Button (Startseite), sonst „Platz anbieten“.
 interface Props { finden?: boolean; mieterZuerst?: boolean; }
 const { finden = true, mieterZuerst = false } = Astro.props;
 ---
@@ -8,7 +8,7 @@ const { finden = true, mieterZuerst = false } = Astro.props;
   {mieterZuerst ? (
     <>
       <div>
-        <a class="btn btn-primaer btn-gross" href={link('suchauftrag')}>Platz finden</a>
+        <a class="btn btn-primaer btn-gross" href={link('suchauftrag')}>Platz suchen</a>
         <p class="unter-hinweis">Suchauftrag kostenlos, in 1 Minute</p>
       </div>
       <div>
@@ -23,7 +23,7 @@ const { finden = true, mieterZuerst = false } = Astro.props;
       </div>
       {finden && (
         <div>
-          <a class="btn btn-rahmen btn-gross" href={link('suchauftrag')}>Platz finden</a>
+          <a class="btn btn-rahmen btn-gross" href={link('suchauftrag')}>Platz suchen</a>
           <p class="unter-hinweis">Suchauftrag kostenlos, in 1 Minute</p>
         </div>
       )}

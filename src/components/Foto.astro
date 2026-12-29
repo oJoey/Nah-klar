@@ -15,10 +15,16 @@ interface Props {
 }
 const { name, alt, seiten = '4 / 3', breiten = [480, 800, 1200], sizes = '(min-width: 60rem) 50vw, 100vw', eager = false, class: klasse } = Astro.props;
 const treffer = bild(name);
+// Im Zielformat zuschneiden statt nur per CSS: sonst wird ein Querformat im Hochformat-Rahmen hochskaliert und unscharf.
+const [sb, sh] = seiten.split('/').map(Number);
+const r = treffer && sb && sh ? sb / sh : 0;
+const w = r ? Math.floor(Math.min(treffer!.src.width, treffer!.src.height * r)) : 0;
+const zuschnitt = r ? { width: w, height: Math.round(w / r), fit: 'cover' as const, position: name === 'garage' ? 'right' : 'center' } : {};
+const weiten = r ? [...new Set(breiten.map((b) => Math.min(b, w)))] : breiten;
 ---
 <div class:list={['foto', klasse]} style={`--seiten: ${seiten}`}>
   {treffer ? (
-    <Picture src={treffer.src} alt={alt} formats={['avif', 'webp']} widths={breiten} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <Picture src={treffer.src} alt={alt} formats={['avif', 'webp']} {...zuschnitt} widths={weiten} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   ) : (
     <div class="foto-platzhalter" role="img" aria-label={alt} style="position:absolute;inset:0">
       <span>{alt}<small>Platzhalter: {name}.jpg</small></span>

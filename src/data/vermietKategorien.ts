@@ -44,14 +44,14 @@ export const vermietKategorien: VermietKategorie[] = [
   {
     seite: 'vermietenGarage', keyword: 'Garage vermieten', art: 'garage', icon: 'garage',
     titel: 'Garage vermieten an Nachbarn',
-    beschreibung: 'Garage vermieten an Privatleute in Baden-Württemberg: für Auto, Motorrad, Oldtimer oder als Lager. Richtwerte, Checkliste und kostenloses Anbieten.',
+    beschreibung: 'Garage vermieten an Privatleute in Baden-Württemberg: für Auto, Motorrad oder Oldtimer. Richtwerte, Checkliste und kostenloses Anbieten.',
     h1: ['', 'Garage vermieten', ', die Sie selbst nicht brauchen'],
     einleitung: 'Garagen sind in vielen Wohngebieten knapp. Wenn Ihre leer steht oder nur als Abstellraum dient, kann sie jeden Monat Miete bringen.',
     richtwerte: { arten: ['garage'], klassen: ['5', '7', '9'], lager: false },
-    gesucht: ['Autofahrer ohne eigenen Stellplatz', 'Motorrad- und Oldtimerbesitzer, die abschließbar parken möchten', 'Leute, die Reifen, Fahrräder oder Möbel trocken lagern wollen', 'Besitzer kleiner Wohnwagen, wenn Tor und Höhe passen'],
-    checkliste: ['Torbreite, Torhöhe und Innenmaße messen', 'Drei Fotos machen: Zufahrt, Garage innen, Tor', 'Klären, wie der Mieter hineinkommt: Schlüssel, Handsender oder Schloss', 'Überlegen, ob Strom genutzt werden darf', 'Festlegen, ob die Garage auch als Lager genutzt werden darf'],
+    gesucht: ['Autofahrer ohne eigenen Stellplatz', 'Motorrad- und Oldtimerbesitzer, die abschließbar parken möchten', 'Leute, die Reifen und Fahrräder trocken unterstellen wollen', 'Besitzer kleiner Wohnwagen, wenn Tor und Höhe passen'],
+    checkliste: ['Torbreite, Torhöhe und Innenmaße messen', 'Drei Fotos machen: Zufahrt, Garage innen, Tor', 'Klären, wie der Mieter hineinkommt: Schlüssel, Handsender oder Schloss', 'Überlegen, ob Strom genutzt werden darf', 'Klären, ob neben dem Fahrzeug etwas gelagert werden darf'],
     faq: [
-      { frage: 'Darf der Mieter die Garage auch als Lager nutzen?', antwort: 'Das entscheiden Sie. Halten Sie im Mustervertrag fest, wofür die Garage genutzt werden darf, etwa nur zum Parken oder auch zum Lagern.' },
+      { frage: 'Darf der Mieter die Garage auch als Lager nutzen?', antwort: 'Das hängt nicht nur von Ihnen ab. Viele Garagen sind baurechtlich nur für Fahrzeuge vorgesehen, und in Tief- und Sammelgaragen sind Möbel und Kartons aus Brandschutzgründen meist nicht erlaubt. Fragen Sie vorher beim Baurechtsamt und, falls vorhanden, bei der Eigentümergemeinschaft nach.' },
       { frage: 'Wie gibt der Mieter den Schlüssel zurück?', antwort: 'Bei der Übergabe und beim Auszug wird ein Protokoll mit Fotos erstellt, darin steht auch die Anzahl der Schlüssel oder Handsender.' },
       faqKosten, faqMieter, faqKaution, faqKuendigen,
     ],

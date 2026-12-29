@@ -18,47 +18,48 @@ import { seiten, istLive, link, type SeitenSchluessel } from '../config/seiten';
 import { kategorien } from '../data/kategorien';
 import { vermieterVorteile } from '../data/vorteile';
 import { startorte } from '../data/startorte';
-import { texte } from '../lib/texte';
+import { texte, abschlussLeiste } from '../lib/texte';
 import { kontaktHtml } from '../lib/kontakt';
 
 const startKategorien = kategorien.filter((k) => k.startseite !== false);
 const fotoText: Record<string, string> = {
-  'wohnmobil-wohnwagen': 'Wohnmobil unter einem Schleppdach neben einer Scheune',
+  'wohnmobil-wohnwagen': 'Wohnmobil in der Einfahrt eines Wohnhauses',
   'anhaenger-boot': 'Boot unter weißer Plane auf einem Trailer',
   'auto-motorrad': 'Offene Garage neben einem Fachwerkhaus, darin ein Motorrad',
   'lagerraum': 'Heller Kellerraum mit Regalen, Kisten und Reifen',
 };
 // Im Hero steht schon das Wohnmobil auf dem Hof, die Kachel zeigt deshalb ein anderes Motiv
-const fotoName = (art: string) => (art === 'wohnmobil-wohnwagen' ? 'ablauf-vorschlag' : `kategorie-${art}`);
+const fotoName = (art: string) => (art === 'wohnmobil-wohnwagen' ? 'wohnmobil' : `kategorie-${art}`);
 
 const such = link('suchauftrag')!;
 const orte = startorte.map((o) => ({ ort: o.ort, href: o.pfad ?? `${such}?ort=${encodeURIComponent(o.ort)}` }));
 
-// Die vier Fragen, die sonst erst im Kleingedruckten beantwortet werden
+// Die Fragen, die sonst erst im Kleingedruckten beantwortet werden
 const frist = zahlung.kuendigungsfristMonate === 1 ? '1 Monat' : `${zahlung.kuendigungsfristMonate} Monate`;
 const bedingungen = [
   { wert: '0 €', text: 'für Vermieter, vom Anbieten bis zum Vertrag' },
-  ...(texte.servicegebuehr ? [{ wert: texte.prozent, text: 'Servicegebühr für Mieter, im genannten Monatspreis schon enthalten' }] : []),
-  { wert: frist, text: 'Kündigungsfrist für beide Seiten, keine feste Laufzeit' },
-  { wert: '1 Monatsmiete', text: `Kaution, mindestens ${zahlung.kautionMinEuro} €, direkt an den Vermieter` },
+  ...(texte.servicegebuehr ? [{ wert: texte.prozent, text: 'Servicegebühr für Mieter, jeden Monat, im genannten Monatspreis schon enthalten' }] : []),
+  ...(site.vermittlungsgebuehr.aktiv ? [{ wert: `${site.vermittlungsgebuehr.garageAutoLager} oder ${site.vermittlungsgebuehr.wohnmobilAnhaengerBoot} €`, text: abschlussLeiste() }] : []),
+  { wert: frist, text: 'Kündigungsfrist im Mustervertrag, für beide Seiten' },
+  { wert: '1 Monatsmiete', text: `Kaution laut Mustervertrag, mindestens ${zahlung.kautionMinEuro} €, direkt an den Vermieter` },
 ];
 
 const sicherheit = [
-  { titel: 'Angaben geprüft, bevor Sie losfahren', text: 'Wir sehen uns Fotos, Maße und Zufahrt jeder Fläche an und fragen nach, wenn etwas unklar ist.' },
+  { titel: 'Angaben durchgesehen, bevor Sie losfahren', text: 'Wir gehen Fotos, Maße und Zufahrt jeder Fläche durch und fragen nach, wenn etwas unklar ist. Vor Ort sehen Sie sich den Platz selbst an.' },
   { titel: 'Schriftlicher Mietvertrag', text: 'Miete, Kaution, Kündigung und Zufahrtszeiten stehen im Mustervertrag. Sie lesen ihn vor der Zusage in Ruhe.' },
   { titel: 'Die Adresse bleibt geschützt', text: 'Interessenten sehen zuerst nur den Ortsteil. Die genaue Adresse gibt es zur Besichtigung.' },
-  { titel: 'Fotos bei Ein- und Auszug', text: 'Der Zustand wird festgehalten. Das erspart beiden Seiten Streit über Schäden.' },
+  { titel: 'Fotos bei Ein- und Auszug', text: 'Der Zustand wird festgehalten. Das hilft, wenn später etwas unklar ist.' },
 ];
 
 const beitraege = ([
   { seite: 'diebstahlschutz', text: 'Platzwahl, Schlösser und Tracker für Wohnwagen, Wohnmobil und Anhänger.', foto: 'ratgeber-diebstahlschutz', alt: 'Wohnwagen unter einem Carport neben einem Wohnhaus' },
   { seite: 'winterplatzVergleich', text: 'Halle, Scheune oder Carport: Welcher Winterplatz passt zu Ihrem Fahrzeug?', foto: 'scheune-wohnwagen', alt: 'Zwei Wohnwagen in einer offenen Holzscheune' },
-  { seite: 'passtWohnmobil', text: 'Länge, Breite und Höhe eingeben und sehen, ob es durch Tor und Zufahrt passt.', foto: 'wohnmobil', alt: 'Wohnmobil in der Einfahrt eines Wohnhauses' },
+  { seite: 'passtWohnmobil', text: 'Länge, Breite und Höhe eingeben und sehen, ob es durch Tor und Zufahrt passt.', foto: 'garage', alt: 'Garage mit weißem Tor neben einer Hecke' },
 ] satisfies { seite: SeitenSchluessel; text: string; foto: string; alt: string }[]).filter((t) => istLive(t.seite));
 ---
 <Basis
   titel={`Stellplatz, Garage und Lagerraum mieten in Baden-Württemberg | ${site.name}`}
-  beschreibung="Stellplatz für Wohnmobil, Anhänger oder Auto, Garage oder Lagerraum bei Privatleuten in Baden-Württemberg mieten oder vermieten. Mustervertrag, geprüfte Angaben, persönlicher Ansprechpartner."
+  beschreibung="Stellplatz für Wohnmobil, Anhänger oder Auto, Garage oder Lagerraum bei Privatleuten in Baden-Württemberg mieten oder vermieten. Mit Mustervertrag."
 >
   <section class="held">
     <div class="wrap held-raster">
@@ -70,14 +71,16 @@ const beitraege = ([
           <div class="feld">
             <label for="such-art">Was möchten Sie unterstellen?</label>
             <select id="such-art" name="mieter_art">
+              <option value="">Bitte wählen</option>
               {startKategorien.map((k) => <option value={k.art}>{k.kurz}</option>)}
+              <option value="garage">Garage</option>
             </select>
           </div>
           <div class="feld">
             <label for="such-ort">PLZ oder Ort</label>
-            <input id="such-ort" name="ort" type="text" autocomplete="postal-code" maxlength="60" placeholder="z. B. 71032" />
+            <input id="such-ort" name="ort" type="text" autocomplete="off" maxlength="60" placeholder="z. B. 71032" />
           </div>
-          <button class="btn btn-primaer btn-gross" type="submit">Platz finden</button>
+          <button class="btn btn-primaer btn-gross" type="submit">Suchauftrag starten</button>
         </form>
         <p class="held-hinweis">Der Suchauftrag ist kostenlos und unverbindlich.<br />Sie haben selbst Platz? <a href={link('vermieten')}>Platz vermieten</a></p>
       </div>
@@ -88,7 +91,7 @@ const beitraege = ([
   <section class="bedingungen" aria-label="Kosten und Bedingungen auf einen Blick">
     <div class="wrap">
       <dl>
-        {bedingungen.map((b) => <div><dt>{b.wert}</dt><dd>{b.text}</dd></div>)}
+        {bedingungen.map((b) => <div><dt>{b.wert}</dt><dd set:html={b.text} /></div>)}
       </dl>
       {istLive('preise') && <p><a class="weiter" href={link('preise')}>Alle Preise und Gebühren</a></p>}
     </div>
@@ -100,7 +103,7 @@ const beitraege = ([
       <ul class="kategorien">
         {startKategorien.map((k) => (
           <li class="kategorie">
-            <Foto name={fotoName(k.art)} alt={fotoText[k.art] ?? k.kurz} seiten="4 / 5" breiten={[320, 480, 720]} sizes="(min-width: 60rem) 23vw, (min-width: 36rem) 45vw, 45vw" />
+            <Foto name={fotoName(k.art)} alt={fotoText[k.art] ?? k.kurz} seiten="4 / 5" breiten={[320, 480, 720]} sizes="(min-width: 60rem) 23vw, 45vw" />
             <h3><a href={link(k.seite)}>{k.kurz}</a></h3>
             <p>{k.kachelText}</p>
           </li>
@@ -198,11 +201,11 @@ const beitraege = ([
     </div>
   </section>
 
-  <section class="abschluss">
-    <div class="wrap">
+  <section class="abschnitt-band">
+    <div class="wrap abschluss-zeile">
       <div>
         <h2>Sagen Sie uns, was Sie suchen</h2>
-        <p>Eine Minute, ohne Konto. Wir melden uns {site.antwortzeit}.</p>
+        <p>In wenigen Minuten, ohne Konto. Wir melden uns {site.antwortzeit}.</p>
       </div>
       <a class="btn btn-primaer btn-gross" href={such}>Suchauftrag anlegen</a>
     </div>
@@ -217,7 +220,7 @@ const beitraege = ([
 
   .held { padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem); }
   .held-raster { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: minmax(0, 1fr); }
-  .held h1 { font-size: clamp(2.25rem, 4.5vw, 3.5rem); margin-bottom: 1.25rem; }
+  .held h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); margin-bottom: 1.25rem; }
   .held .einleitung { margin: 0; max-width: 35rem; }
   .suche { display: grid; gap: 1rem; margin-top: 2rem; padding: 1.25rem; }
   .suche .feld { margin: 0; min-width: 0; }
@@ -232,7 +235,7 @@ const beitraege = ([
   .bedingungen dt { font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 640; letter-spacing: -0.02em; line-height: 1.2; color: var(--anker); }
   .bedingungen dd { margin: 0.25rem 0 0; font-size: 1rem; line-height: 1.45; }
   .bedingungen p { margin: 0; }
-  @media (min-width: 60rem) { .bedingungen dl { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 60rem) { .bedingungen dl { grid-template-columns: repeat(5, 1fr); gap: 1.5rem 2rem; } }
 
   .kategorien, .beitraege { list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; display: grid; gap: 2rem 1rem; }
   .kategorien { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -273,14 +276,10 @@ const beitraege = ([
 
   .region { display: grid; gap: 2.5rem; align-items: center; }
   .orte { list-style: none; margin: 1.5rem 0 0.75rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-  .orte a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+  .orte a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   @media (min-width: 60rem) { .region { grid-template-columns: 1fr 1.1fr; gap: 5rem; } }
 
   .kopf-reihe { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; }
   .kopf-reihe h2 { margin: 0; }
 
-  .abschluss { background: var(--tertiaer); }
-  .abschluss .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; padding-block: clamp(2.5rem, 5vw, 4rem); }
-  .abschluss h2 { margin-bottom: 0.25rem; }
-  .abschluss p { margin: 0; }
 </style>

@@ -55,8 +55,8 @@ const artikel = typ === 'Article'
     ...(typ === 'AboutPage' || typ === 'ContactPage' ? { mainEntity: { '@id': `${site.url}/#organisation` } } : {}),
   };
 const cta = fuer === 'vermieter'
-  ? { titel: 'Sie haben Platz frei?', text: 'Bieten Sie ihn in zwei Minuten an. Für Vermieter immer kostenlos.', knopf: 'Platz anbieten', href: link('platzAnbieten') }
-  : { titel: 'Sie suchen einen Platz?', text: 'Legen Sie einen Suchauftrag an. Wir melden uns mit passenden Plätzen in Ihrer Nähe.', knopf: 'Platz finden', href: link('suchauftrag') };
+  ? { titel: 'Sie haben Platz frei?', text: 'Bieten Sie ihn in wenigen Minuten an. Für Vermieter immer kostenlos.', knopf: 'Platz anbieten', href: link('platzAnbieten') }
+  : { titel: 'Sie suchen einen Platz?', text: 'Legen Sie einen Suchauftrag an. Wir melden uns mit passenden Plätzen in Ihrer Nähe.', knopf: 'Suchauftrag starten', href: link('suchauftrag') };
 ---
 <Basis titel={titel} beschreibung={beschreibung} brotkruemel={kruemel}>
   <script type="application/ld+json" set:html={jsonLd(artikel)} />
@@ -105,8 +105,8 @@ const cta = fuer === 'vermieter'
     </section>
   )}
 
-  <section class="abschnitt abschnitt-dunkel">
-    <div class="wrap ratgeber-cta">
+  <section class="abschnitt-band">
+    <div class="wrap abschluss-zeile">
       <div>
         <h2>{cta.titel}</h2>
         <p class="einleitung">{cta.text}</p>
@@ -125,9 +125,6 @@ const cta = fuer === 'vermieter'
   .stand { margin: 0; font-size: 0.9375rem; color: var(--text-leise); }
   .weitere-titel { font-size: clamp(1.5rem, 3vw, 2rem); }
   .weitere { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
-  .ratgeber-cta { display: grid; gap: 1.5rem; align-items: center; }
-  .ratgeber-cta .einleitung { margin: 0; }
-  @media (min-width: 52rem) { .ratgeber-cta { grid-template-columns: 1fr auto; gap: 3rem; } }
   .artikel-start { padding-bottom: 0; }
   .artikel-start-raster { display: grid; gap: 1.5rem; align-items: start; }
   @media (min-width: 56rem) { .artikel-start-raster { grid-template-columns: 1.4fr 1fr; gap: 3rem; } }

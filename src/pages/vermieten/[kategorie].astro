@@ -27,6 +27,14 @@ const bilder: Partial<Record<SeitenSchluessel, [string, string]>> = {
 };
 const [bild, bildAlt] = bilder[k.seite] ?? [];
 const andere = vermietKategorien.filter((x) => x.seite !== k.seite && link(x.seite));
+// Startwert des Rechners: untere Grenze des Richtwerts (Fahrzeugplätze bis 7 m, Lagerraum 15 m²)
+import richtwerte from '../../data/richtwerte.json';
+const startmiete = (art: string) => {
+  const w = richtwerte.arten.find((a) => a.wert === art);
+  if (w?.proQm) return w.proQm[0] * 15;
+  const p = w?.preise as Record<string, number[] | null> | undefined;
+  return p?.[art === 'halle-scheune' ? '7' : '5']?.[0] ?? 60;
+};
 ---
 <Ratgeber
   seite={k.seite}
@@ -61,16 +69,19 @@ const andere = vermietKategorien.filter((x) => x.seite !== k.seite && link(x.sei
     <div class="wrap">
       <div class="kopfzeile">
         <h2>Größen und Richtpreise</h2>
-        <p class="einleitung">Was Mieter für vergleichbare Plätze üblicherweise zahlen. Es sind Richtwerte, den Preis legen Sie selbst fest.</p>
+        <p class="einleitung">Was Mieter für vergleichbare Plätze nach unserer Einschätzung zahlen. Es sind Richtwerte, den Preis legen Sie selbst fest.</p>
       </div>
       <Richtwerte {...k.richtwerte} />
     </div>
   </section>
 
   <section class="abschnitt" id="rechner">
-    <div class="wrap">
-      <div class="kopfzeile"><h2>Was bringt Ihr Platz im Jahr?</h2></div>
-      <Ertragsrechner />
+    <div class="wrap zwei">
+      <div>
+        <h2>Was bringt Ihr Platz im Jahr?</h2>
+        <p class="einleitung">Tragen Sie Ihre Wunschmiete ein. Anzahl und Preis übernehmen wir ins Formular, wenn Sie den Platz anbieten.</p>
+      </div>
+      <Ertragsrechner art={k.art} start={startmiete(k.art)} />
     </div>
   </section>
 

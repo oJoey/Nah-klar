@@ -28,10 +28,14 @@ Die Seiten bleiben `noindex` und stehen nicht in der Sitemap, bis in `src/config
 4. **Servicegebühr als Dauerschuldverhältnis.** Wirksamkeit der Kopplung an die Laufzeit des Mietvertrags (§ 309 Nr. 9 BGB) und der Leistungsbeschreibung in § 2 Abs. 2. Reicht die Gegenleistung, damit die Gebühr nicht als verdeckte Provision ohne Leistung gilt?
 5. **Umgehungsklausel** (§ 6 Abs. 2 bzw. 3 AGB: Gebühr auch bei Vertragsschluss ohne uns binnen 12 Monaten). Mit Maklerrecht (§ 652 BGB, Kausalität) und AGB-Recht vereinbar?
 6. **Rechtsdienstleistungsgesetz.** Zahlungserinnerungen im Auftrag des Vermieters und Hilfe bei Problemen zwischen den Parteien: wo ist die Grenze zur erlaubnispflichtigen Rechtsdienstleistung oder zum Inkasso? Der Entwurf vermeidet „Streitschlichtung“ bewusst.
-7. **Herkunfts-Speicherung im Session Storage** (`src/layouts/Basis.astro`, für UTM- und Flyer-Parameter). Nach § 25 TDDDG braucht jede Speicherung auf dem Endgerät eine Einwilligung, außer sie ist unbedingt erforderlich. Das ist hier fraglich. Alternativen: entfernen (Umami erfasst UTM-Parameter ohnehin) oder Einwilligung einholen. **Ich empfehle das Entfernen.**
+7. **Herkunft (UTM- und Flyer-Parameter): erledigt.** Die Angaben wandern nur noch in der Adresszeile von Seite zu Seite, im Browser wird nichts mehr gespeichert (`src/layouts/Basis.astro`).
 8. **Datenweitergabe an die Gegenseite** (Datenschutz, Abschnitt „Weitergabe“) beschreibt den *geplanten* Ablauf (erst Ortsteil, Vorname, dann Name und Adresse nach Zustimmung beider). Er muss genau der Praxis entsprechen.
 9. **Mahnpauschale 2,50 €** (§ 7 Abs. 3 AGB): Höhe und Formulierung nach § 309 Nr. 5 BGB.
 10. **Haftungsklausel** (§ 9): Standardformulierung, bitte auf aktuelle Rechtsprechung prüfen.
+
+11. **AGB in den Vertrag einbeziehen.** Das Suchformular verweist nicht auf die AGB. Vorschlag: Vor dem Mietvertrag Preise, AGB und Widerrufsbelehrung in Textform schicken und die ausdrückliche Zustimmung des Mieters einholen, sonst sind Service- und Abschlussgebühr kaum durchsetzbar (§ 305 Abs. 2 BGB). Eine Zahlungspflicht direkt im Formular würde einen Bestellknopf nach § 312j BGB verlangen.
+12. **Impressum vor dem ersten öffentlichen Aufruf.** `noindex` ersetzt keine Anbieterangaben (§ 5 DDG, Art. 13 DSGVO). Bis alles eingetragen ist, die Vorschau mit Passwort schützen.
+13. **KI-Bilder.** Impressum und Fußzeile kennzeichnen sie. Reicht das nach Art. 50 der KI-Verordnung?
 
 ## Vom Betreiber selbst zu erledigen
 

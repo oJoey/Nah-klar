@@ -6,10 +6,10 @@ const spanne = (art: string, klasse: string) => (richtwerte.arten.find((a) => a.
 const qm = 15;
 const lager = richtwerte.arten.find((a) => a.proQm)!.proQm!;
 const eintraege = [
-  { wert: 'garage', titel: 'Garage', fuer: 'Garage bis 5 m', monat: spanne('garage', '5') },
-  { wert: 'stellplatz-frei', titel: 'Einfahrt', fuer: 'Stellplatz im Freien bis 5 m', monat: spanne('stellplatz-frei', '5') },
-  { wert: 'halle-scheune', titel: 'Scheune', fuer: 'Platz in Halle oder Scheune bis 7 m, pro Fahrzeug', monat: spanne('halle-scheune', '7') },
-  { wert: 'lagerraum', titel: 'Keller', fuer: `trockener Raum mit ${qm} m²`, monat: lager.map((p) => p * qm) },
+  { wert: 'garage', titel: 'Garage', fuer: 'Garage bis 5 m', laenge: '5', monat: spanne('garage', '5') },
+  { wert: 'stellplatz-frei', titel: 'Einfahrt', fuer: 'Stellplatz im Freien bis 5 m', laenge: '5', monat: spanne('stellplatz-frei', '5') },
+  { wert: 'halle-scheune', titel: 'Scheune', fuer: 'Platz in Halle oder Scheune bis 7 m, pro Fahrzeug', laenge: '7', monat: spanne('halle-scheune', '7') },
+  { wert: 'lagerraum', titel: 'Keller', fuer: `trockener Raum mit ${qm} m²`, laenge: '', monat: lager.map((p) => p * qm) },
 ];
 const zahl = (n: number) => (Math.round((n * 12) / 10) * 10).toLocaleString('de-DE');
 const text = (e: (typeof eintraege)[number]) => ({ jahr: `${zahl(e.monat[0])} bis ${zahl(e.monat[1])} €`, monat: `${e.monat[0]} bis ${e.monat[1]} € im Monat, ${e.fuer}` });
@@ -19,7 +19,7 @@ const erster = text(eintraege[0]);
   <fieldset>
     <legend>Was haben Sie frei?</legend>
     <div class="auswahl">
-      {eintraege.map((e, i) => <label class="chip"><input type="radio" name="schnell-art" value={e.wert} checked={i === 0} data-jahr={text(e).jahr} data-monat={text(e).monat} />{e.titel}</label>)}
+      {eintraege.map((e, i) => <label class="chip"><input type="radio" name="schnell-art" value={e.wert} checked={i === 0} data-jahr={text(e).jahr} data-monat={text(e).monat} data-laenge={e.laenge} />{e.titel}</label>)}
     </div>
   </fieldset>
   <div class="ergebnis" aria-live="polite">
@@ -28,7 +28,7 @@ const erster = text(eintraege[0]);
     <p class="monat" data-ziel-monat>{erster.monat}</p>
   </div>
   <a class="btn btn-primaer btn-gross btn-voll" href={`${link('platzAnbieten')}?flaechen_art=${eintraege[0].wert}`} data-ziel-link>Platz anbieten</a>
-  <p class="notiz">Richtwerte für den {richtwerte.region}, keine Zusage. <a href={link('verdienstrechner')}>Genauer rechnen</a></p>
+  <p class="notiz">Geschätzte Richtwerte für den {richtwerte.region}, keine Zusage. <a href={link('verdienstrechner')}>Genauer rechnen</a></p>
 </div>
 <script>
   document.querySelectorAll<HTMLElement>('[data-schnell]').forEach((box) => {
@@ -37,7 +37,10 @@ const erster = text(eintraege[0]);
       box.querySelector('[data-ziel-jahr]')!.textContent = f.dataset.jahr!;
       box.querySelector('[data-ziel-monat]')!.textContent = f.dataset.monat!;
       const a = box.querySelector<HTMLAnchorElement>('[data-ziel-link]')!;
-      const url = new URL(a.href); url.searchParams.set('flaechen_art', f.value); a.href = url.pathname + url.search;
+      const url = new URL(a.href); url.searchParams.set('flaechen_art', f.value);
+      url.searchParams.delete('laenge_klasse'); url.searchParams.delete('flaeche_qm');
+      if (f.dataset.laenge) url.searchParams.set('laenge_klasse', f.dataset.laenge); else url.searchParams.set('flaeche_qm', '15');
+      a.href = url.pathname + url.search;
     };
     box.addEventListener('change', setze);
     setze();

@@ -11,16 +11,25 @@ npm install
 npm run dev
 ```
 
+## Vor der Veröffentlichung
+
+`npm run build` nennt, was fehlt. Solange etwas fehlt, steht die ganze Website auf `noindex` und Impressum, Datenschutz und AGB zeigen einen Hinweis.
+
+1. In `src/config/site.ts` eintragen: `betreiber` (Name, Anschrift), `email`, `url`. Freiwillig: WhatsApp und `person` (Name, Text, Foto), beides schafft viel Vertrauen.
+2. Rechtstexte prüfen lassen: `docs/rechtstexte-pruefung.md`.
+3. Netlify Forms einrichten (siehe unten) und jedes Formular einmal testweise absenden.
+4. `npm run build && npm run pruefen`: sucht Platzhalter, tote Links und Sprungmarken und prüft die Überschriften.
+
 ## Wo was steht
 
 | Was | Datei |
 |---|---|
-| Name, Telefon, Domain, Antwortzeit, Schalter `zahlungLive`, Umami, Betreiber für Impressum/Datenschutz/AGB | `src/config/site.ts` |
+| Name, E-Mail, WhatsApp, Domain, Vorstellung, Antwortzeit, Schalter `zahlungLive`, Umami, Betreiber für Impressum/Datenschutz/AGB | `src/config/site.ts` |
 | Rechtstexte: offene Fragen für die Prüfung | `docs/rechtstexte-pruefung.md` |
 | Welche Seiten live sind (Links passen sich automatisch an) | `src/config/seiten.ts` |
 | Aktionsbalken (Text, Enddatum) | `src/config/aktion.json` |
 | Servicegebühr, Kaution, Zahltage | `src/config/zahlung.ts` |
-| Nachfrage-Sätze (15.000 Suchende, 148.000 Wohnmobile) | `src/data/nachfrage.ts` |
+| Nachfrage-Sätze (die Zahl „15.000 Suchende“ ist ausgeblendet, bis es eine Quelle gibt: `nachfrageZahlZeigen`) | `src/data/nachfrage.ts` |
 | Richtwerte Verdienstrechner | `src/data/richtwerte.json` |
 | Bewertungen (leer = ausgeblendet) | `src/data/bewertungen.json` |
 | FAQ-Texte | `src/content/faq/*.md` |
@@ -50,10 +59,4 @@ Gezählt werden Seitenaufrufe und diese Ereignisse: `kontakt-whatsapp`, `kontakt
 
 ## Fotos
 
-Aktuell sind Übergangsfotos von Wikimedia Commons eingebaut (`src/assets/bilder/`, Nachweise in `src/data/bildnachweise.json`, Liste im Impressum).
-
-Eigene Fotos (ohne Personen und Kennzeichen) haben Vorrang:
-- `start.jpg` ersetzt das Bild im Kopfbereich der Startseite,
-- `mieten.jpg` das auf `/mieten/`, `vermieten-hof.jpg` das im Hof-Abschnitt auf `/vermieten/`.
-
-Für die Kacheln den Namen in `src/data/arten.ts` (Feld `bild`) anpassen. Wird ein Commons-Foto entfernt, auch den Eintrag in `bildnachweise.json` löschen.
+Welches Foto wo steht: `BILDER.md`. Fotos liegen in `src/assets/bilder/`. Fremde Fotos brauchen einen Eintrag in `src/data/bildnachweise.json` (erscheint im Impressum).

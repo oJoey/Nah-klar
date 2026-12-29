@@ -14,7 +14,7 @@ export const mietArten: Art[] = [
 
 // Was Vermieter anbieten (Werte passen zu ?art= in „Platz anbieten“)
 export const flaechenArten: Art[] = [
-  { wert: 'garage', titel: 'Garage', kurz: 'Garage', icon: 'garage', nutzen: 'Für Auto oder Motorrad oder als trockenes Lager.', seite: 'vermietenGarage', bild: 'garage' },
+  { wert: 'garage', titel: 'Garage', kurz: 'Garage', icon: 'garage', nutzen: 'Für Auto, Motorrad oder Oldtimer, trocken und abschließbar.', seite: 'vermietenGarage', bild: 'garage' },
   { wert: 'stellplatz-frei', titel: 'Einfahrt oder Stellplatz', kurz: 'Einfahrt / Stellplatz', icon: 'einfahrt', nutzen: 'Freie Fläche für Auto, Anhänger oder Wohnwagen.', seite: 'vermietenEinfahrt', bild: 'wohnmobil' },
   { wert: 'lagerraum', titel: 'Keller und Raum', kurz: 'Keller / Raum', icon: 'keller', nutzen: 'Trockener Raum für Kisten, Möbel oder Reifen.', seite: 'vermietenKeller', bild: 'kategorie-lagerraum' },
   { wert: 'halle-scheune', titel: 'Scheune und Hof', kurz: 'Scheune / Hof', icon: 'hof', nutzen: 'Platz für mehrere Fahrzeuge, dadurch oft der höchste Ertrag.', seite: 'vermietenScheune', bild: 'scheune-leer' },

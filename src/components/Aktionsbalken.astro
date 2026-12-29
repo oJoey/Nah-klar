@@ -10,9 +10,9 @@ const sichtbar = mieterSeite && startaktionLaeuft();
 const href = link('suchauftrag');
 ---
 {sichtbar && (
-  <div class="aktion" data-aktion-bis={aktionsEnde.toISOString()}>
+  <aside class="aktion" aria-label="Startaktion" data-aktion-bis={aktionsEnde.toISOString()}>
     <p class="wrap">{site.startaktion.text}.{' '}{href && <a href={href}>Suchauftrag anlegen</a>}</p>
-  </div>
+  </aside>
 )}
 <style>
   .aktion { background: var(--anker); text-align: center; }

@@ -15,7 +15,6 @@
       "wert": "garage",
       "titel": "Garage",
       "groesse": "fahrzeug",
-      "hoehe": true,
       "flaechen_art": [
         "garage"
       ],
@@ -78,6 +77,10 @@
     {
       "wert": "ueber-8",
       "titel": "über 8 m"
+    },
+    {
+      "wert": "kein-fahrzeug",
+      "titel": "kein Fahrzeug"
     }
   ],
   "hoehe_max": [
@@ -303,6 +306,10 @@
     {
       "wert": "ueber-9",
       "titel": "über 9 m"
+    },
+    {
+      "wert": "offen",
+      "titel": "weiß ich nicht"
     }
   ],
   "breite_klasse": [
@@ -317,6 +324,28 @@
     {
       "wert": "ueber-3",
       "titel": "über 3 m"
+    },
+    {
+      "wert": "offen",
+      "titel": "weiß ich nicht"
+    }
+  ],
+  "mietdauer": [
+    {
+      "wert": "dauerhaft",
+      "titel": "dauerhaft"
+    },
+    {
+      "wert": "winter",
+      "titel": "nur über den Winter"
+    },
+    {
+      "wert": "einige-monate",
+      "titel": "einige Monate"
+    },
+    {
+      "wert": "offen",
+      "titel": "weiß ich noch nicht"
     }
   ]
 }

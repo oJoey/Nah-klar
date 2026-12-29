@@ -36,7 +36,7 @@ export const site = {
   vermittlungsgebuehr: { aktiv: true, garageAutoLager: 19, wohnmobilAnhaengerBoot: 39 },
   // Startaktion: Abschlussgebühr entfällt. Endet automatisch nach dem Enddatum (Balken und Texte), auch ohne neuen Build.
   // Nur zusammen mit vermittlungsgebuehr.aktiv: true einschalten. Sonst wird mit dem Erlass einer Gebühr geworben, die es nicht gibt.
-  startaktion: { aktiv: true, ende: '2027-01-31', text: 'Startaktion: Bis 31.01. entfällt die Abschlussgebühr' },
+  startaktion: { aktiv: true, ende: '2027-01-31', text: 'Startaktion: Für Mietverträge bis 31.01.2027 entfällt die einmalige Abschlussgebühr (sonst 19 oder 39 €)' },
 
   // Vertrag digital per Klick unterschreiben. Erst auf true setzen, wenn es das wirklich gibt. Vorher: Mustervertrag zum Unterschreiben.
   vertragDigital: false,

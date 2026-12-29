@@ -5,15 +5,15 @@ Stand: Website mit Netlify-Hosting, Netlify Forms und (vorbereitet) Resend. Bitt
 | Dienst | Wofür | Anbieter / Sitz | Daten | Status |
 |---|---|---|---|---|
 | **Netlify Hosting** | Auslieferung der Website, CDN | Netlify, Inc., San Francisco, USA (EU-US Data Privacy Framework) | IP-Adresse, Browserdaten in Server-Logs | aktiv |
-| **Netlify Forms** inkl. **Datei-Uploads** | Suchauftrag, Fläche melden, Löschanfrage; Fotos der Flächen | Netlify, Inc., USA (Speicherung der Dateien bei Netlify/AWS) | alle Formularangaben, Fotos, Adresse der Fläche | aktiv |
+| **Netlify Forms** inkl. **Datei-Uploads** | Suchauftrag, Fläche melden, Kontakt, Löschanfrage; Fotos der Flächen | Netlify, Inc., USA (Speicherung der Dateien bei Netlify/AWS) | alle Formularangaben, Fotos, Adresse der Fläche | aktiv |
 | **Netlify Functions** | Bestätigungsmail auslösen (`submission-created`) | Netlify, Inc., USA | Formularangaben (nur zur Weitergabe an Resend) | aktiv, versendet erst mit Schlüssel |
 | **Resend** | Bestätigungsmails | Resend, Inc., USA – beim Einrichten **Region EU** wählen | E-Mail-Adresse, Vorname, Formularangaben | vorbereitet |
 | **Umami Cloud** | Besucherstatistik ohne Cookies | Umami Software, Inc., USA (bei Anmeldung Datenregion EU wählen) | Seitenaufrufe, Klicks auf Kontakt-Links, Formular-Absendungen (ohne Inhalte) | nur wenn `umami.websiteId` gesetzt |
-| **WhatsApp** (nur Link) | Kontakt per WhatsApp | WhatsApp Ireland Ltd. / Meta | erst beim Klick auf den Link | aktiv |
+| **WhatsApp** (nur Link) | Kontakt per WhatsApp | WhatsApp Ireland Ltd. / Meta | erst beim Klick auf den Link | nur wenn in `site.ts` eingetragen |
 | **Stripe** | später: Lastschrift, Auszahlung | Stripe Payments Europe Ltd., Irland | Zahlungsdaten | später |
 | Google Sheets | – | – | – | **nicht genutzt** |
 
-**Nicht** anzugeben, weil nichts zur Laufzeit geladen wird: Schriften (Manrope liegt auf dem eigenen Server), Karte (OpenStreetMap-Daten sind als Bild eingebaut, nur Quellenhinweis).
+**Nicht** anzugeben, weil nichts zur Laufzeit geladen wird: Schriften (Schibsted Grotesk liegt auf dem eigenen Server), Karte (GeoBasis-DE/BKG, als SVG eingebaut).
 
 ## Angaben zu den Formularen
 

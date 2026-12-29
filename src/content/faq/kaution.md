@@ -4,6 +4,6 @@ seiten: [start, mieten]
 reihenfolge: 20
 ---
 
-Die Kaution beträgt eine Monatsmiete, mindestens {KAUTION_MIN} €. Sie wird direkt an den Vermieter gezahlt.
+Unser Mustervertrag sieht eine Kaution von einer Monatsmiete vor, mindestens {KAUTION_MIN} €. Sie wird direkt an den Vermieter gezahlt.
 
-Bei Ein- und Auszug wird der Zustand mit Fotos festgehalten. Nach dem Auszug erhalten Sie die Kaution innerhalb von {RUECKZAHLUNG_WOCHEN} Wochen zurück, abzüglich belegter Schäden.
+Bei Ein- und Auszug wird der Zustand mit Fotos festgehalten. Laut Mustervertrag zahlt der Vermieter die Kaution innerhalb von {RUECKZAHLUNG_WOCHEN} Wochen nach dem Auszug zurück, abzüglich belegter Schäden.

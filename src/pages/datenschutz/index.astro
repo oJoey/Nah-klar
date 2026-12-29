@@ -50,8 +50,8 @@ const stand = 'November 2026';
         <li><strong>Herkunft:</strong> Über welchen Weg Sie auf die Seite gekommen sind (z. B. ein Flyer oder eine Kampagne), sofern die Adresse einen solchen Hinweis enthielt. Der Hinweis wird beim Weiterklicken in der Adresszeile mitgeführt und nicht in Ihrem Browser gespeichert.</li>
       </ul>
       <p>Wir nutzen diese Angaben, um passende Plätze und Mieter zu finden, Sie zu kontaktieren und einen Mietvertrag anzubahnen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen auf Ihre Anfrage). Die Herkunftsangabe verarbeiten wir auf Grundlage unseres berechtigten Interesses, zu erfahren, welche Werbewege funktionieren (Art. 6 Abs. 1 lit. f DSGVO).</p>
-      <p>Wenn Sie ankreuzen, dass wir Sie per WhatsApp kontaktieren dürfen, ist Ihre Einwilligung die Rechtsgrundlage (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen.</p>
-      <p>Die Angaben werden bei Netlify (Netlify Forms) gespeichert, Fotos ebenfalls bei Netlify bzw. dessen Speicherdienstleister. Bitte laden Sie nur Fotos ohne Personen und Kfz-Kennzeichen hoch.</p>
+      {whatsappLink && <p>Wenn Sie ankreuzen, dass wir Sie per WhatsApp kontaktieren dürfen, ist Ihre Einwilligung die Rechtsgrundlage (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen.</p>}
+      <p>Die Angaben werden bei Netlify (Netlify Forms) gespeichert, Fotos ebenfalls bei Netlify bzw. dessen Speicherdienstleister. Zum Schutz vor Spam prüft Netlify die Eingaben mit dem Dienst Akismet (Automattic Inc., USA). Bitte laden Sie nur Fotos ohne Personen und Kfz-Kennzeichen hoch.</p>
       <p>Ohne die Pflichtangaben können wir keine passenden Plätze oder Mieter vorschlagen. Eine Pflicht, uns Daten zu geben, besteht sonst nicht. Wir treffen keine automatisierten Entscheidungen und erstellen keine Profile im Sinne von Art. 22 DSGVO.</p>
 
       <h2 id="weitergabe">Weitergabe an Mieter und Vermieter</h2>
@@ -111,7 +111,7 @@ const stand = 'November 2026';
       <h2 id="rechte">Ihre Rechte</h2>
       <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3). Eine Löschung können Sie bequem über <a href="/daten-loeschen/">dieses Formular</a> beantragen.</p>
       <p><strong>Widerspruchsrecht:</strong> Soweit wir Daten auf Grundlage unseres berechtigten Interesses verarbeiten (Art. 6 Abs. 1 lit. f DSGVO), können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</p>
-      <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.</p>
+      <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Heilbronner Straße 35, 70191 Stuttgart.</p>
       <p>Schreiben Sie uns für alle Anliegen über das <a href="/kontakt/#nachricht">Kontaktformular</a>{fertig && <>, an <a href={`mailto:${site.email}`}>{site.email}</a> oder per Post an {betreiberAnschrift}</>}.</p>
 
       <p class="stand">Stand: {stand}</p>

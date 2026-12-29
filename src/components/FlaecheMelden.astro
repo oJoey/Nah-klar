@@ -4,6 +4,7 @@ import Chips from './Chips.astro';
 import FormVersteckt from './FormVersteckt.astro';
 import Datenschutzhinweis from './Datenschutzhinweis.astro';
 import o from '../data/optionen.json';
+import { site } from '../config/site';
 interface Props { id?: string; art?: string }
 const { id = 'fm', art } = Astro.props;
 const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) => a.wert).join(',');
@@ -13,11 +14,16 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
   <ol class="fortschritt" hidden><li>Fläche</li><li>Größe</li><li>Fotos</li><li>Kontakt</li></ol>
 
   <fieldset class="form-schritt">
-    <h3 tabindex="-1">Welche Fläche haben Sie frei?</h3>
+    <h2 tabindex="-1"><span class="sr-only">Schritt 1 von 4: </span>Welche Fläche haben Sie frei?</h2>
     <fieldset class="form-gruppe">
       <legend class="sr-only">Art der Fläche</legend>
       <Chips name="flaechen_art" optionen={o.flaechen_art} pflicht gross vorwahl={art} />
     </fieldset>
+    <div class="form-knoepfe"><button class="btn btn-primaer btn-gross" type="button" data-weiter hidden>Weiter</button></div>
+  </fieldset>
+
+  <fieldset class="form-schritt">
+    <h2 tabindex="-1"><span class="sr-only">Schritt 2 von 4: </span>Wie groß ist der Platz, und wofür?</h2>
     <fieldset class="form-gruppe">
       <legend>Geeignet für <span class="optional">(Mehrfachauswahl)</span></legend>
       <Chips name="geeignet_fuer" optionen={o.geeignet_fuer} mehrfach />
@@ -26,19 +32,15 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
       <legend>Anzahl Plätze</legend>
       <Chips name="anzahl_plaetze" optionen={o.anzahl_plaetze} vorwahl="1" />
     </fieldset>
-    <div class="form-knoepfe"><button class="btn btn-primaer btn-gross" type="button" data-weiter hidden>Weiter</button></div>
-  </fieldset>
-
-  <fieldset class="form-schritt">
-    <h3 tabindex="-1">Wie groß ist die Fläche?</h3>
     <div data-wenn="flaechen_art" data-werte={mitMassen}>
+      <p class="feld-hilfe masse-hilfe">Eine Schätzung reicht. Bei einer Scheune oder einem Hof klären wir den Rest mit Ihnen.</p>
       <fieldset class="form-gruppe">
-        <legend>Länge des Platzes</legend>
-        <Chips name="laenge_klasse" optionen={o.laenge_klasse} vorwahl="7" />
+        <legend>Wie lang ist ein einzelner Platz?</legend>
+        <Chips name="laenge_klasse" optionen={o.laenge_klasse} pflichtWennSichtbar meldung="Bitte wählen Sie eine Länge oder „weiß ich nicht“." />
       </fieldset>
       <fieldset class="form-gruppe">
         <legend>Breite</legend>
-        <Chips name="breite_klasse" optionen={o.breite_klasse} vorwahl="3" />
+        <Chips name="breite_klasse" optionen={o.breite_klasse} vorwahl="offen" />
       </fieldset>
       <fieldset class="form-gruppe">
         <legend>Maximale Durchfahrtshöhe</legend>
@@ -63,10 +65,10 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
   </fieldset>
 
   <fieldset class="form-schritt">
-    <h3 tabindex="-1">Fotos und Wunschpreis</h3>
+    <h2 tabindex="-1"><span class="sr-only">Schritt 3 von 4: </span>Fotos und Wunschpreis</h2>
     <div class="form-gruppe" data-fotos>
-      <p class="gruppen-titel">Fotos <span class="optional">(optional, bis zu 5)</span></p>
-      <p class="feld-hilfe">Zufahrt, Fläche, ein Foto mit Zollstock genügt.</p>
+      <p class="gruppen-titel">Fotos <span class="optional">(bis zu 5, auch später möglich)</span></p>
+      <p class="feld-hilfe">Zufahrt, Fläche und Tor oder Eingang. Sie können Fotos nachreichen, vor dem ersten Vorschlag brauchen wir sie.</p>
       <div data-foto-js hidden>
         <label class="btn btn-rahmen" for={`${id}-fotos`}>Fotos auswählen</label>
         <input id={`${id}-fotos`} class="sr-only" type="file" accept="image/*" multiple data-foto-auswahl />
@@ -81,7 +83,11 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
     <div class="feld">
       <label for={`${id}-preis`}>Wunschpreis pro Monat in € <span class="optional">(optional)</span></label>
       <input id={`${id}-preis`} name="wunschpreis" type="number" inputmode="numeric" min="0" max="5000" step="5" />
-      <span class="feld-hilfe">Vom Verdienstrechner übernommen oder frei gewählt. Unsicher? Leer lassen, wir beraten Sie.</span>
+      <span class="feld-hilfe">Unsicher? Lassen Sie das Feld leer, wir nennen Ihnen eine übliche Spanne.</span>
+    </div>
+    <div class="feld">
+      <label for={`${id}-bemerkung`}>Was sollten wir noch wissen? <span class="optional">(optional)</span></label>
+      <textarea id={`${id}-bemerkung`} name="bemerkung" rows="3" maxlength="600" placeholder="z. B. frei ab wann, Platz für wie viele Fahrzeuge, Zufahrt"></textarea>
     </div>
     <div class="form-knoepfe">
       <button class="btn btn-rahmen btn-gross" type="button" data-zurueck hidden>Zurück</button>
@@ -90,7 +96,7 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
   </fieldset>
 
   <fieldset class="form-schritt">
-    <h3 tabindex="-1">Wo ist die Fläche, wie erreichen wir Sie?</h3>
+    <h2 tabindex="-1"><span class="sr-only">Schritt 4 von 4: </span>Wo ist die Fläche, wie erreichen wir Sie?</h2>
     <div class="feld">
       <label for={`${id}-strasse`}>Straße und Hausnummer</label>
       <input id={`${id}-strasse`} name="strasse" type="text" autocomplete="street-address" required maxlength="100" />
@@ -99,7 +105,7 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
       <div class="feld"><label for={`${id}-plz`}>PLZ</label><input id={`${id}-plz`} name="plz" type="text" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5" /></div>
       <div class="feld"><label for={`${id}-ort`}>Ort</label><input id={`${id}-ort`} name="ort" type="text" autocomplete="address-level2" required maxlength="60" /></div>
     </div>
-    <p class="feld-hilfe adresse-hinweis">Wird nicht veröffentlicht. Interessenten erfahren nur den Ortsteil.</p>
+    <p class="feld-hilfe adresse-hinweis">Wird nicht veröffentlicht. Interessenten sehen zuerst nur den Ortsteil. Adresse und Kontaktdaten geben wir erst weiter, wenn eine Besichtigung vereinbart ist.</p>
     <div class="feld-paar">
       <div class="feld"><label for={`${id}-vorname`}>Vorname</label><input id={`${id}-vorname`} name="vorname" type="text" autocomplete="given-name" required maxlength="60" /></div>
       <div class="feld"><label for={`${id}-nachname`}>Nachname</label><input id={`${id}-nachname`} name="nachname" type="text" autocomplete="family-name" required maxlength="60" /></div>
@@ -111,7 +117,7 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
     <div class="feld">
       <label for={`${id}-telefon`}>Telefon <span class="optional">(optional)</span></label>
       <input id={`${id}-telefon`} name="telefon" type="tel" autocomplete="tel" maxlength="30" />
-      <label class="haken-wahl" data-wenn-ausgefuellt="telefon"><input type="checkbox" name="whatsapp_ok" value="ja" /> Ich bin per WhatsApp erreichbar</label>
+      {site.whatsappNummer && <label class="haken-wahl" data-wenn-ausgefuellt="telefon"><input type="checkbox" name="whatsapp_ok" value="ja" /> Sie dürfen mir per WhatsApp schreiben (jederzeit widerrufbar)</label>}
     </div>
     <div class="form-knoepfe">
       <button class="btn btn-rahmen btn-gross" type="button" data-zurueck hidden>Zurück</button>
@@ -122,6 +128,7 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
   </fieldset>
 </form>
 <style>
+  .masse-hilfe { margin: 0 0 1.25rem; }
   .adresse-hinweis { margin: -0.5rem 0 1.25rem; }
   @media (max-width: 30rem) { .feld-paar { grid-template-columns: 1fr; } }
 </style>

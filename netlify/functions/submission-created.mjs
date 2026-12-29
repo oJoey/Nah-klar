@@ -12,19 +12,27 @@
 import optionen from '../../src/data/optionen.json' with { type: 'json' };
 // Gebührentexte zentral aus texte.ts. Wird von esbuild mitgebündelt, das Datum der Startaktion wird beim Versand geprüft.
 import { texte } from '../../src/lib/texte.ts';
+import { site } from '../../src/config/site.ts';
 
 // Beschriftungen für die Mail. Feldnamen wie in den Formularen (= spätere Datenbankspalten).
 const BESCHRIFTUNG = {
   mieter_art: 'Was', laenge_max: 'Länge', hoehe_max: 'Höhe', flaeche_max: 'Fläche', ort: 'Ort', umkreis_km: 'Umkreis',
-  wuensche: 'Wünsche', budget_max: 'Budget pro Monat', ab_wann: 'Ab wann',
+  wuensche: 'Wünsche', budget_max: 'Budget pro Monat', ab_wann: 'Ab wann', mietdauer: 'Wie lange',
   flaechen_art: 'Art der Fläche', geeignet_fuer: 'Geeignet für', laenge_klasse: 'Länge', breite_klasse: 'Breite',
   durchfahrt_hoehe: 'Durchfahrtshöhe', flaeche_qm: 'Fläche (m²)', anzahl_plaetze: 'Anzahl Plätze', ausstattung: 'Ausstattung',
   wunschpreis: 'Wunschpreis pro Monat (€)', strasse: 'Straße', plz: 'PLZ',
-  vorname: 'Vorname', nachname: 'Nachname', email: 'E-Mail', telefon: 'Telefon', whatsapp_ok: 'Per WhatsApp erreichbar',
+  vorname: 'Vorname', nachname: 'Nachname', telefon: 'Telefon',
 };
 // Wert → Titel je Feld, aus src/data/optionen.json
-const titelVon = (feld, wert) => (optionen[feld] || []).find((o) => o.wert === wert)?.titel || wert;
-const anzeige = (feld, wert) => (Array.isArray(wert) ? wert : [wert]).map((w) => titelVon(feld, w)).join(', ');
+// Freitext in der Mail kürzen und alles weglassen, was nach Link oder Adresse aussieht. Die Mail geht an eine frei
+// eingetragene Adresse, sonst ließen sich darüber fremde Links verschicken. maxlength im Formular schützt davor nicht.
+export const sicher = (wert, laenge = 60) => {
+  const s = String(wert).replace(/\s+/g, ' ').trim().slice(0, laenge);
+  return /:\/\/|www\.|@|[a-z0-9-]\.[a-z]{2,}/i.test(s) ? '' : s;
+};
+// Auswahlfelder: nur bekannte Werte anzeigen. Freie Felder: gekürzt und ohne Links.
+const titelVon = (feld, wert) => (optionen[feld] ? optionen[feld].find((o) => o.wert === wert)?.titel || '' : sicher(wert));
+const anzeige = (feld, wert) => (Array.isArray(wert) ? wert : [wert]).map((w) => titelVon(feld, w)).filter(Boolean).join(', ');
 
 const FORMULARE = {
   suchauftrag: {
@@ -41,11 +49,11 @@ const FORMULARE = {
     betreff: 'Ihr Platzangebot ist angekommen',
     einleitung: 'vielen Dank, dass Sie Ihren Platz anbieten. Für Vermieter ist unser Service immer kostenlos.',
     schritte: [
-      'Wir prüfen Fotos und Angaben und melden uns bei Rückfragen.',
+      'Wir gehen Fotos und Angaben durch und melden uns bei Rückfragen.',
       'Wir schlagen Ihnen passende Mieter vor. Sie entscheiden, wer einzieht.',
       'Besichtigung, Mustervertrag, Kaution. Danach läuft die Miete.',
     ],
-    schluss: 'Ihre Adresse wird nicht veröffentlicht. Interessenten erfahren nur den Ortsteil.',
+    schluss: 'Ihre Adresse wird nicht veröffentlicht. Interessenten sehen zuerst nur den Ortsteil, die Adresse gibt es erst zur Besichtigung.',
   },
   kontakt: {
     betreff: 'Ihre Nachricht ist angekommen',
@@ -69,6 +77,8 @@ const istEmail = (s) => typeof s === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.te
 export const handler = async (event) => {
   const { RESEND_API_KEY, MAIL_ABSENDER, MAIL_ANTWORT, NETLIFY_API_TOKEN } = process.env;
   const marke = process.env.MARKENNAME || 'Platz Kompass';
+  // Schalter in src/config/site.ts: Nur dann nennt die Datenschutzerklärung Resend.
+  if (!site.bestaetigungsmail) return { statusCode: 200, body: 'ausgeschaltet' };
   if (!RESEND_API_KEY || !MAIL_ABSENDER || !NETLIFY_API_TOKEN) {
     console.log('Mailversand nicht eingerichtet, Umgebungsvariablen fehlen.');
     return { statusCode: 200, body: 'nicht eingerichtet' };
@@ -93,11 +103,12 @@ export const handler = async (event) => {
   // Mehrfachauswahl kommt als „feld[]“ an
   const wert = (k) => daten[k] ?? daten[`${k}[]`];
   const zeilen = vorlage.schritte.length
-    ? Object.entries(BESCHRIFTUNG).filter(([k]) => wert(k) && String(wert(k)).length).map(([k, titel]) => [titel, anzeige(k, wert(k))])
+    ? Object.entries(BESCHRIFTUNG).filter(([k]) => wert(k) && String(wert(k)).length).map(([k, titel]) => [titel, anzeige(k, wert(k))]).filter(([, w]) => w)
     : [];
-  const anrede = daten.vorname ? `Guten Tag ${daten.vorname},` : 'Guten Tag,';
+  const vorname = sicher(daten.vorname || '', 40);
+  const anrede = vorname ? `Guten Tag ${vorname},` : 'Guten Tag,';
   const seite = (process.env.URL || '').replace(/\/$/, '');
-  const loeschLink = vorlage.ohneLoeschLink || !seite ? '' : `${seite}/daten-loeschen/?email=${encodeURIComponent(empfaenger)}`;
+  const loeschLink = vorlage.ohneLoeschLink || !seite ? '' : `${seite}/daten-loeschen/#email=${encodeURIComponent(empfaenger)}`;
 
   // Kosten nur in der Mail an Mieter, ohne Gebührendetails (die stehen in der Aufschlüsselung vor dem Abschluss)
   const kosten = einsendung.form_name === 'suchauftrag'

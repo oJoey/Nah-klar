@@ -42,6 +42,7 @@
   --abstand-sektion: clamp(4rem, 8vw, 7rem);
   --abstand: clamp(3.5rem, 7vw, 6rem);
 
+  --fehler: #a32a1c;
   --dunkel-hover: #0f170d;
   --schatten-karte: 0 1px 2px rgb(29 42 28 / 0.06), 0 0 0 1px rgb(29 42 28 / 0.06);
   --schatten-karte-hoch: 0 1px 2px rgb(29 42 28 / 0.06), 0 16px 40px rgb(29 42 28 / 0.12);
@@ -74,7 +75,7 @@ img, svg { max-width: 100%; }
 h1, h2, h3 { color: var(--text); margin: 0 0 0.75rem; text-wrap: balance; font-weight: 640; }
 /* Eine Schrift für alles: Schibsted Grotesk (selbst gehostet), Hierarchie über Größe, nicht über Fettung */
 h1, h2, h3 { font-family: var(--schrift-titel); color: var(--ueberschrift); font-optical-sizing: auto; }
-h1 { font-size: clamp(2.3rem, 5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 640; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 640; }
 h2 { font-size: var(--h2-gross); line-height: 1.12; letter-spacing: -0.025em; font-weight: 640; }
 h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; font-weight: 640; }
 p { margin: 0 0 1rem; text-wrap: pretty; }
@@ -99,9 +100,10 @@ ul, ol { padding-left: 1.25rem; }
 .zentriert .kopfzeile, .kopfzeile.mitte { text-align: center; margin-inline: auto; }
 .kopfzeile p { margin-bottom: 0; }
 .einleitung { font-size: clamp(1.125rem, 1.8vw, 1.25rem); line-height: 1.5; color: var(--text); max-width: 40rem; }
-.weiter { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 3rem; font-weight: 600; text-decoration: none; }
-.weiter::after { content: '→'; transition: transform 200ms var(--ease-out); }
-@media (hover: hover) { .weiter:hover::after { transform: translateX(3px); } }
+/* Pfeil hängt per geschütztem Leerzeichen am letzten Wort, auch bei zwei Zeilen */
+.weiter { display: inline-block; padding-block: 0.75rem; line-height: 1.4; font-weight: 600; text-decoration: none; }
+.weiter::after { content: '\00a0→'; }
+@media (hover: hover) { .weiter:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
 
 /* Buttons: leicht gerundet, Rückmeldung sofort beim Drücken */
 .btn {
@@ -113,6 +115,8 @@ ul, ol { padding-left: 1.25rem; }
   transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
+/* hidden muss gegen display: flex gewinnen, sonst bleiben ohne JavaScript tote Knöpfe stehen */
+.btn[hidden], .fortschritt[hidden] { display: none; }
 .btn:active { transform: scale(0.97); }
 /* Haupt-Button: kräftige, flache Fläche. Es gibt pro Ansicht nur einen */
 .btn-primaer { background: var(--knopf); border-color: var(--knopf); color: var(--knopf-text); font-weight: 640; }
@@ -155,6 +159,8 @@ ul, ol { padding-left: 1.25rem; }
 .abschnitt-dunkel .symbol { color: var(--gold); }
 .abschnitt-dunkel a:not(.btn), .abschnitt-kobalt a:not(.btn) { color: var(--gold); }
 /* Formulare und Karten in dunklen Abschnitten sind hell: dort gelten wieder die hellen Regeln */
+:is(.abschnitt-dunkel, .vermieter-raster, .aktion) :is(a, summary, button):focus-visible { outline-color: var(--gold); }
+:is(.formular-karte, .schnell) :is(a, button):focus-visible { outline-color: var(--ueberschrift); }
 :is(.abschnitt-dunkel, .abschnitt-kobalt) .formular-karte :is(p, li, label, legend) { color: var(--text); }
 :is(.abschnitt-dunkel, .abschnitt-kobalt) .formular-karte :is(h2, h3) { color: var(--ueberschrift); }
 :is(.abschnitt-dunkel, .abschnitt-kobalt) .formular-karte a:not(.btn) { color: var(--ueberschrift); }
@@ -227,13 +233,16 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
 .chip .symbol { width: 1.6rem; height: 1.6rem; color: var(--anker); }
 .chip:has(input:checked) .symbol { color: var(--hintergrund); }
 fieldset > legend { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.feld-fehler { margin: 0.4rem 0 0; font-size: 1rem; font-weight: 600; color: var(--fehler); }
+[aria-invalid='true']:is(input:not([type='radio']), select, textarea) { border-color: var(--fehler); }
+.chips:has([aria-invalid='true']) .chip { border-color: var(--fehler); }
 .optional { color: var(--text); font-weight: 400; font-size: 1rem; }
 
 
 /* Hero mit Formular (/vermieten/, /mieten/): Text links, Formular rechts */
 .held-formular { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
 .held-raster { position: relative; display: grid; gap: 2.5rem; }
-@media (min-width: 56rem) { .held-raster { grid-template-columns: 55fr 45fr; align-items: center; gap: 3.5rem; } }
+@media (min-width: 56rem) { .held-raster { grid-template-columns: 1fr 1fr; align-items: start; gap: 4rem; } .held-text { padding-top: 2rem; } }
 .held-formular h1 { margin-bottom: 1.25rem; }
 .held-formular .einleitung { margin-bottom: 1.75rem; }
 .held-punkte { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.85rem; }
@@ -250,6 +259,9 @@ fieldset > legend { font-size: 1.05rem; margin-bottom: 0.6rem; }
 .zwei { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 60rem) { .zwei { grid-template-columns: 1fr 1fr; gap: 5rem; } }
 .abschluss-zeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+/* Letzter Aufruf vor dem Fuß: helles Band, damit es nicht mit dem grünen Fuß verschmilzt */
+.abschnitt-band { background: var(--tertiaer); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.abschnitt-band h2 { margin-bottom: 0.25rem; }
 .abschluss-zeile > div { max-width: 40rem; }
 .abschluss-zeile p { margin: 0; }
 .abschnitt-dunkel .kostenlos { color: inherit; }
@@ -300,7 +312,7 @@ fieldset > legend { font-size: 1.05rem; margin-bottom: 0.6rem; }
 .hinweis-box { background: var(--tertiaer); border-radius: var(--r); padding: 1.1rem 1.25rem; margin: 1.5rem 0; }
 .hinweis-box p:last-child { margin: 0; }
 @media print {
-  .kopf, .fuss, .aktion, .brotkruemel, .abschnitt-dunkel, .nicht-drucken { display: none !important; }
+  .kopf, .fuss, .aktion, .brotkruemel, .abschnitt-dunkel, .abschnitt-band, .nicht-drucken { display: none !important; }
   .abschnitt, .ratgeber-kopf { padding-block: 0.5rem !important; background: none !important; }
 }
 
@@ -316,3 +328,16 @@ fieldset > legend { font-size: 1.05rem; margin-bottom: 0.6rem; }
 
 /* Hinweis auf offene Betreiberangaben in Rechtstexten (verschwindet automatisch, siehe src/lib/startklar.ts) */
 .offene-angabe { padding: 1rem 1.25rem; border-radius: var(--r); background: var(--pfirsich-hell); color: var(--ueberschrift); }
+
+/* Ablauf in Schritten: Linie mit nummerierten Ringen, auf dem Handy senkrecht (Ablauf.astro, Schritte.astro) */
+.ablauf-liste { list-style: none; counter-reset: schritt; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.ablauf-liste li { counter-increment: schritt; position: relative; padding-left: 4.25rem; }
+.ablauf-liste li::before { content: counter(schritt); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--hintergrund); border: 2px solid var(--anker); color: var(--anker); font-weight: 640; font-size: 1.25rem; }
+.ablauf-liste li:not(:last-child)::after { content: ''; position: absolute; left: calc(1.5rem - 1px); top: 3rem; bottom: -2rem; width: 2px; background: var(--anker); opacity: 0.35; }
+.ablauf-liste h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
+.ablauf-liste p { margin: 0; }
+@media (min-width: 56rem) {
+  .ablauf-liste { grid-template-columns: repeat(4, 1fr); }
+  .ablauf-liste li { padding: 4.25rem 1rem 0 0; }
+  .ablauf-liste li:not(:last-child)::after { left: 3rem; right: -2rem; top: calc(1.5rem - 1px); bottom: auto; width: auto; height: 2px; }
+}

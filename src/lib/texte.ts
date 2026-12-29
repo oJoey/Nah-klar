@@ -13,8 +13,8 @@ export const texte = {
   live,
   prozent,
   heroVersprechen: live
-    ? 'Jede Fläche von Hand geprüft, Mustervertrag, Miete automatisch per Lastschrift.'
-    : 'Jede Fläche von Hand geprüft, Mustervertrag, klare Regeln für Miete und Kaution.',
+    ? 'Angaben persönlich durchgesehen, Mustervertrag, Miete automatisch per Lastschrift.'
+    : 'Angaben persönlich durchgesehen, Mustervertrag, klare Regeln für Miete und Kaution.',
   erinnern: live ? 'erinnern wir automatisch' : 'erinnern wir den Mieter',
   serviceGarantie: live
     ? 'Bei offenen Zahlungen erinnern wir automatisch, wir stellen Vorlagen für die Kündigung bereit und suchen kostenlos einen neuen Mieter.'
@@ -50,7 +50,7 @@ export const texte = {
     : `Nichts. ${site.name} ist für Vermieter immer kostenlos, Sie erhalten die volle vereinbarte Miete.`,
   // Vollständige Erklärung nur hier (FAQ „Was kostet die Miete?“, Preise-Seite). Sonst nur den Gesamtpreis nennen.
   mieterKosten: servicegebuehr
-    ? `Sie sehen bei jedem Vorschlag einen festen Monatspreis. Darin ist unsere Servicegebühr von ${prozent} enthalten. Vor dem Abschluss zeigen wir Ihnen genau, wie sich der Preis zusammensetzt.`
+    ? `Sie sehen bei jedem Vorschlag einen festen Monatspreis. Darin ist unsere Servicegebühr von ${prozent} der Miete enthalten, die anfällt, solange Sie den Platz mieten. Vor dem Abschluss zeigen wir Ihnen genau, wie sich der Preis zusammensetzt.`
     : 'Sie sehen bei jedem Vorschlag einen festen Monatspreis. Er steht im Mietvertrag, den Sie mit dem Vermieter schließen.',
   // Kurzform ohne Gebührendetails, z. B. für /mieten/ und /so-funktionierts/
   mieterPreisKurz: 'Bei jedem Vorschlag sehen Sie einen festen Monatspreis. Vor dem Abschluss zeigen wir Ihnen, wie er sich zusammensetzt.',
@@ -58,7 +58,7 @@ export const texte = {
   // Hinweis unter der Aufschlüsselung: wohin welches Geld geht
   zahlungsweg: live
     ? 'Miete und Servicegebühr werden zusammen als ein Betrag per SEPA-Lastschrift eingezogen. Die Kaution zahlen Sie direkt an den Vermieter.'
-    : 'Die Miete zahlen Sie an den Vermieter, die Servicegebühr an uns. Die Kaution zahlen Sie direkt an den Vermieter.',
+    : 'Sie überweisen jeden Monat zwei Beträge: die Miete an den Vermieter, die Servicegebühr an uns. Die Kaution geht einmalig direkt an den Vermieter.',
 };
 
 const html = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -68,7 +68,7 @@ const v = site.vermittlungsgebuehr;
 /** Letzter Moment der Startaktion (Ende des Tages, deutsche Zeit). */
 export const aktionsEnde = new Date(`${site.startaktion.ende}T23:59:59+01:00`);
 export const startaktionLaeuft = (jetzt = new Date()) => site.startaktion.aktiv && jetzt <= aktionsEnde;
-const tagMonat = aktionsEnde.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Berlin' });
+const tagMonat = aktionsEnde.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' });
 const beide = `${v.garageAutoLager} € (Garage, Auto, Lager) bzw. ${v.wohnmobilAnhaengerBoot} € (Wohnmobil, Wohnwagen, Anhänger, Boot)`;
 /** Betrag für eine Mieter-Art (mieter_art aus optionen.json). */
 export const abschlussBetrag = (art?: string) => (art === 'wohnmobil-wohnwagen' || art === 'anhaenger-boot' ? v.wohnmobilAnhaengerBoot : v.garageAutoLager);
@@ -76,7 +76,7 @@ export const abschlussBetrag = (art?: string) => (art === 'wohnmobil-wohnwagen' 
 /** Satz zur Abschlussgebühr zum Zeitpunkt „jetzt“. Leer, wenn sie nicht erwähnt werden soll. Mit art nur der passende Betrag. */
 export function abschlussText(jetzt = new Date(), art?: string): string {
   const betrag = art ? `${abschlussBetrag(art)} €` : beide;
-  if (startaktionLaeuft(jetzt)) return `Einmalige Abschlussgebühr: ${betrag}, fällig erst bei Vertragsabschluss. Bis ${tagMonat} entfällt sie.`;
+  if (startaktionLaeuft(jetzt)) return `Einmalige Abschlussgebühr: ${betrag}, fällig erst mit dem Mietvertrag. Für Mietverträge bis ${tagMonat} entfällt sie.`;
   if (v.aktiv) return `Einmalige Abschlussgebühr: ${betrag}, nur fällig, wenn Sie einen Mietvertrag abschließen.`;
   return '';
 }
@@ -89,6 +89,20 @@ export function abschlussHtml(art?: string): string {
   const bis = aktionsEnde.toISOString();
   return `<span data-aktion-bis="${bis}">${html(jetzt)}</span>` + (danach ? `<span data-aktion-ab="${bis}" hidden>${html(danach)}</span>` : '');
 }
+
+/** Zwei Fassungen eines Satzes: während der Startaktion und danach. Das Skript in Basis.astro schaltet am Enddatum um. */
+const mitAktion = (waehrend: string, danach: string) => {
+  if (!startaktionLaeuft()) return html(danach);
+  const bis = aktionsEnde.toISOString();
+  return `<span data-aktion-bis="${bis}">${html(waehrend)}</span><span data-aktion-ab="${bis}" hidden>${html(danach)}</span>`;
+};
+/** Bedingungsleiste der Startseite, neben dem Betrag. */
+export const abschlussLeiste = (anfang = 'einmalige Abschlussgebühr für Mieter') => mitAktion(`${anfang}, entfällt bei Mietverträgen bis ${tagMonat}`, `${anfang}, nur mit Mietvertrag`);
+/** Kostenhinweis vor dem Absenden des Suchauftrags. */
+export const abschlussHinweis = () => {
+  const satz = `Dazu kommt einmalig die Abschlussgebühr: ${v.garageAutoLager} € für Garage, Auto und Lager, ${v.wohnmobilAnhaengerBoot} € für Wohnmobil, Wohnwagen, Anhänger und Boot.`;
+  return mitAktion(`${satz} Bei Mietverträgen bis ${tagMonat} entfällt sie.`, satz);
+};
 
 /** Ersetzt Platzhalter in Markdown-Texten (z. B. FAQ) durch aktuelle Werte. */
 export function ersetze(text: string): string {
@@ -107,6 +121,7 @@ export function ersetze(text: string): string {
     .replaceAll('{STEUER}', texte.steuer)
     .replaceAll('{VERMIETER_KOSTEN}', texte.vermieterKosten)
     .replaceAll('{MIETER_KOSTEN}', texte.mieterKosten)
+    .replaceAll('{ZAHLUNGSWEG}', texte.zahlungsweg)
     .replaceAll('{ZAHLWEISE_MIETER}', texte.zahlweiseMieter);
 }
 
@@ -128,24 +143,26 @@ export const klartext = (text: string) =>
 /** JSON-LD sicher in <script> einbetten. */
 // ---- Preisaufschlüsselung vor dem Abschluss (Vorschlag, Vertragsbestätigung, später Checkout) ----
 export type PreisZeile = { titel: string; betrag: string; summe?: boolean; nebenbei?: boolean };
-const euro = (n: number) => `${n.toLocaleString('de-DE')} €`;
+const euro = (n: number) => `${n.toLocaleString('de-DE', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })} €`;
+/** Servicegebühr auf den Cent genau, wie in den AGB vereinbart. */
+const gebuehrFuer = (miete: number) => (servicegebuehr ? Math.round(miete * zahlung.servicegebuehr * 100) / 100 : 0);
 
 /** Zeilen der Aufschlüsselung. Gesamtpreis = Miete + Servicegebühr. Die Abschlussgebühr hängt vom Datum ab (Startaktion). */
 export function aufschluesselung(miete: number, art?: string, jetzt = new Date()): PreisZeile[] {
-  const gebuehr = servicegebuehr ? Math.round(miete * zahlung.servicegebuehr) : 0;
+  const gebuehr = gebuehrFuer(miete);
   const zeilen: PreisZeile[] = [{ titel: 'Miete', betrag: euro(miete) }];
   if (gebuehr) zeilen.push({ titel: `Servicegebühr (${prozent})`, betrag: euro(gebuehr) });
   zeilen.push({ titel: 'Gesamt pro Monat', betrag: euro(miete + gebuehr), summe: true });
   if (v.aktiv) {
     const b = abschlussBetrag(art);
-    zeilen.push({ titel: 'Einmalige Abschlussgebühr', betrag: startaktionLaeuft(jetzt) ? `entfällt bis ${tagMonat} (sonst ${euro(b)})` : euro(b) });
+    zeilen.push({ titel: 'Einmalige Abschlussgebühr', betrag: startaktionLaeuft(jetzt) ? `entfällt bei Vertrag bis ${tagMonat} (sonst ${euro(b)})` : euro(b) });
   }
   zeilen.push({ titel: 'Kaution an den Vermieter', betrag: `${euro(Math.max(miete, zahlung.kautionMinEuro))} (separat, direkt an den Vermieter)`, nebenbei: true });
   return zeilen;
 }
 
 /** Gesamtpreis pro Monat als Text, z. B. „77 € im Monat“. So erscheint jeder Preis für Mieter. */
-export const gesamtpreisText = (miete: number) => `${euro(miete + (servicegebuehr ? Math.round(miete * zahlung.servicegebuehr) : 0))} im Monat`;
+export const gesamtpreisText = (miete: number) => `${euro(miete + gebuehrFuer(miete))} im Monat`;
 
 /** Aufschlüsselung als Klartext für E-Mail und WhatsApp. */
 export const aufschluesselungText = (miete: number, art?: string, jetzt = new Date()) =>

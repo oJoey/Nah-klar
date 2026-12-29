@@ -20,5 +20,6 @@ const schema = {
 </div>
 <script type="application/ld+json" set:html={jsonLd(schema)} />
 <style>
-  .faq-block { max-width: 50rem; scroll-margin-top: 5rem; }
+  .faq-block { display: grid; gap: 1.5rem; scroll-margin-top: 5rem; }
+  @media (min-width: 56rem) { .faq-block { grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; } }
 </style>

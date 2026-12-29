@@ -27,7 +27,7 @@ const aktiv = (k: SeitenSchluessel) => aktuell.startsWith(seiten[k].pfad) || (k 
       <nav aria-label="Hauptnavigation mobil">
         <ul>
           {sichtbar.map((k) => <li><a class="nav-link" href={seiten[k].pfad} aria-current={aktiv(k) ? 'page' : undefined}>{navTitel(k)}</a></li>)}
-          <li class="nav-klein-cta"><a class="btn btn-primaer btn-gross btn-voll" href={link('suchauftrag')}>Platz finden</a></li>
+          <li class="nav-klein-cta"><a class="btn btn-primaer btn-gross btn-voll" href={link('suchauftrag')}>Platz suchen</a></li>
           <li><a class="btn btn-rahmen btn-gross btn-voll" href={link('platzAnbieten')}>Platz anbieten</a></li>
         </ul>
       </nav>
@@ -38,6 +38,7 @@ const aktiv = (k: SeitenSchluessel) => aktuell.startsWith(seiten[k].pfad) || (k 
   // Menü schließen: mit Escape, bei Klick daneben
   const menue = document.querySelector<HTMLDetailsElement>('.nav-klein');
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menue?.open) { menue.open = false; menue.querySelector('summary')?.focus(); } });
+  menue?.addEventListener('focusout', (e) => { if (e.relatedTarget && !menue.contains(e.relatedTarget as Node)) menue.open = false; });
   document.addEventListener('click', (e) => { if (menue?.open && !menue.contains(e.target as Node)) menue.open = false; });
 </script>
 <style>

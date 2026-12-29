@@ -3,6 +3,7 @@ import Ratgeber from '../../layouts/Ratgeber.astro';
 import FormVersteckt from '../../components/FormVersteckt.astro';
 import FormSkript from '../../components/FormSkript.astro';
 import KontaktKarten from '../../components/KontaktKarten.astro';
+import Vorstellung from '../../components/Vorstellung.astro';
 import { site } from '../../config/site';
 import { link } from '../../config/seiten';
 import { kontaktText } from '../../lib/kontakt';
@@ -52,6 +53,8 @@ const anliegen = [
       </form>
     </div>
   </section>
+
+  <Vorstellung />
 
   <section class="abschnitt abschnitt-grau">
     <div class="wrap">

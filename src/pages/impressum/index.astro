@@ -49,7 +49,7 @@ import { alleNachweise } from '../../lib/bilder';
       <p>{site.name} bringt Mieter und Vermieter von Stellplätzen, Garagen und Lagerflächen zusammen. Vertragspartner des Mietvertrags sind ausschließlich Mieter und Vermieter. Näheres regeln unsere <a href="/agb/">AGB</a>.</p>
 
       <h2 id="bildnachweise">Bildnachweise</h2>
-      <p>Ein Teil der Fotos ist eigenes Material, die übrigen stammen von Pexels und Wikimedia Commons. Sie wurden für diese Website verkleinert und zugeschnitten.</p>
+      <p>Die meisten Bilder auf dieser Website wurden mit künstlicher Intelligenz erstellt. Sie zeigen Beispiele, keine tatsächlich angebotenen Plätze. Die folgenden Fotos stammen von Pexels und Wikimedia Commons und wurden für diese Website verkleinert und zugeschnitten:</p>
       <ul>
         {alleNachweise.map(([, n]) => (
           <li><a href={n.quelle} rel="noopener">{n.titel}</a>, Foto: {n.fotograf}, Lizenz: <a href={n.lizenzUrl} rel="license noopener">{n.lizenz}</a></li>

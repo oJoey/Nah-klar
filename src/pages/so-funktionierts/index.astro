@@ -21,8 +21,8 @@ const vertrag = [
   seite="soFunktionierts"
   eltern={null}
   typ="WebPage"
-  titel="So funktioniert es: Stellplatz, Garage und Lagerraum finden oder vermieten"
-  beschreibung={`Vom Suchauftrag bis zum Mietvertrag: So bringt ${site.name} Mieter und Vermieter von Stellplätzen, Garagen und Lagerräumen ${site.regionIn} zusammen. Kostenlos für Vermieter, mit Mustervertrag und Kaution.`}
+  titel="So funktioniert es für Mieter und Vermieter"
+  beschreibung={`Vom Suchauftrag bis zum Mietvertrag: So finden Stellplätze, Garagen und Lagerräume ${site.regionIn} ihre Mieter. Für Vermieter kostenlos.`}
   einleitung="Kein Inserateportal, sondern persönlich: Sie sagen uns, was Sie suchen oder anbieten. Wir bringen die passenden Leute zusammen."
   verwandt={['preise', 'sicherheit', 'hilfe']}
 >
@@ -37,11 +37,11 @@ const vertrag = [
 
   <section class="abschnitt abschnitt-grau">
     <div class="wrap inhalt">
-      <h2>Was ist anders als bei Kleinanzeigen?</h2>
-      <p>Bei einer Anzeige schreiben Sie selbst, verhandeln selbst und regeln alles per Handschlag. Bei uns prüfen wir jede Fläche von Hand, bevor wir sie vorschlagen. Anfragen laufen gebündelt über uns, die Telefonnummer des Vermieters steht nirgends öffentlich. Und am Ende gibt es einen schriftlichen Mustervertrag statt einer mündlichen Absprache.</p>
+      <h2>Was ist anders, als selbst zu inserieren?</h2>
+      <p>Bei einer Anzeige beantworten Sie alle Anfragen selbst und kümmern sich selbst um einen Vertrag. Wir gehen die Angaben jeder Fläche durch, bevor wir sie vorschlagen, und fragen nach, wenn etwas fehlt. Anfragen laufen gebündelt über uns, die Telefonnummer des Vermieters steht nirgends öffentlich. Und Sie bekommen einen Mustervertrag, den beide Seiten vorab lesen können.</p>
       <h2>Was steht im Mustervertrag?</h2>
       <ul class="haken">{vertrag.map((v) => <li>{v}</li>)}</ul>
-      <p>Mieter und Vermieter können den Vertrag vor der Zusage in Ruhe lesen. Geschlossen wird er direkt zwischen beiden.</p>
+      <p>Mieter und Vermieter können den Vertrag vor der Zusage in Ruhe lesen. Möchten Sie ihn vorab sehen, <a href="/kontakt/#nachricht">schreiben Sie uns</a>. Geschlossen wird er direkt zwischen beiden.</p>
     </div>
   </section>
 </Ratgeber>

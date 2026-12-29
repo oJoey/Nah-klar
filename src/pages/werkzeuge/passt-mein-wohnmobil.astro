@@ -53,6 +53,7 @@ const faq = [
           <input id="pa" type="number" inputmode="numeric" min="0" max="100" step="1" value="10" data-abstand />
           <span class="feld-hilfe">So viel Luft möchten Sie mindestens haben. Den Wert legen Sie selbst fest.</span>
         </div>
+        <noscript><p>Der Vergleich braucht JavaScript. Von Hand geht es so: Tor- und Platzmaß minus Fahrzeugmaß sollte überall mindestens den Sicherheitsabstand ergeben.</p></noscript>
         <p class="unter-hinweis">Eine Rechenhilfe, keine Garantie. Prüfen Sie Zufahrt und Tor bei der Besichtigung am besten mit dem Fahrzeug selbst.</p>
       </form>
     </div>
@@ -61,7 +62,7 @@ const faq = [
   <section class="abschnitt abschnitt-grau">
     <div class="wrap inhalt">
       <h2>Wo Sie den passenden Platz finden</h2>
-      <p>Geben Sie die Maße im Suchauftrag an. Dann schlagen wir nur Plätze vor, bei denen Zufahrt, Tor und Fläche passen.</p>
+      <p>Geben Sie die Maße im Suchauftrag an. Damit sortieren wir Plätze aus, die nicht passen. Zufahrt und Tor prüfen Sie bei der Besichtigung.</p>
       <p>
         {link('mietenWohnmobil') && <a class="weiter" href={link('mietenWohnmobil')}>Stellplatz für Wohnmobil und Wohnwagen</a>}
       </p>

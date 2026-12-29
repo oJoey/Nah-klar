@@ -25,7 +25,7 @@ const gruppen = [
       <ol class="schritte">
         {g.schritte.map((s, i) => (
           <li class:list={['schritt', { aktiv: i === 0 }]} data-schritt={i}>
-            <button type="button" class="schritt-kopf" aria-expanded={i === 0 ? 'true' : 'false'}>
+            <button type="button" class="schritt-kopf" aria-current={i === 0 ? 'step' : undefined}>
               <span class="nr" aria-hidden="true">{i + 1}</span>
               <span class="schritt-titel">{s.titel}</span>
             </button>
@@ -137,7 +137,8 @@ const gruppen = [
         schritte.forEach((s, j) => {
           s.classList.toggle('aktiv', j === n);
           s.classList.toggle('erledigt', j < n);
-          s.querySelector('.schritt-kopf')?.setAttribute('aria-expanded', String(j === n));
+          const kopf = s.querySelector('.schritt-kopf');
+          if (j === n) kopf?.setAttribute('aria-current', 'step'); else kopf?.removeAttribute('aria-current');
         });
         linie?.style.setProperty('--hoehe', `${schritte[n].offsetTop}px`);
       };
@@ -183,7 +184,7 @@ const gruppen = [
   .schritt { position: relative; padding: 0 0 2.25rem 3.75rem; }
   /* Linie zwischen den Nummern */
   .schritt:not(:last-child)::before { content: ''; position: absolute; left: 1.2rem; top: 2.6rem; bottom: 0.2rem; border-left: 1.5px solid var(--linie); }
-  .schritt-kopf { display: flex; align-items: center; gap: 1rem; margin-left: -3.75rem; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: inherit; cursor: pointer; }
+  .schritt-kopf { display: flex; align-items: center; gap: 1.25rem; min-height: 2.75rem; margin-left: -3.75rem; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: inherit; cursor: pointer; }
   .nr { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1.5px solid var(--linie); background: var(--flaeche); font-weight: 640; color: var(--text-leise); transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease; }
   .schritt-titel { font-size: 1.25rem; font-weight: 640; letter-spacing: -0.01em; color: var(--text-leise); transition: color 250ms ease; }
   .schritt-text { margin: 0.4rem 0 0; color: var(--text-leise); max-width: 30rem; }

@@ -31,7 +31,7 @@ const recht: SeitenSchluessel[] = ['impressum', 'datenschutz', 'agb'];
       ))}
     </div>
     <div class="fuss-zeile">
-      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p>© {new Date().getFullYear()} {site.name}. Bilder zeigen Beispiele, die meisten sind mit KI erstellt.</p>
       <ul>
         {recht.filter(istLive).map((k) => <li><a href={seiten[k].pfad}>{seiten[k].titel}</a></li>)}
         <li><a href="/daten-loeschen/">Daten löschen</a></li>
@@ -42,7 +42,7 @@ const recht: SeitenSchluessel[] = ['impressum', 'datenschutz', 'agb'];
 </footer>
 <style>
   .fuss { background: var(--anker); color: var(--auf-dunkel-leise); padding-top: clamp(3rem, 6vw, 4.5rem); font-size: 1rem; }
-  .fuss a { color: var(--auf-dunkel-leise); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.5rem; }
+  .fuss a { color: var(--auf-dunkel-leise); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
   .fuss a:hover { color: var(--hintergrund); text-decoration: underline; }
   .fuss :global(:focus-visible) { outline-color: var(--gold); }
   .fuss-raster { display: grid; gap: 2.5rem 2rem; grid-template-columns: 1fr 1fr; }

@@ -8,14 +8,14 @@ interface Props { arten?: string[]; klassen?: string[]; lager?: boolean }
 const { arten, klassen: klassenFilter, lager: mitLager = true } = Astro.props;
 const klassen = richtwerte.klassen.filter((k) => !klassenFilter || klassenFilter.includes(k.wert));
 
-const richtwertLabel = 'Übliche Monatsmiete in der Region (Richtwert)';
+const richtwertLabel = 'Geschätzte Monatsmiete in der Region (Richtwert)';
 type Preise = Record<string, number[] | null>;
 const fahrzeug = richtwerte.arten.filter((a) => a.preise && (!arten || arten.includes(a.wert))).map((a) => ({ titel: a.titel, preise: a.preise as Preise }));
 const lager = mitLager ? richtwerte.arten.find((a) => a.proQm) : undefined;
 const zelle = (w: number[] | null | undefined) => (w ? `${w[0]} bis ${w[1]} €` : 'selten');
 ---
 <p class="richtwert-label">{richtwertLabel}, pro Platz</p>
-{fahrzeug.length > 0 && (<div class="tabelle-huelle">
+{fahrzeug.length > 0 && (<div class="tabelle-huelle" tabindex="0" role="region" aria-label="Richtwerte nach Art und Größe, seitlich scrollbar">
   <table class="richtwert-tabelle">
     <caption class="sr-only">{richtwertLabel}, pro Platz, {richtwerte.region}</caption>
     <thead><tr><th scope="col">Art</th>{klassen.map((k) => <th scope="col">{k.titel}<span>{k.passt}</span></th>)}</tr></thead>
@@ -28,7 +28,7 @@ const zelle = (w: number[] | null | undefined) => (w ? `${w[0]} bis ${w[1]} €`
 </div>)}
 <p class="unter-hinweis">
   {lager && <>{lager.titel}: {lager.proQm![0]} bis {lager.proQm![1]} € pro m² und Monat, mindestens {lager.mindestens} €. </>}
-  Unsere Einschätzung für den {richtwerte.region}, Stand November 2026. Garagen und Pkw-Stellplätze haben wir mit aktuellen Inseraten verglichen, alle anderen Werte sind geschätzt. Lage, Zufahrt und Ausstattung verschieben den Preis nach oben oder unten.{texte.servicegebuehr && ` Für Mieter kommen ${texte.prozent} Servicegebühr hinzu, in unseren Vorschlägen ist sie schon eingerechnet.`}
+  Unsere Einschätzung für den {richtwerte.region}, Stand November 2026. Nur Garagen und Pkw-Stellplätze im Freien bis 5 m haben wir mit 22 Inseraten aus dem Landkreis Böblingen verglichen, alle anderen Werte sind geschätzt. Lage, Zufahrt und Ausstattung verschieben den Preis nach oben oder unten.{texte.servicegebuehr && ` Für Mieter kommen ${texte.prozent} Servicegebühr hinzu, in unseren Vorschlägen ist sie schon eingerechnet.`}
 </p>
 <style>
   .richtwert-label { margin: 0 0 0.6rem; font-weight: 600; color: var(--ueberschrift); }

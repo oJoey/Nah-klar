@@ -7,14 +7,16 @@ export type Kachel = { titel: string; text: string; icon: IconName; href: string
 // Ohne Foto erscheint das Symbol. Bildnachweise stehen gesammelt im Impressum.
 interface Props { kacheln: Kachel[]; seiten?: string }
 const { kacheln, seiten = '4 / 5' } = Astro.props;
+const [sb, sh] = seiten.split('/').map(Number);
+const hoch = (b: number) => Math.round((b * sh) / sb);
 ---
 <ul class="kacheln" style={`--spalten:${kacheln.length};--seiten:${seiten}`}>
-  {kacheln.map((k) => {
+  {kacheln.map((k, i) => {
     const b = bild(k.bild);
     return (
       <li class="kachel">
         <div class="kachel-medien">
-          {b ? <Image src={b.src} alt="" width={640} quality={72} widths={[320, 480, 640]} sizes="(min-width: 60rem) 22vw, 45vw" /> : <Icon name={k.icon} />}
+          {b ? <Image src={b.src} alt="" width={800} height={hoch(800)} fit="cover" position={k.bild === 'garage' ? 'right' : 'center'} quality={72} widths={[320, 480, 640, 800]} sizes={i === kacheln.length - 1 && i % 2 === 0 ? '(min-width: 60rem) 22vw, 100vw' : '(min-width: 60rem) 22vw, 45vw'} /> : <Icon name={k.icon} />}
         </div>
         <h3>{k.href ? <a href={k.href}>{k.titel}</a> : k.titel}</h3>
         <p>{k.text}</p>

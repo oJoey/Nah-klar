@@ -42,8 +42,8 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
 <Ratgeber
   eltern="ratgeber"
   seite="winterplatzVergleich"
-  titel="Winterplatz für Wohnmobil und Wohnwagen: Halle, Garage oder Carport?"
-  beschreibung="Halle, Scheune, Garage, überdachter Stellplatz oder Freifläche: Welcher Winterplatz passt zu Ihrem Wohnmobil oder Wohnwagen? Vergleich mit Vor- und Nachteilen und Richtpreisen."
+  titel="Winterplatz: Halle, Garage oder Carport?"
+  beschreibung="Halle, Scheune, Garage, überdachter Stellplatz oder Freifläche: Welcher Winterplatz passt zu Ihrem Wohnmobil oder Wohnwagen? Der Vergleich."
   einleitung="Halle, Garage, überdacht oder im Freien: Was schützt Ihr Fahrzeug wirklich, was kostet es, und worauf sollten Sie achten?"
   bild="scheune-wohnwagen"
   bildAlt="Zwei Wohnwagen in einer offenen Holzscheune"
@@ -59,7 +59,7 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   <section class="abschnitt" id="vergleich">
     <div class="wrap">
       <h2 class="sr-only">Die Plätze im Vergleich</h2>
-      <div class="tabelle-huelle">
+      <div class="tabelle-huelle" tabindex="0" role="region" aria-label="Winterplätze im Vergleich, seitlich scrollbar">
         <table class="vergleich-tabelle">
           <thead><tr><td></td>{plaetze.map((p) => <th scope="col">{p.titel}</th>)}</tr></thead>
           <tbody>
@@ -67,7 +67,7 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
           </tbody>
         </table>
       </div>
-      <p class="unter-hinweis">Übliche Monatsmiete in der Region (Richtwert), pro Platz, erhoben für den {richtwerte.region}. Die tatsächliche Miete hängt von Lage und Ausstattung ab.</p>
+      <p class="unter-hinweis">Unsere Schätzung für den {richtwerte.region}, pro Platz und Monat. Die tatsächliche Miete hängt von Lage und Ausstattung ab. Mieten Sie über uns, kommen 10 % Servicegebühr hinzu.</p>
     </div>
   </section>
 

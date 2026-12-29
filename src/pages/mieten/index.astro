@@ -5,7 +5,7 @@ import SuchauftragFormular from '../../components/SuchauftragFormular.astro';
 import FormSkript from '../../components/FormSkript.astro';
 import Icon from '../../components/Icon.astro';
 import Kacheln from '../../components/Kacheln.astro';
-import Schritte from '../../components/Schritte.astro';
+import Ablauf from '../../components/Ablauf.astro';
 import Faq from '../../components/Faq.astro';
 import { link } from '../../config/seiten';
 import { mietArten } from '../../data/arten';
@@ -23,18 +23,18 @@ const kacheln = mietArten.map((a) => ({
 const schritte = mieterSchritte;
 ---
 <Basis
-  titel="Stellplatz, Garage oder Lagerraum mieten in Baden-Württemberg"
-  beschreibung="Abstellplatz, Garage, Auto-Stellplatz, Platz für Wohnwagen oder Lagerraum privat mieten in Baden-Württemberg. Der Suchauftrag ist kostenlos und unverbindlich: Wir suchen aktiv in Ihrer Nähe."
+  titel="Stellplatz oder Garage privat mieten"
+  beschreibung="Garage, Stellplatz für Auto oder Wohnwagen oder Lagerraum privat mieten in Baden-Württemberg. Suchauftrag kostenlos und unverbindlich."
   brotkruemel={[{ name: 'Mieten', pfad: '/mieten/' }]}
 >
   <section class="held-formular">
     <div class="wrap held-raster">
       <div class="held-text">
         <h1>Sie sagen, was Sie suchen. Wir finden den Platz.</h1>
-        <p class="einleitung">Kein Durchklicken durch Inserate: Wir fragen gezielt bei Vermietern in Ihrer Nähe nach und melden uns mit passenden Vorschlägen.</p>
+        <p class="einleitung">Kein Durchklicken durch Inserate: Wir gleichen Ihren Suchauftrag mit den angebotenen Plätzen ab und melden uns mit passenden Vorschlägen.</p>
         <ul class="held-punkte">
           <li><span class="held-icon"><Icon name="check" /></span>Suchauftrag kostenlos</li>
-          <li><span class="held-icon"><Icon name="schild" /></span>Jede Fläche von Hand geprüft</li>
+          <li><span class="held-icon"><Icon name="schild" /></span>Angaben jeder Fläche durchgesehen</li>
           <li><span class="held-icon"><Icon name="kamera" /></span>Vorschläge mit Fotos, Preis und Ortsteil</li>
         </ul>
         <p class="vermieter-zeile">Sie haben selbst Platz übrig? <a href={link('platzAnbieten')}>Platz anbieten</a>, für Vermieter kostenlos.</p>
@@ -74,12 +74,7 @@ const schritte = mieterSchritte;
     </div>
   </section>
 
-  <section class="abschnitt abschnitt-grau">
-    <div class="wrap">
-      <div class="kopfzeile"><h2>So kommen Sie zu Ihrem Platz</h2></div>
-      <Schritte mieter={schritte} />
-    </div>
-  </section>
+  <Ablauf titel="So kommen Sie zu Ihrem Platz" schritte={schritte} />
 
   <section class="abschnitt">
     <div class="wrap">
@@ -87,7 +82,7 @@ const schritte = mieterSchritte;
     </div>
   </section>
 
-  <section class="abschnitt abschnitt-dunkel">
+  <section class="abschnitt-band">
     <div class="wrap abschluss-zeile">
       <div>
         <h2>Gerade kein passender Platz frei?</h2>
@@ -100,7 +95,7 @@ const schritte = mieterSchritte;
 </Basis>
 <style>
   .vermieter-zeile { margin: 0; color: var(--text-leise); }
-  .pruefliste { max-width: 56rem; }
+  .pruefliste { max-width: none; }
   .pl-titel { display: inline-flex; align-items: center; gap: 0.75rem; }
   .pl-titel :global(.symbol) { width: 1.5rem; height: 1.5rem; color: var(--anker); }
   .pruefliste dl { display: grid; gap: 1rem 2rem; margin: 0 0 0.5rem; }

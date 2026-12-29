@@ -5,7 +5,7 @@ import Preisaufschluesselung from '../../components/Preisaufschluesselung.astro'
 import { site } from '../../config/site';
 import { zahlung } from '../../config/zahlung';
 import { link } from '../../config/seiten';
-import { texte, abschlussHtml, gesamtpreisText } from '../../lib/texte';
+import { texte, abschlussLeiste, gesamtpreisText } from '../../lib/texte';
 
 // Beispiel: Wohnwagen-Stellplatz, 70 € Miete → 77 € im Monat
 const beispielMiete = 70;
@@ -15,8 +15,8 @@ const beispielArt = 'wohnmobil-wohnwagen';
   seite="preise"
   eltern={null}
   typ="WebPage"
-  titel="Preise: Was kostet ein Stellplatz, eine Garage oder ein Lagerraum?"
-  beschreibung={`Für Vermieter kostenlos. Für Mieter ein fester Monatspreis, die Servicegebühr ist enthalten. Was Stellplatz, Garage und Lagerraum ${site.regionIn} üblicherweise kosten.`}
+  titel="Preise für Stellplatz, Garage und Lagerraum"
+  beschreibung={`Für Vermieter kostenlos. Für Mieter ein fester Monatspreis, die Servicegebühr ist enthalten. Mit Richtwerten für Stellplatz, Garage und Lagerraum.`}
   einleitung="Für Vermieter immer kostenlos. Für Mieter ein fester Monatspreis: Was Sie zahlen, steht vor dem Abschluss fest."
   verwandt={['soFunktionierts', 'verdienstrechner', 'winterplatzVergleich']}
 >
@@ -27,22 +27,24 @@ const beispielArt = 'wohnmobil-wohnwagen';
       <div class="karte preis-karte">
         <p class="preis-wer">Für Mieter</p>
         <h2>Ein fester Monatspreis</h2>
-        <ul class="haken">
-          <li>{texte.mieterKosten}</li>
-          {texte.servicegebuehr && <li>Die Servicegebühr von {texte.prozent} der Miete ist {texte.servicegebuehrZweck}.</li>}
-          {abschlussHtml() && <li set:html={abschlussHtml()} />}
-          <li>Kaution: eine Monatsmiete, mindestens {zahlung.kautionMinEuro} €, direkt an den Vermieter. Zurück innerhalb von {zahlung.kautionRueckzahlungWochen} Wochen nach dem Auszug, abzüglich belegter Schäden.</li>
-          <li>Der Suchauftrag ist kostenlos und unverbindlich.</li>
-        </ul>
+        <p>Bei jedem Vorschlag sehen Sie den Gesamtpreis. Er enthält Miete und Servicegebühr.</p>
+        <dl class="preis-zeilen">
+          <div><dt>Suchauftrag</dt><dd>0 €</dd></div>
+          {texte.servicegebuehr && <div><dt>Servicegebühr<span>{texte.servicegebuehrZweck}, solange Sie den Platz mieten</span></dt><dd>{texte.prozent} der Miete</dd></div>}
+          {site.vermittlungsgebuehr.aktiv && <div><dt>Abschlussgebühr<span set:html={abschlussLeiste('einmalig')} /></dt><dd>{site.vermittlungsgebuehr.garageAutoLager} oder {site.vermittlungsgebuehr.wohnmobilAnhaengerBoot} €</dd></div>}
+          <div><dt>Kaution<span>an den Vermieter, laut Mustervertrag innerhalb von {zahlung.kautionRueckzahlungWochen} Wochen nach dem Auszug zurück, abzüglich belegter Schäden</span></dt><dd>1 Monatsmiete<span>mindestens {zahlung.kautionMinEuro} €</span></dd></div>
+        </dl>
+        <p class="klein">Abschlussgebühr: {site.vermittlungsgebuehr.garageAutoLager} € für Garage, Auto und Lager, {site.vermittlungsgebuehr.wohnmobilAnhaengerBoot} € für Wohnmobil, Wohnwagen, Anhänger und Boot.</p>
       </div>
       <div class="karte preis-karte">
         <p class="preis-wer">Für Vermieter</p>
         <h2><span class="kostenlos">Kostenlos</span></h2>
         <ul class="haken">
-          <li>{texte.vermieterKosten}</li>
+          <li>Sie erhalten die volle vereinbarte Miete. Unsere Gebühren zahlt der Mieter.</li>
           <li>Sie legen den Preis selbst fest. Auf Wunsch sagen wir Ihnen, was in Ihrer Gegend üblich ist.</li>
           <li>Kein Konto, keine Grundgebühr, keine Laufzeit bei uns.</li>
         </ul>
+        <a class="btn btn-rahmen btn-gross" href={link('platzAnbieten')}>Platz anbieten</a>
       </div>
     </div>
   </section>
@@ -52,7 +54,7 @@ const beispielArt = 'wohnmobil-wohnwagen';
       <div class="wrap beispiel-raster">
         <div>
           <h2>Ein Beispiel</h2>
-          <p class="einleitung">Ein Stellplatz für den Wohnwagen kostet im Vorschlag <strong>{gesamtpreisText(beispielMiete)}</strong>. Mehr steht dort nicht, denn das ist der Preis, den Sie zahlen.</p>
+          <p class="einleitung">Ein Stellplatz für den Wohnwagen kostet im Vorschlag <strong>{gesamtpreisText(beispielMiete)}</strong>. Davon überweisen Sie {beispielMiete} € an den Vermieter und den Rest an uns, solange Sie den Platz mieten.</p>
           <p>Bevor Sie sich verbindlich entscheiden, zeigen wir Ihnen, wie sich der Preis zusammensetzt:</p>
         </div>
         <Preisaufschluesselung miete={beispielMiete} art={beispielArt} titel="Aufschlüsselung vor dem Abschluss" />
@@ -64,7 +66,7 @@ const beispielArt = 'wohnmobil-wohnwagen';
     <div class="wrap">
       <div class="kopfzeile">
         <h2>Was kostet ein Platz im Monat?</h2>
-        <p class="einleitung">Übliche Monatspreise nach Art und Fahrzeuglänge. Den genauen Preis sehen Sie bei jedem Vorschlag.</p>
+        <p class="einleitung">Geschätzte Monatsmieten nach Art und Fahrzeuglänge. Den genauen Preis sehen Sie bei jedem Vorschlag.</p>
       </div>
       <Richtwerte />
       <p class="mt"><a class="weiter" href={link('suchauftrag')}>Passenden Platz suchen lassen</a></p>
@@ -75,6 +77,19 @@ const beispielArt = 'wohnmobil-wohnwagen';
   .preis-raster { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
   .preis-karte { box-shadow: var(--schatten-karte); }
   .preis-karte .haken { margin: 0; }
+  .preis-karte .btn { margin-top: 1.5rem; }
+  .preis-raster { align-items: start; }
+  .preis-zeilen { margin: 1.25rem 0 0; }
+  .preis-zeilen > div { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; padding-block: 0.85rem; border-top: 1px solid var(--linie); }
+  .preis-zeilen dt { font-weight: 600; color: var(--ueberschrift); }
+  .preis-zeilen dd { margin: 0; text-align: right; font-weight: 640; color: var(--ueberschrift); }
+  .preis-zeilen :is(dt, dd) > :global(span) { display: block; font-weight: 400; font-size: 1rem; line-height: 1.45; color: var(--text-leise); }
+  @media (max-width: 40rem) {
+    .preis-zeilen > div { gap: 0.25rem 1rem; }
+    .preis-zeilen dt { display: contents; }
+    .preis-zeilen dt > :global(span) { grid-column: 1 / -1; order: 3; }
+  }
+  .klein { margin: 0.75rem 0 0; padding-top: 0.85rem; border-top: 1px solid var(--linie); font-size: 1rem; color: var(--text-leise); }
   .preis-wer { margin: 0 0 0.25rem; font-weight: 600; font-size: 0.95rem; }
   .beispiel-raster { display: grid; gap: 2rem; align-items: start; }
   @media (min-width: 56rem) { .beispiel-raster { grid-template-columns: 1fr 1fr; gap: 4rem; } }

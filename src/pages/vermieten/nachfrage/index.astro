@@ -6,27 +6,27 @@ import { site } from '../../../config/site';
 import { link } from '../../../config/seiten';
 
 const gefragt = [
-  { titel: 'Winterplätze für Wohnmobil und Wohnwagen', text: 'Ab dem Spätsommer suchen viele einen trockenen Platz für die Monate von Oktober bis März. Überdachte Plätze, Scheunen und Hallen sind besonders gefragt.' },
-  { titel: 'Garagen in der Stadt', text: 'In dicht bebauten Wohngebieten fehlen Garagen fast überall. Gesucht werden sie für Auto, Motorrad, Oldtimer oder als Lager.' },
-  { titel: 'Stellplätze für Anhänger und Boote', text: 'Viele suchen einen festen Platz für Anhänger, Bootstrailer oder Pferdeanhänger. Ein befestigter Platz in der Einfahrt oder auf dem Hof reicht oft schon.' },
-  { titel: 'Lagerräume', text: 'Für Möbel bei einem Umzug, Reifen, Gartengeräte oder Kisten: Ein trockener Keller oder Raum lässt sich gut vermieten.' },
+  { titel: 'Winterplätze für Wohnmobil und Wohnwagen', text: 'Wohnmobile und Wohnwagen stehen oft von Oktober bis März. Dafür eignen sich überdachte Plätze, Scheunen und Hallen besonders.' },
+  { titel: 'Garagen in der Stadt', text: 'In dicht bebauten Wohngebieten sind Garagen oft knapp. Genutzt werden sie für Auto, Motorrad oder Oldtimer.' },
+  { titel: 'Stellplätze für Anhänger und Boote', text: 'Anhänger, Bootstrailer und Pferdeanhänger brauchen einen festen Platz. Ein befestigter Platz in der Einfahrt oder auf dem Hof reicht oft schon.' },
+  { titel: 'Lagerräume', text: 'Für Möbel bei einem Umzug, Reifen, Gartengeräte oder Kisten: Ein trockener Keller oder Raum reicht dafür oft aus.' },
 ];
 ---
 <Ratgeber
   seite="nachfrage"
   eltern="vermieten"
   typ="WebPage"
-  titel={`Nachfrage nach Stellplätzen, Garagen und Lagerräumen ${site.regionIn}`}
-  beschreibung={`Welche Plätze ${site.regionIn} gesucht werden und was sie einbringen: Winterplätze für Wohnmobile, Garagen, Stellplätze für Anhänger und Lagerräume. Mit Richtpreisen für Vermieter.`}
-  einleitung={`Wo und wofür ${site.regionIn} gerade Platz gesucht wird, und was Ihr freier Platz einbringen kann.`}
+  titel={"Welche Plätze sich vermieten lassen"}
+  beschreibung={`Winterplatz, Garage, Anhänger-Stellplatz oder Lagerraum: Welche Flächen sich ${site.regionIn} zum Vermieten eignen, mit Richtwerten.`}
+  einleitung={"Welche Flächen sich eignen, wofür sie genutzt werden und was sie nach unserer Einschätzung einbringen können."}
   verwandt={['verdienstrechner', 'vermieten', 'sicherheit']}
   fuer="vermieter"
 >
-  <Fragment slot="h1">Ihr freier Platz wird gesucht</Fragment>
+  <Fragment slot="h1">Welche Plätze sich vermieten lassen</Fragment>
 
   <section class="abschnitt">
     <div class="wrap">
-      <div class="kopfzeile"><h2>Was besonders gefragt ist</h2></div>
+      <div class="kopfzeile"><h2>Wofür private Plätze genutzt werden</h2></div>
       <NachfrageHinweis />
       <ul class="raster">
         {gefragt.map((g) => <li class="karte"><h3>{g.titel}</h3><p class="gefragt-text">{g.text}</p></li>)}
@@ -38,7 +38,7 @@ const gefragt = [
     <div class="wrap">
       <div class="kopfzeile">
         <h2>Was Ihr Platz einbringen kann</h2>
-        <p class="einleitung">Übliche Monatsmieten nach Art und Größe. Den Preis legen Sie selbst fest, die Miete erhalten Sie in voller Höhe.</p>
+        <p class="einleitung">Geschätzte Monatsmieten nach Art und Größe. Den Preis legen Sie selbst fest, die Miete erhalten Sie in voller Höhe.</p>
       </div>
       <Richtwerte />
       <p class="mt"><a class="weiter" href={link('verdienstrechner')}>Ertrag für Ihren Platz ausrechnen</a></p>

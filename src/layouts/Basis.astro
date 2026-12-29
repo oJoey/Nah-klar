@@ -23,7 +23,7 @@ const vorschaubild = new URL('/bilder/vorschau.jpg', site.url).href;
 // Nur auf der echten Domain zählen, nicht in Vorschau-Deploys. Solange die Domain ein Platzhalter ist, ohne Einschränkung.
 const umamiDomain = site.url.includes('domain-eintragen') ? undefined : new URL(site.url).hostname;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const volltitel = Astro.url.pathname === '/' ? titel : `${titel} | ${site.name}`;
+const volltitel = Astro.url.pathname === '/' || titel.length > 45 ? titel : `${titel} | ${site.name}`;
 
 const organisation = {
   '@context': 'https://schema.org',
