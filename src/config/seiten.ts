@@ -35,7 +35,7 @@ export const seiten = {
   diebstahlschutz: { pfad: '/ratgeber/diebstahlschutz-abstellen/', live: true, titel: 'Diebstahlschutz beim Abstellen' },
   // Regionen (Ortsseiten und Stuttgart folgen später)
   regionBoeblingen: { pfad: '/region/landkreis-boeblingen/', live: true, titel: 'Landkreis Böblingen' },
-  nachfrage: { pfad: '/vermieten/nachfrage/', live: true, titel: 'Nachfrage in Ihrer Nähe' },
+  nachfrage: { pfad: '/vermieten/nachfrage/', live: true, titel: 'Welche Plätze sich eignen' },
 
   // Kategorieseiten Mieten (Inhalt: src/data/kategorien.ts, Seite: src/pages/mieten/[kategorie].astro)
   mietenWohnmobil: { pfad: '/mieten/wohnmobil-wohnwagen-stellplatz/', live: true, titel: 'Wohnmobil und Wohnwagen' },

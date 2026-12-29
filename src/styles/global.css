@@ -232,10 +232,12 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
 .chips-gross .chip { min-height: 4rem; }
 .chip .symbol { width: 1.6rem; height: 1.6rem; color: var(--anker); }
 .chip:has(input:checked) .symbol { color: var(--hintergrund); }
-fieldset > legend { font-size: 1.05rem; margin-bottom: 0.6rem; }
+fieldset > legend { padding: 0; font-size: 1.05rem; margin-bottom: 0.6rem; }
 .feld-fehler { margin: 0.4rem 0 0; font-size: 1rem; font-weight: 600; color: var(--fehler); }
 [aria-invalid='true']:is(input:not([type='radio']), select, textarea) { border-color: var(--fehler); }
 .chips:has([aria-invalid='true']) .chip { border-color: var(--fehler); }
+.wisch { display: none; margin: 0 0 0.5rem; font-size: 1rem; color: var(--text-leise); }
+@media (max-width: 48rem) { .wisch { display: block; } }
 .optional { color: var(--text); font-weight: 400; font-size: 1rem; }
 
 

@@ -31,7 +31,6 @@ const bilder: Partial<Record<SeitenSchluessel, [string, string]>> = {
 };
 const [bild, bildAlt] = bilder[k.seite] ?? [];
 // Andere Kategorien für die interne Verlinkung
-const andere = kategorien.filter((x) => x.seite !== k.seite && link(x.seite));
 ---
 <Ratgeber
   seite={k.seite}
@@ -65,7 +64,7 @@ const andere = kategorien.filter((x) => x.seite !== k.seite && link(x.seite));
     <div class="wrap">
       <div class="kopfzeile">
         <h2>Größen und Richtpreise</h2>
-        <p class="einleitung">Übliche Monatspreise nach Fahrzeuglänge bzw. Fläche. Es sind Richtwerte, den genauen Preis sehen Sie bei jedem Vorschlag.</p>
+        <p class="einleitung">Geschätzte Monatspreise nach Fahrzeuglänge bzw. Fläche. Den genauen Preis sehen Sie bei jedem Vorschlag.</p>
       </div>
       <Richtwerte {...k.richtwerte} />
       {link('passtWohnmobil') && k.seite !== 'mietenLager' && <p class="mt"><a class="weiter" href={link('passtWohnmobil')}>Prüfen, ob Ihr Fahrzeug durch Tor und Zufahrt passt</a></p>}
@@ -93,7 +92,7 @@ const andere = kategorien.filter((x) => x.seite !== k.seite && link(x.seite));
   <section class="abschnitt abschnitt-grau" id="suchauftrag">
     <div class="wrap kat-formular">
       <div>
-        <h2>Suchauftrag für {titel}</h2>
+        <h2>Jetzt Suchauftrag anlegen</h2>
         <p class="einleitung">Sagen Sie uns, was Sie suchen. Wir melden uns mit passenden Plätzen, mit Fotos, Ortsteil und festem Monatspreis.</p>
       </div>
       <SuchauftragFormular art={k.art} />
@@ -103,7 +102,6 @@ const andere = kategorien.filter((x) => x.seite !== k.seite && link(x.seite));
   <section class="abschnitt">
     <div class="wrap">
       <FaqBlock eintraege={k.faq} />
-      <p class="mt andere">Weitere Kategorien: {andere.map((x, i) => <>{i > 0 && ' · '}<a href={link(x.seite)}>{seiten[x.seite].titel}</a></>)}</p>
     </div>
   </section>
   <FormSkript />
@@ -117,5 +115,4 @@ const andere = kategorien.filter((x) => x.seite !== k.seite && link(x.seite));
   .kat-hinweis p { margin: 0; color: var(--text); }
   .tipps { gap: 1.25rem; }
   .tipp-liste { margin: 0; }
-  .andere { color: var(--text); }
 </style>

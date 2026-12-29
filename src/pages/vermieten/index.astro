@@ -33,7 +33,7 @@ const sorgen = [
   { titel: 'Schäden: Wer kommt dafür auf?', text: `Der Mustervertrag sieht eine Kaution von einer Monatsmiete vor, mindestens ${zahlung.kautionMinEuro} €, direkt an Sie. Bei Ein- und Auszug wird der Zustand mit Fotos festgehalten. Für größere Schäden reicht die Kaution nicht: Klären Sie vorher mit Ihrer Versicherung, was abgedeckt ist, und lassen Sie sich bei Fahrzeugen die Versicherung des Mieters zeigen. Wir selbst haften nicht für Schäden durch Mieter.${site.mieterPruefung ? ' Bei Fahrzeugen muss der Mieter eine gültige Kfz-Versicherung nachweisen.' : ''}` },
   { titel: 'Fremde auf dem Grundstück?', text: site.mieterPruefung
       ? 'Wir prüfen jeden Mieter vorab: Ausweis, bei Fahrzeugen auch Fahrzeugschein und Versicherung. Sie lernen den Mieter bei der Besichtigung kennen und entscheiden selbst, ob Sie vermieten.'
-      : 'Sie lernen jeden Interessenten bei der Besichtigung kennen und entscheiden selbst, ob Sie vermieten. Anfragen laufen gebündelt über uns, Ihre Telefonnummer steht nirgends öffentlich.' },
+      : 'Sie lernen jeden Interessenten bei der Besichtigung kennen und entscheiden selbst, ob Sie vermieten. Anfragen laufen gebündelt über uns, Ihre Kontaktdaten erhält nur, mit wem Sie eine Besichtigung vereinbaren.' },
   { titel: 'Steuer: Was muss ich beachten?', text: texte.steuer },
   { titel: 'Nachbarn: Gibt es Ärger?', text: 'Zufahrtszeiten und Regeln, etwa keine Reparaturen auf dem Hof, legen Sie im Vertrag fest. So wissen alle, woran sie sind.' },
 ];
@@ -60,7 +60,7 @@ const schritte = vermieterSchritte;
         <h1>Leerer Platz? Machen Sie Miete daraus.</h1>
         <p class="einleitung">Für Vermieter immer kostenlos. Sie bestimmen den Preis und erhalten die volle Miete.</p>
         <ul class="held-punkte">
-          <li><span class="held-icon"><Icon name="schild" /></span>Anfragen gebündelt über uns, Ihre Nummer bleibt privat</li>
+          <li><span class="held-icon"><Icon name="schild" /></span>Anfragen laufen über uns, Ihre Nummer wird nicht veröffentlicht</li>
           <li><span class="held-icon"><Icon name="vertrag" /></span>Mustervertrag und Kaution</li>
           <li><span class="held-icon"><Icon name="chat" /></span>Ein fester Ansprechpartner, auch nach dem Einzug</li>
         </ul>
@@ -98,8 +98,7 @@ const schritte = vermieterSchritte;
     <div class="wrap zwei">
       <div>
         <h2>Was bringt Ihr Platz im Jahr?</h2>
-        <p class="einleitung">Eine Garage am Ortsrand bringt weniger als eine in der Innenstadt. Den Preis legen am Ende Sie fest, wir sagen Ihnen vorher, was in Ihrer Gegend üblich ist.</p>
-        {link('verdienstrechner') && <a class="weiter" href={link('verdienstrechner')}>Genauer rechnen mit Größe und Ausstattung</a>}
+        <p class="einleitung">Eine Garage am Ortsrand bringt weniger als eine in der Innenstadt. Den Preis legen am Ende Sie fest, auf Wunsch nennen wir Ihnen vorher unsere Einschätzung.</p>
       </div>
       <Schnellrechner />
     </div>
@@ -129,7 +128,7 @@ const schritte = vermieterSchritte;
           <li>Die Fläche selbst, möglichst bei Tageslicht</li>
           <li>Tor, Tür oder Eingang</li>
         </ol>
-        <p>Daraus schreiben wir die Beschreibung für Mieter und bereiten den Mustervertrag vor. Sie prüfen beides und geben es frei.</p>
+        <p>Daraus schreiben wir die Beschreibung für Mieter. Sie prüfen sie und geben sie frei.</p>
       </div>
     </div>
   </section>

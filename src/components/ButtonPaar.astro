@@ -9,7 +9,7 @@ const { finden = true, mieterZuerst = false } = Astro.props;
     <>
       <div>
         <a class="btn btn-primaer btn-gross" href={link('suchauftrag')}>Platz suchen</a>
-        <p class="unter-hinweis">Suchauftrag kostenlos, in 1 Minute</p>
+        <p class="unter-hinweis">Suchauftrag kostenlos, in wenigen Minuten</p>
       </div>
       <div>
         <a class="btn btn-rahmen btn-gross" href={link('vermieten')}>Platz anbieten</a>
@@ -19,12 +19,12 @@ const { finden = true, mieterZuerst = false } = Astro.props;
     <>
       <div>
         <a class="btn btn-primaer btn-gross" href={link('platzAnbieten')}>Platz anbieten</a>
-        <p class="unter-hinweis">Unverbindlich, in 2 Minuten</p>
+        <p class="unter-hinweis">Unverbindlich, in wenigen Minuten</p>
       </div>
       {finden && (
         <div>
           <a class="btn btn-rahmen btn-gross" href={link('suchauftrag')}>Platz suchen</a>
-          <p class="unter-hinweis">Suchauftrag kostenlos, in 1 Minute</p>
+          <p class="unter-hinweis">Suchauftrag kostenlos, in wenigen Minuten</p>
         </div>
       )}
     </>

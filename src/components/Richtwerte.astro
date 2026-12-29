@@ -15,6 +15,7 @@ const lager = mitLager ? richtwerte.arten.find((a) => a.proQm) : undefined;
 const zelle = (w: number[] | null | undefined) => (w ? `${w[0]} bis ${w[1]} €` : 'selten');
 ---
 <p class="richtwert-label">{richtwertLabel}, pro Platz</p>
+{fahrzeug.length > 0 && klassen.length > 2 && <p class="wisch" aria-hidden="true">Tabelle seitlich wischen →</p>}
 {fahrzeug.length > 0 && (<div class="tabelle-huelle" tabindex="0" role="region" aria-label="Richtwerte nach Art und Größe, seitlich scrollbar">
   <table class="richtwert-tabelle">
     <caption class="sr-only">{richtwertLabel}, pro Platz, {richtwerte.region}</caption>

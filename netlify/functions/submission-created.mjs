@@ -27,12 +27,15 @@ const BESCHRIFTUNG = {
 // Freitext in der Mail kürzen und alles weglassen, was nach Link oder Adresse aussieht. Die Mail geht an eine frei
 // eingetragene Adresse, sonst ließen sich darüber fremde Links verschicken. maxlength im Formular schützt davor nicht.
 export const sicher = (wert, laenge = 60) => {
-  const s = String(wert).replace(/\s+/g, ' ').trim().slice(0, laenge);
-  return /:\/\/|www\.|@|[a-z0-9-]\.[a-z]{2,}/i.test(s) ? '' : s;
+  const s = String(wert).normalize('NFKC').replace(/[\s\p{C}]+/gu, ' ').replace(/[。．｡]/g, '.').trim()
+    .replace(/(?<![\p{L}\p{N}.-])(St|Dr|Str|a|b|i|am|ob|Nr|Prof)\.(?=\p{L})/giu, '$1. '); // „St.Georgen“ ist kein Link
+  return /\/\/|www\.|@|[\p{L}\p{N}-]\.\p{L}{2,}|\d+\.\d+\.\d+\.\d+/iu.test(s) ? '' : s.slice(0, laenge).trim();
 };
+// Namen: nur Buchstaben, höchstens drei Wörter. Sonst ließe sich in der Anrede beliebiger Text verschicken.
+const name = (wert) => { const s = sicher(wert, 40); return /^\p{L}[\p{L} .'’-]*$/u.test(s) && s.split(' ').length <= 3 ? s : ''; };
 // Auswahlfelder: nur bekannte Werte anzeigen. Freie Felder: gekürzt und ohne Links.
 const titelVon = (feld, wert) => (optionen[feld] ? optionen[feld].find((o) => o.wert === wert)?.titel || '' : sicher(wert));
-const anzeige = (feld, wert) => (Array.isArray(wert) ? wert : [wert]).map((w) => titelVon(feld, w)).filter(Boolean).join(', ');
+const anzeige = (feld, wert) => (Array.isArray(wert) ? wert : [wert]).map((w) => (/^(vor|nach)name$/.test(feld) ? name(w) : titelVon(feld, w))).filter(Boolean).join(', ');
 
 const FORMULARE = {
   suchauftrag: {
@@ -105,7 +108,7 @@ export const handler = async (event) => {
   const zeilen = vorlage.schritte.length
     ? Object.entries(BESCHRIFTUNG).filter(([k]) => wert(k) && String(wert(k)).length).map(([k, titel]) => [titel, anzeige(k, wert(k))]).filter(([, w]) => w)
     : [];
-  const vorname = sicher(daten.vorname || '', 40);
+  const vorname = name(daten.vorname || '');
   const anrede = vorname ? `Guten Tag ${vorname},` : 'Guten Tag,';
   const seite = (process.env.URL || '').replace(/\/$/, '');
   const loeschLink = vorlage.ohneLoeschLink || !seite ? '' : `${seite}/daten-loeschen/#email=${encodeURIComponent(empfaenger)}`;

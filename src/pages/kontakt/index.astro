@@ -46,7 +46,7 @@ const anliegen = [
           </select>
         </div>
         <div class="feld"><label for="ko-name">Name</label><input id="ko-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
-        <div class="feld"><label for="ko-email">E-Mail</label><input id="ko-email" name="email" type="email" autocomplete="email" required maxlength="100" /></div>
+        <div class="feld"><label for="ko-email">E-Mail</label><input id="ko-email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" autocomplete="email" required maxlength="100" /></div>
         <div class="feld"><label for="ko-text">Nachricht</label><textarea id="ko-text" name="nachricht" rows="5" required maxlength="3000"></textarea></div>
         <button class="btn btn-primaer btn-gross btn-voll" type="submit">Nachricht senden</button>
         <p class="datenschutz-hinweis">Wir nutzen Ihre Angaben nur, um Ihre Nachricht zu beantworten. Mehr in der <a href={link('datenschutz')}>Datenschutzerklärung</a>.</p>

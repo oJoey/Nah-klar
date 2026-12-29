@@ -44,13 +44,13 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
       </fieldset>
       <fieldset class="form-gruppe">
         <legend>Maximale Durchfahrtshöhe</legend>
-        <Chips name="durchfahrt_hoehe" optionen={o.durchfahrt_hoehe} />
+        <Chips name="durchfahrt_hoehe" optionen={o.durchfahrt_hoehe} vorwahl="offen" />
       </fieldset>
     </div>
     <div data-wenn="flaechen_art" data-werte="lagerraum">
       <div class="feld">
         <label for={`${id}-qm`}>Fläche in m²</label>
-        <input id={`${id}-qm`} name="flaeche_qm" type="number" inputmode="decimal" min="1" max="1000" step="1" value="10" data-pflicht />
+        <input id={`${id}-qm`} name="flaeche_qm" type="number" inputmode="decimal" min="1" max="1000" step="any" placeholder="z. B. 12" data-pflicht />
         <span class="feld-hilfe">Ungefähr reicht, z. B. 3 × 4 m = 12 m².</span>
       </div>
     </div>
@@ -82,8 +82,8 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
     </div>
     <div class="feld">
       <label for={`${id}-preis`}>Wunschpreis pro Monat in € <span class="optional">(optional)</span></label>
-      <input id={`${id}-preis`} name="wunschpreis" type="number" inputmode="numeric" min="0" max="5000" step="5" />
-      <span class="feld-hilfe">Unsicher? Lassen Sie das Feld leer, wir nennen Ihnen eine übliche Spanne.</span>
+      <input id={`${id}-preis`} name="wunschpreis" type="number" inputmode="numeric" min="0" max="5000" step="1" />
+      <span class="feld-hilfe">Unsicher? Lassen Sie das Feld leer, wir nennen Ihnen unsere Einschätzung.</span>
     </div>
     <div class="feld">
       <label for={`${id}-bemerkung`}>Was sollten wir noch wissen? <span class="optional">(optional)</span></label>
@@ -112,7 +112,7 @@ const mitMassen = o.flaechen_art.filter((a) => a.wert !== 'lagerraum').map((a) =
     </div>
     <div class="feld">
       <label for={`${id}-email`}>E-Mail</label>
-      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="100" />
+      <input id={`${id}-email`} name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" autocomplete="email" required maxlength="100" />
     </div>
     <div class="feld">
       <label for={`${id}-telefon`}>Telefon <span class="optional">(optional)</span></label>

@@ -30,18 +30,18 @@ const beispielArt = 'wohnmobil-wohnwagen';
         <p>Bei jedem Vorschlag sehen Sie den Gesamtpreis. Er enthält Miete und Servicegebühr.</p>
         <dl class="preis-zeilen">
           <div><dt>Suchauftrag</dt><dd>0 €</dd></div>
-          {texte.servicegebuehr && <div><dt>Servicegebühr<span>{texte.servicegebuehrZweck}, solange Sie den Platz mieten</span></dt><dd>{texte.prozent} der Miete</dd></div>}
+          {texte.servicegebuehr && <div><dt>Servicegebühr<span>{texte.servicegebuehrZweck}</span></dt><dd>{texte.prozent} der Miete</dd></div>}
           {site.vermittlungsgebuehr.aktiv && <div><dt>Abschlussgebühr<span set:html={abschlussLeiste('einmalig')} /></dt><dd>{site.vermittlungsgebuehr.garageAutoLager} oder {site.vermittlungsgebuehr.wohnmobilAnhaengerBoot} €</dd></div>}
           <div><dt>Kaution<span>an den Vermieter, laut Mustervertrag innerhalb von {zahlung.kautionRueckzahlungWochen} Wochen nach dem Auszug zurück, abzüglich belegter Schäden</span></dt><dd>1 Monatsmiete<span>mindestens {zahlung.kautionMinEuro} €</span></dd></div>
         </dl>
-        <p class="klein">Abschlussgebühr: {site.vermittlungsgebuehr.garageAutoLager} € für Garage, Auto und Lager, {site.vermittlungsgebuehr.wohnmobilAnhaengerBoot} € für Wohnmobil, Wohnwagen, Anhänger und Boot.</p>
+        <p class="klein">Abschlussgebühr: {site.vermittlungsgebuehr.garageAutoLager} € für Garage, Auto und Lager, {site.vermittlungsgebuehr.wohnmobilAnhaengerBoot} € für Wohnmobil, Wohnwagen, Anhänger und Boot. Sie fällt auch an, wenn Sie innerhalb von zwölf Monaten nach unserem Vorschlag direkt mit diesem Vermieter einen Mietvertrag schließen.</p>
       </div>
       <div class="karte preis-karte">
         <p class="preis-wer">Für Vermieter</p>
         <h2><span class="kostenlos">Kostenlos</span></h2>
         <ul class="haken">
           <li>Sie erhalten die volle vereinbarte Miete. Unsere Gebühren zahlt der Mieter.</li>
-          <li>Sie legen den Preis selbst fest. Auf Wunsch sagen wir Ihnen, was in Ihrer Gegend üblich ist.</li>
+          <li>Sie legen den Preis selbst fest. Auf Wunsch sagen wir Ihnen, welche Spanne wir für realistisch halten.</li>
           <li>Kein Konto, keine Grundgebühr, keine Laufzeit bei uns.</li>
         </ul>
         <a class="btn btn-rahmen btn-gross" href={link('platzAnbieten')}>Platz anbieten</a>

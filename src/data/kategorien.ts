@@ -6,7 +6,7 @@ import { wohnmobilSatz } from './nachfrage';
 // Gemeinsame FAQ für alle Kategorien
 const faqSuchauftrag = { frage: 'Was passiert, wenn gerade kein Platz frei ist?', antwort: 'Mit einem Suchauftrag müssen Sie nicht immer wieder nachsehen. Wir melden uns, sobald ein passender Platz in Ihrer Nähe frei wird. Der Suchauftrag ist kostenlos und unverbindlich.' };
 const faqBesichtigung = { frage: 'Kann ich den Platz vorher ansehen?', antwort: 'Ja. Mit dem Vorschlag erhalten Sie Fotos und den Ortsteil. Wenn der Platz passt, vereinbaren wir einen Besichtigungstermin, dann erfahren Sie auch die genaue Adresse.' };
-const faqVertrag = { frage: 'Wie lange bin ich gebunden?', antwort: 'Der Mustervertrag ist monatlich kündbar, mit einer Frist von einem Monat. Sie können ihn vor Ihrer Zusage in Ruhe lesen.' };
+const faqVertrag = { frage: 'Wie lange bin ich gebunden?', antwort: 'Der Mustervertrag ist von beiden Seiten monatlich kündbar, mit einer Frist von einem Monat. Brauchen Sie den Platz sicher für eine bestimmte Zeit, etwa über den Winter, vereinbaren Sie mit dem Vermieter eine feste Mietzeit.' };
 
 export type Tipp = { titel: string; punkte: string[] };
 export type Kategorie = {
@@ -128,7 +128,7 @@ export const kategorien: Kategorie[] = [
     beschreibung: 'Garage mieten bei Privatleuten in Baden-Württemberg: für Auto, Motorrad oder Oldtimer. Mit Richtwerten, Größen und Checkliste.',
     h1: ['', 'Garage', ' mieten, privat und in Ihrer Nähe'],
     einleitung: 'Garagen sind in vielen Wohngebieten knapp. Oft steht aber bei Nachbarn eine leer oder wird nur als Abstellraum genutzt. Sie sagen uns, wo und wofür, wir schlagen passende Garagen vor.',
-    plaetze: ['Einzelgarage: abschließbar, für ein Auto oder Motorrad', 'Doppelgarage, von der eine Hälfte frei ist', 'Garage für Motorrad, Fahrräder und Reifen'],
+    plaetze: ['Einzelgarage: abschließbar, für ein Auto oder Motorrad', 'Doppelgarage, von der eine Hälfte frei ist', 'Garage für Motorrad, nach Absprache auch für Fahrräder und Reifen'],
     zufahrt: ['Lässt sich die Garage gut anfahren, auch rückwärts?', 'Steht morgens ein anderes Auto vor dem Tor?', 'Gibt es eine Steigung, die bei Glätte schwierig wird?'],
     masse: ['Torbreite und Torhöhe messen und mit Ihrem Fahrzeug vergleichen', 'Innenbreite: Reicht der Platz, um die Türen zu öffnen und auszusteigen?', 'Länge bei Kombi, Van oder Anhängerkupplung bedenken'],
     zugang: ['Wie öffnet das Tor: Schlüssel, Handsender oder von Hand?', 'Kommen Sie jederzeit hinein, auch früh morgens?', 'Gibt es Licht, und dürfen Sie Strom nutzen?'],

@@ -36,7 +36,7 @@ const faq = [
 ];
 const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   ['Schutz vor Regen und Schnee', 'schutz'], ['Schutz vor Sonne', 'sonne'], ['Feuchtigkeit', 'feucht'], ['Zugang', 'zugang'], ['Für hohe Fahrzeuge', 'hoehe'],
-  ['Übliche Monatsmiete bis 7 m (Richtwert)', 'preis7'], ['Übliche Monatsmiete bis 9 m (Richtwert)', 'preis9'],
+  ['Geschätzte Monatsmiete bis 7 m', 'preis7'], ['Geschätzte Monatsmiete bis 9 m', 'preis9'],
 ];
 ---
 <Ratgeber
@@ -59,6 +59,7 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   <section class="abschnitt" id="vergleich">
     <div class="wrap">
       <h2 class="sr-only">Die Plätze im Vergleich</h2>
+      <p class="wisch" aria-hidden="true">Tabelle seitlich wischen →</p>
       <div class="tabelle-huelle" tabindex="0" role="region" aria-label="Winterplätze im Vergleich, seitlich scrollbar">
         <table class="vergleich-tabelle">
           <thead><tr><td></td>{plaetze.map((p) => <th scope="col">{p.titel}</th>)}</tr></thead>
@@ -67,7 +68,7 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
           </tbody>
         </table>
       </div>
-      <p class="unter-hinweis">Unsere Schätzung für den {richtwerte.region}, pro Platz und Monat. Die tatsächliche Miete hängt von Lage und Ausstattung ab. Mieten Sie über uns, kommen 10 % Servicegebühr hinzu.</p>
+      <p class="unter-hinweis">Unsere Schätzung für den {richtwerte.region}, pro Platz und Monat. Die tatsächliche Miete hängt von Lage und Ausstattung ab. Mieten Sie über uns, kommen 10 % Servicegebühr hinzu.</p>
     </div>
   </section>
 

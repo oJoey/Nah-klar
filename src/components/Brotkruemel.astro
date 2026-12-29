@@ -24,4 +24,11 @@ const schema = {
   .kruemel a { display: inline-block; padding-block: 0.6rem; color: var(--text); text-decoration: none; }
   .kruemel a:hover { color: var(--ueberschrift); text-decoration: underline; }
   .kruemel span { display: inline-block; padding-block: 0.6rem; color: var(--text); }
+  /* Handy: eine Zeile, der letzte Name wird bei Bedarf gekürzt (die Überschrift steht direkt darunter) */
+  @media (max-width: 30rem) {
+    .kruemel ol { flex-wrap: nowrap; }
+    .kruemel li { white-space: nowrap; }
+    .kruemel li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .kruemel li:last-child span { display: inline; line-height: 2.8; }
+  }
 </style>

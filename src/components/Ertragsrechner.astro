@@ -13,11 +13,11 @@ const anbieten = `${link('platzAnbieten') ?? '/platz-anbieten/'}${art ? `?flaech
     </div>
     <div class="feld">
       <label for="er-miete">Miete pro Platz und Monat (€)</label>
-      <input id="er-miete" type="number" inputmode="numeric" min="0" max="2000" step="5" value={start} data-miete />
+      <input id="er-miete" type="number" inputmode="numeric" min="0" max="2000" step="1" value={start} data-miete />
     </div>
   </div>
   <p class="ertrag-ergebnis" aria-live="polite"><span>Im Jahr</span> <strong data-ergebnis>{(start * 12).toLocaleString('de-DE')} €</strong></p>
-  <p class="unter-hinweis">Sie legen die Miete selbst fest und erhalten sie in voller Höhe. Wenn Sie wissen möchten, was in Ihrer Gegend üblich ist, fragen Sie uns.</p>
+  <p class="unter-hinweis">Sie legen die Miete selbst fest und erhalten sie in voller Höhe. Auf Wunsch nennen wir Ihnen unsere Einschätzung für Ihre Gegend.</p>
   <a class="btn btn-primaer btn-gross" href={anbieten} data-ziel-link>Platz anbieten</a>
 </div>
 <script>
@@ -31,14 +31,14 @@ const anbieten = `${link('platzAnbieten') ?? '/platz-anbieten/'}${art ? `?flaech
       const url = new URL(a.href);
       const n = zahl(anzahl, 50);
       url.searchParams.set('anzahl_plaetze', n > 3 ? 'mehr' : String(n || 1));
-      url.searchParams.set('wunschpreis', String(zahl(miete, 2000)));
+      url.searchParams.set('wunschpreis', String(Math.round(zahl(miete, 2000))));
       a.href = url.pathname + url.search; };
     anzahl.addEventListener('input', rechne); miete.addEventListener('input', rechne); rechne();
   });
 </script>
 <style>
   .ertrag { max-width: 40rem; }
-  .ertrag-felder { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .ertrag-felder { align-items: end; display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .ertrag-ergebnis { display: flex; align-items: baseline; gap: 0.75rem; margin: 0.5rem 0 0.25rem; padding: 1rem 1.25rem; background: var(--tertiaer); border-radius: var(--r); }
   .ertrag-ergebnis span { font-weight: 600; }
   .ertrag-ergebnis strong { font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -0.03em; color: var(--ueberschrift); }

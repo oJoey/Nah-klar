@@ -54,7 +54,7 @@ export const texte = {
     : 'Sie sehen bei jedem Vorschlag einen festen Monatspreis. Er steht im Mietvertrag, den Sie mit dem Vermieter schließen.',
   // Kurzform ohne Gebührendetails, z. B. für /mieten/ und /so-funktionierts/
   mieterPreisKurz: 'Bei jedem Vorschlag sehen Sie einen festen Monatspreis. Vor dem Abschluss zeigen wir Ihnen, wie er sich zusammensetzt.',
-  servicegebuehrZweck: 'für Vertragsvorlage, Abwicklung und Betreuung',
+  servicegebuehrZweck: 'jeden Monat, für Mustervertrag, Vorlagen und einen Ansprechpartner während der ganzen Mietzeit',
   // Hinweis unter der Aufschlüsselung: wohin welches Geld geht
   zahlungsweg: live
     ? 'Miete und Servicegebühr werden zusammen als ein Betrag per SEPA-Lastschrift eingezogen. Die Kaution zahlen Sie direkt an den Vermieter.'
@@ -100,7 +100,7 @@ const mitAktion = (waehrend: string, danach: string) => {
 export const abschlussLeiste = (anfang = 'einmalige Abschlussgebühr für Mieter') => mitAktion(`${anfang}, entfällt bei Mietverträgen bis ${tagMonat}`, `${anfang}, nur mit Mietvertrag`);
 /** Kostenhinweis vor dem Absenden des Suchauftrags. */
 export const abschlussHinweis = () => {
-  const satz = `Dazu kommt einmalig die Abschlussgebühr: ${v.garageAutoLager} € für Garage, Auto und Lager, ${v.wohnmobilAnhaengerBoot} € für Wohnmobil, Wohnwagen, Anhänger und Boot.`;
+  const satz = `Ebenfalls einmalig ist die Abschlussgebühr: ${v.garageAutoLager} € für Garage, Auto und Lager, ${v.wohnmobilAnhaengerBoot} € für Wohnmobil, Wohnwagen, Anhänger und Boot.`;
   return mitAktion(`${satz} Bei Mietverträgen bis ${tagMonat} entfällt sie.`, satz);
 };
 

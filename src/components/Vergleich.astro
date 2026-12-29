@@ -21,7 +21,7 @@ const { zeilen } = Astro.props;
   .vergleich { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
   .vergleich th, .vergleich td { text-align: left; vertical-align: top; padding: 1.1rem 1rem; border-bottom: 1px solid var(--linie); }
   .vergleich thead th { font-size: 1.1rem; font-weight: 600; color: var(--ueberschrift); border-bottom: 2px solid var(--ueberschrift); }
-  .vergleich tbody th { font-weight: 600; color: var(--ueberschrift); width: 28%; }
+  .vergleich tbody th { hyphens: auto; overflow-wrap: anywhere; font-weight: 600; color: var(--ueberschrift); width: 28%; }
   .vergleich td { color: var(--text); }
   .vergleich tbody td.wir { position: relative; padding-left: 3rem; }
   .vergleich .haken-zeichen { position: absolute; left: 1rem; top: 1.25rem; }
