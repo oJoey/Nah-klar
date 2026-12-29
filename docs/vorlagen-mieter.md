@@ -20,7 +20,7 @@ Solange `zahlungLive: false` ist, gehen Vorschläge und Bestätigungen von Hand 
 > Miete: 70 €
 > Servicegebühr (10 %): 7 €
 > Gesamt pro Monat: 77 €
-> Einmalige Abschlussgebühr: entfällt bis 31.01. (sonst 39 €)
+> Einmalige Abschlussgebühr: entfällt bei Vertrag bis 31.01.2027 (sonst 39 €)
 > Kaution an den Vermieter: 70 € (separat, direkt an den Vermieter)
 >
 > Die Miete zahlen Sie an den Vermieter, die Servicegebühr an uns. Die Kaution zahlen Sie direkt an den Vermieter. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.

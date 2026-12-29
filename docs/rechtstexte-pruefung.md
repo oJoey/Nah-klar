@@ -12,7 +12,7 @@ Die Seiten bleiben `noindex` und stehen nicht in der Sitemap, bis in `src/config
   - eine **Abschlussgebühr** von 19 € bzw. 39 €, nur wenn ein Mietvertrag zustande kommt (Startaktion: entfällt bis 31.01.2027),
   - eine monatliche **Servicegebühr** von 10 % der Miete für die Dauer des Mietverhältnisses (Betreuung, Zahlungserinnerung, Vorlagen, Nachvermittlung).
 - Miete und Kaution fließen direkt zwischen Mieter und Vermieter. Später geplant: Einzug der Miete über Stripe Connect (dann DAC7-Meldung, Empfangsvollmacht usw., siehe `docs/stripe-connect.md`).
-- Mustermietvertrag wird gestellt (noch nicht erstellt).
+- Mustermietvertrag wird gestellt (Entwurf: `docs/mustermietvertrag-entwurf.docx`).
 
 ## Wichtigste offene Fragen (nach Risiko sortiert)
 
@@ -37,6 +37,12 @@ Die Seiten bleiben `noindex` und stehen nicht in der Sitemap, bis in `src/config
 12. **Impressum vor dem ersten öffentlichen Aufruf.** `noindex` ersetzt keine Anbieterangaben (§ 5 DDG, Art. 13 DSGVO). Bis alles eingetragen ist, die Vorschau mit Passwort schützen.
 13. **KI-Bilder.** Impressum und Fußzeile kennzeichnen sie. Reicht das nach Art. 50 der KI-Verordnung?
 
+14. **Mustermietvertrag (Entwurf).** Bitte besonders prüfen:
+    - Kündigungsfrist ein Monat zum Monatsende: kürzer als § 580a Abs. 1 Nr. 3 BGB (dritter Werktag zum Ablauf des übernächsten Monats). Als vorformulierte Klausel für beide Seiten zulässig?
+    - Haftung: Ausschluss der verschuldensunabhängigen Haftung für anfängliche Mängel (§ 536a Abs. 1 BGB) und Begrenzung bei leichter Fahrlässigkeit (§ 309 Nr. 7 BGB).
+    - Kaution ohne Verzinsung, Ausschluss von § 545 BGB, feste Mietzeit ohne ordentliche Kündigung.
+    - Wer gilt als Verwender der Klauseln (Vermieter oder Plattform), und ist das Bereitstellen des Musters mit dem Rechtsdienstleistungsgesetz vereinbar?
+
 ## Vom Betreiber selbst zu erledigen
 
 - [ ] `betreiber` in `src/config/site.ts` ausfüllen (Name, ladungsfähige Anschrift; Wirtschafts-ID, sobald zugeteilt)
@@ -44,7 +50,7 @@ Die Seiten bleiben `noindex` und stehen nicht in der Sitemap, bis in `src/config
 - [ ] Gewerbe anmelden
 - [ ] Auftragsverarbeitungsverträge abschließen: Netlify, Umami, später Resend (jeweils im Konto)
 - [ ] Prüfen, ob Netlify auf der Liste des EU-US Data Privacy Framework steht (dataprivacyframework.gov), sonst Text anpassen
-- [ ] Mustermietvertrag erstellen und mitprüfen lassen
+- [ ] Mustermietvertrag (`docs/mustermietvertrag-entwurf.docx`) prüfen lassen
 - [ ] Nach der Prüfung: „Stand“-Datum in Datenschutz und AGB anpassen
 
 ## Bewusst weggelassen
