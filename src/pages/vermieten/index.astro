@@ -2,28 +2,22 @@
 import { vermieterSchritte } from '../../data/ablauf';
 import Basis from '../../layouts/Basis.astro';
 import Kacheln from '../../components/Kacheln.astro';
-import Ertragsrechner from '../../components/Ertragsrechner.astro';
-import Vorteile from '../../components/Vorteile.astro';
+import Schnellrechner from '../../components/Schnellrechner.astro';
 import Ablauf from '../../components/Ablauf.astro';
 import Vergleich from '../../components/Vergleich.astro';
 import FlaecheMelden from '../../components/FlaecheMelden.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import SmartLink from '../../components/SmartLink.astro';
-import Bildplatz from '../../components/Bildplatz.astro';
+import Foto from '../../components/Foto.astro';
 import FormSkript from '../../components/FormSkript.astro';
-import { site, whatsappLink, emailHref } from '../../config/site';
+import { site } from '../../config/site';
+import { kontaktHtml } from '../../lib/kontakt';
 import { link, seiten, istLive } from '../../config/seiten';
 import { zahlung } from '../../config/zahlung';
 import { flaechenArten } from '../../data/arten';
 import NachfrageHinweis from '../../components/NachfrageHinweis.astro';
 import { texte } from '../../lib/texte';
-import richtwerte from '../../data/richtwerte.json';
-
-// Beispiel im Hero: Werte aus richtwerte.json (Garage bis 5 m), damit Beispiel und Rechner zusammenpassen
-const beispielPreis = richtwerte.arten.find((a) => a.wert === 'garage')!.preise!['5']!;
-const jahr = (n: number) => (Math.round((n * 12) / 10) * 10).toLocaleString('de-DE');
-const beispiel = { titel: 'Garage in Sindelfingen', groesse: 'bis 5 m', von: jahr(beispielPreis[0]), bis: jahr(beispielPreis[1]) };
 
 const kacheln = flaechenArten.map((a) => ({
   titel: a.titel,
@@ -31,7 +25,6 @@ const kacheln = flaechenArten.map((a) => ({
   icon: a.icon,
   href: link(a.seite),
   bild: a.bild,
-  linkText: istLive(a.seite) ? 'Mehr erfahren' : 'Jetzt anbieten',
 }));
 
 const sorgen = [
@@ -61,26 +54,17 @@ const schritte = vermieterSchritte;
   beschreibung="Stellplatz, Garage, Einfahrt, Lagerraum oder Scheune vermieten, mit fairem Nebenverdienst. Für Vermieter immer kostenlos: jede Fläche von Hand geprüft, Mustervertrag, persönlicher Ansprechpartner."
   brotkruemel={[{ name: 'Vermieten', pfad: '/vermieten/' }]}
 >
-  <section class="held-formular abschnitt-grau">
-    <div class="held-muster" aria-hidden="true"></div>
+  <section class="held-formular">
     <div class="wrap held-raster">
       <div class="held-text">
-        <p class="kicker">Stellplatz, Garage oder Lagerraum vermieten</p>
-        <h1>Leerer Platz? Machen Sie <span class="markiert">Miete</span> daraus.</h1>
+        <h1>Leerer Platz? Machen Sie Miete daraus.</h1>
         <p class="einleitung">Für Vermieter immer kostenlos. Sie bestimmen den Preis und erhalten die volle Miete.</p>
         <ul class="held-punkte">
           <li><span class="held-icon"><Icon name="schild" /></span>Jede Fläche von Hand geprüft</li>
           <li><span class="held-icon"><Icon name="vertrag" /></span>Mustervertrag und Kaution</li>
-          <li><span class="held-icon"><Icon name="chat" /></span>Persönlicher Ansprechpartner per WhatsApp und E-Mail</li>
+          <li><span class="held-icon"><Icon name="chat" /></span>Ein fester Ansprechpartner, auch nach dem Einzug</li>
         </ul>
-        <a class="beispiel" href="#rechner">
-          <span class="beispiel-icon" aria-hidden="true"><Icon name="garage" /></span>
-          <span class="beispiel-text">
-            <span class="beispiel-label">Beispiel: {beispiel.titel}, {beispiel.groesse}</span>
-            <strong>ca. {beispiel.von} bis {beispiel.bis} € im Jahr</strong>
-            <span class="beispiel-link">Ertrag für Ihren Platz berechnen →</span>
-          </span>
-        </a>
+        <a class="weiter" href="#rechner">Ausrechnen, was der Platz im Jahr bringt</a>
       </div>
       <FlaecheMelden id="flaeche-melden" />
     </div>
@@ -93,17 +77,8 @@ const schritte = vermieterSchritte;
         <p class="einleitung">Eine Garage, ein freier Platz in der Einfahrt oder ein trockener Keller reichen schon. Gesucht werden Plätze für Autos, Anhänger, Wohnwagen und Lagergut.</p>
       </div>
       <NachfrageHinweis />
-      {link('nachfrage') && <p class="nachfrage-link"><a class="weiter" href={link('nachfrage')!}>Was gefragt ist und was es einbringt</a></p>}
       <Kacheln kacheln={kacheln} />
-    </div>
-  </section>
-
-  <section class="abschnitt abschnitt-grau">
-    <div class="wrap vorteile-raster">
-      <div>
-        <h2>Ihre Vorteile</h2>
-        <Vorteile nur="vermieter" />
-      </div>
+      {link('nachfrage') && <p class="mt"><a class="weiter" href={link('nachfrage')!}>Was gefragt ist und was es einbringt</a></p>}
     </div>
   </section>
 
@@ -119,54 +94,50 @@ const schritte = vermieterSchritte;
     </div>
   </section>
 
-  <section class="abschnitt abschnitt-grau">
-    <div class="wrap">
-      <div class="kopfzeile" id="rechner">
+  <section class="abschnitt abschnitt-grau" id="rechner">
+    <div class="wrap zwei">
+      <div>
         <h2>Was bringt Ihr Platz im Jahr?</h2>
-        <p class="einleitung">Anzahl der Plätze und Miete eintragen, das Ergebnis steht sofort da.{link('verdienstrechner') && <> Was für Ihren Platz üblich ist, zeigt der <a href={link('verdienstrechner')}>Verdienstrechner</a>.</>}</p>
+        <p class="einleitung">Eine Garage am Ortsrand bringt weniger als eine in der Innenstadt. Den Preis legen am Ende Sie fest, wir sagen Ihnen vorher, was in Ihrer Gegend üblich ist.</p>
+        {link('verdienstrechner') && <a class="weiter" href={link('verdienstrechner')}>Genauer rechnen mit Größe und Ausstattung</a>}
       </div>
-      <Ertragsrechner />
+      <Schnellrechner />
     </div>
   </section>
+
   <section class="abschnitt">
-    <div class="wrap">
-      <div class="kopfzeile">
+    <div class="wrap bedenken">
+      <div>
         <h2>Ihre Bedenken, unsere Antworten</h2>
-        <p class="einleitung">Was Vermieter am häufigsten fragen, und wie wir es lösen.</p>
+        <p class="einleitung">Geld, Schäden, Fremde auf dem Hof: Was vor dem Vermieten geklärt sein sollte.</p>
+        <SmartLink seite="sicherheit" class="weiter">Mehr zur Sicherheit</SmartLink>
       </div>
-      <div class="sorgen klapp-liste">
+      <div class="klapp-liste">
         {sorgen.map((s) => (
           <details class="klapp"><summary>{s.titel}</summary><div class="klapp-inhalt"><p>{s.text}</p></div></details>
         ))}
       </div>
-      <p class="zentriert mt"><SmartLink seite="sicherheit" class="weiter">Mehr zur Sicherheit</SmartLink></p>
     </div>
   </section>
   <section class="abschnitt abschnitt-grau">
-    <div class="wrap service">
-      <span class="symbol-flaeche"><Icon name="kamera" /></span>
+    <div class="wrap zwei">
+      <Foto name="ratgeber-diebstahlschutz" alt="Gepflasterte Einfahrt mit Carport neben einem Wohnhaus" seiten="4 / 3" />
       <div>
-        <h2>Rundum-Service: Sie schicken 3 Fotos, wir erledigen den Rest</h2>
-        <ol class="foto-liste">
+        <h2>Drei Fotos genügen</h2>
+        <ol class="foto-schritte">
           <li>Die Zufahrt von der Straße aus</li>
           <li>Die Fläche selbst, möglichst bei Tageslicht</li>
           <li>Tor, Tür oder Eingang</li>
         </ol>
-        <p>Daraus erstellen wir die Beschreibung für Mieter und bereiten den Mustervertrag vor. Sie prüfen alles und geben es frei.</p>
+        <p>Daraus schreiben wir die Beschreibung für Mieter und bereiten den Mustervertrag vor. Sie prüfen beides und geben es frei.</p>
       </div>
     </div>
   </section>
 
-
-
-
-
-
-
-  <section class="abschnitt abschnitt-dunkel">
+  <section class="abschnitt">
     <div class="wrap">
-      <div class="hoefe">
-        <Bildplatz name="vermieten-hof" ersatz="hof" alt="Blick durch eine Hofeinfahrt auf eine Scheune" />
+      <div class="zwei hoefe">
+        <Foto name="scheune-leer" alt="Leere Holzscheune mit offenem Tor" seiten="4 / 3" />
         <div>
           <h2>Sie haben einen Hof oder eine Scheune?</h2>
           <p>Auf größeren Flächen ist oft Platz für mehrere Autos, Anhänger, Wohnwagen oder Wohnmobile. Wir schlagen auch für mehrere Plätze auf einer Fläche passende Mieter vor und stimmen Zufahrt und Zeiten mit Ihnen ab.</p>
@@ -182,31 +153,22 @@ const schritte = vermieterSchritte;
     </div>
   </section>
 
-  <section class="abschnitt zentriert">
-    <div class="wrap">
-      <h2>Bereit? Bieten Sie Ihren Platz an.</h2>
-      <p class="einleitung">In zwei Minuten eingetragen. Fragen? Schreiben Sie uns per WhatsApp oder E-Mail.</p>
-      <p class="kontakt-zeile">
-        <a class="btn btn-primaer btn-gross" href="#flaeche-melden">Platz anbieten</a>
-        <a class="btn btn-rahmen btn-gross" href={whatsappLink} rel="noopener"><Icon name="chat" class="symbol-klein" /> WhatsApp</a>
-        <a class="btn btn-rahmen btn-gross" href={emailHref}><Icon name="mail" class="symbol-klein" /> E-Mail</a>
-      </p>
+  <section class="abschnitt abschnitt-dunkel">
+    <div class="wrap abschluss-zeile">
+      <div>
+        <h2>Bieten Sie Ihren Platz an</h2>
+        <p>In zwei Minuten eingetragen. Fragen vorab? Schreiben Sie uns <Fragment set:html={kontaktHtml} />.</p>
+      </div>
+      <a class="btn btn-primaer btn-gross" href="#flaeche-melden">Platz anbieten</a>
     </div>
   </section>
   <FormSkript />
 </Basis>
 <style>
   /* Hero-Stile (held-*) liegen in global.css, gemeinsam mit /mieten/ */
-  .formular-titel { font-size: 1.5rem; letter-spacing: -0.02em; }
-  .sorgen { max-width: 50rem; margin-inline: auto; }
-  .service { display: grid; gap: 1rem; max-width: 50rem; }
-  .service h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
-  .foto-liste { list-style: none; counter-reset: foto; padding: 0; display: grid; gap: 0.75rem; margin: 1.25rem 0; }
-  .foto-liste li { counter-increment: foto; display: flex; align-items: center; gap: 1rem; background: var(--hintergrund); box-shadow: var(--schatten); border-radius: var(--r); padding: 1rem 1.25rem; }
-  .foto-liste li::before { content: counter(foto); display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--anker); color: var(--hintergrund); font-weight: 700; }
-  .hoefe { display: grid; gap: 2rem; align-items: center; }
-  @media (min-width: 56rem) { .hoefe { grid-template-columns: 1fr 1fr; gap: 4rem; } }
-  .hoefe h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
-  .kontakt-zeile { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
-  .kontakt-zeile :global(.symbol-klein) { width: 1.3rem; height: 1.3rem; }
+  .foto-schritte { list-style: none; counter-reset: foto; padding: 0; margin: 1.25rem 0; }
+  .foto-schritte li { counter-increment: foto; display: flex; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--linie); font-weight: 560; color: var(--ueberschrift); }
+  .foto-schritte li::before { content: counter(foto); color: var(--anker); font-variant-numeric: tabular-nums; }
+  .bedenken { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 60rem) { .bedenken { grid-template-columns: 1fr 1.5fr; gap: 5rem; } }
 </style>

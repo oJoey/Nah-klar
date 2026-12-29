@@ -2,40 +2,56 @@
 import { site, whatsappLink, emailHref } from '../config/site';
 import Logo from './Logo.astro';
 import { seiten, istLive, type SeitenSchluessel } from '../config/seiten';
-const fussLinks: SeitenSchluessel[] = ['werkzeuge', 'soFunktionierts', 'sicherheit', 'preise', 'ueberUns', 'kontakt', 'impressum', 'datenschutz', 'agb'];
+const spalten: { titel: string; seiten: SeitenSchluessel[] }[] = [
+  { titel: 'Platz mieten', seiten: ['mietenWohnmobil', 'mietenAnhaenger', 'mietenAuto', 'mietenGarage', 'mietenLager', 'suchauftrag'] },
+  { titel: 'Platz vermieten', seiten: ['vermietenGarage', 'vermietenEinfahrt', 'vermietenKeller', 'vermietenScheune', 'verdienstrechner', 'platzAnbieten'] },
+  { titel: site.name, seiten: ['soFunktionierts', 'preise', 'sicherheit', 'regionen', 'ratgeber', 'ueberUns', 'kontakt'] },
+];
+const recht: SeitenSchluessel[] = ['impressum', 'datenschutz', 'agb'];
 ---
 <footer class="fuss">
   <div class="wrap">
     <div class="fuss-raster">
-      <div>
-        <p class="fuss-marke"><Logo hell /> {site.name}</p>
-        <p>Nachbarn helfen sich: Privatleute {site.regionIn} vermieten ungenutzten Platz gegen einen fairen Nebenverdienst. Für Vermieter immer kostenlos.</p>
-      </div>
-      <div>
-        <h2 class="fuss-titel">Kontakt</h2>
-        <p>{site.ansprechpartner}</p>
+      <div class="fuss-info">
+        <p class="fuss-marke"><Logo hell groesse={34} /> {site.name}</p>
+        <p>Stellplätze, Garagen und Lagerräume von Privatleuten {site.regionIn}. Für Vermieter immer kostenlos.</p>
         <ul class="fuss-liste">
-          <li><a href={whatsappLink} rel="noopener">WhatsApp: {site.whatsappAnzeige}</a></li>
-          <li><a href={emailHref}>E-Mail: {site.email}</a></li>
+          {whatsappLink && <li><a href={whatsappLink} rel="noopener">WhatsApp {site.whatsappAnzeige}</a></li>}
+          {emailHref && <li><a href={emailHref}>{site.email}</a></li>}
+          <li><a href={`${seiten.kontakt.pfad}#nachricht`}>Nachricht schreiben</a></li>
         </ul>
       </div>
-      <nav aria-label="Weitere Seiten">
-        <h2 class="fuss-titel">Informationen</h2>
-        <ul class="fuss-liste">
-          {fussLinks.filter(istLive).map((k) => <li><a href={seiten[k].pfad}>{seiten[k].titel}</a></li>)}
-        </ul>
-      </nav>
+      {spalten.map((s) => (
+        <nav aria-label={s.titel}>
+          <h2 class="fuss-titel">{s.titel}</h2>
+          <ul class="fuss-liste">
+            {s.seiten.filter(istLive).map((k) => <li><a href={seiten[k].pfad}>{seiten[k].titel}</a></li>)}
+          </ul>
+        </nav>
+      ))}
     </div>
-    <p class="fuss-zeile">© {new Date().getFullYear()} {site.name} · {site.bundesland} · <a href="/impressum/#bildnachweise">Bildnachweise</a></p>
+    <div class="fuss-zeile">
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <ul>
+        {recht.filter(istLive).map((k) => <li><a href={seiten[k].pfad}>{seiten[k].titel}</a></li>)}
+        <li><a href="/daten-loeschen/">Daten löschen</a></li>
+        <li><a href="/impressum/#bildnachweise">Bildnachweise</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 <style>
-  .fuss { background: var(--anker); color: var(--sekundaer); padding-top: 3.5rem; font-size: 1rem; }
-  .fuss a { color: var(--sekundaer); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .fuss { background: var(--anker); color: var(--auf-dunkel-leise); padding-top: clamp(3rem, 6vw, 4.5rem); font-size: 1rem; }
+  .fuss a { color: var(--auf-dunkel-leise); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.5rem; }
   .fuss a:hover { color: var(--hintergrund); text-decoration: underline; }
-  .fuss-raster { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-  .fuss-marke { display: flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--hintergrund); margin-bottom: 0.75rem; }
+  .fuss :global(:focus-visible) { outline-color: var(--gold); }
+  .fuss-raster { display: grid; gap: 2.5rem 2rem; grid-template-columns: 1fr 1fr; }
+  .fuss-info { grid-column: 1 / -1; max-width: 22rem; }
+  @media (min-width: 60rem) { .fuss-raster { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 3rem; } .fuss-info { grid-column: auto; } }
+  .fuss-marke { display: flex; align-items: center; gap: 0.6rem; font-weight: 640; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--hintergrund); }
   .fuss-titel { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--hintergrund); margin-bottom: 0.5rem; }
   .fuss-liste { list-style: none; padding: 0; margin: 0; }
-  .fuss-zeile { border-top: 1px solid rgb(255 255 255 / 0.14); padding-block: 1.25rem; margin: 2rem 0 0; }
+  .fuss-zeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; border-top: 1px solid rgb(255 255 255 / 0.16); padding-block: 1rem; margin-top: 3rem; font-size: 0.9375rem; }
+  .fuss-zeile p { margin: 0; }
+  .fuss-zeile ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
 </style>

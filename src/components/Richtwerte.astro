@@ -1,6 +1,7 @@
 ---
 // Richtwerte je Art und Größe aus src/data/richtwerte.json: übliche Monatsmiete in der Region als Spanne.
 // Für Mieter und Vermieter dieselbe Spanne, ohne Umrechnung.
+import { texte } from '../lib/texte';
 import richtwerte from '../data/richtwerte.json';
 // arten/klassen: nur diese Zeilen bzw. Spalten zeigen. lager: Zeile für Lagerraum (pro m²) anzeigen.
 interface Props { arten?: string[]; klassen?: string[]; lager?: boolean }
@@ -27,18 +28,15 @@ const zelle = (w: number[] | null | undefined) => (w ? `${w[0]} bis ${w[1]} €`
 </div>)}
 <p class="unter-hinweis">
   {lager && <>{lager.titel}: {lager.proQm![0]} bis {lager.proQm![1]} € pro m² und Monat, mindestens {lager.mindestens} €. </>}
-  {richtwertLabel}, erhoben für den {richtwerte.region}. Die tatsächliche Miete hängt von Lage, Zufahrt und Ausstattung ab.
+  Unsere Einschätzung für den {richtwerte.region}, Stand November 2026. Garagen und Pkw-Stellplätze haben wir mit aktuellen Inseraten verglichen, alle anderen Werte sind geschätzt. Lage, Zufahrt und Ausstattung verschieben den Preis nach oben oder unten.{texte.servicegebuehr && ` Für Mieter kommen ${texte.prozent} Servicegebühr hinzu, in unseren Vorschlägen ist sie schon eingerechnet.`}
 </p>
 <style>
-  .richtwert-label { margin: 0 0 0.6rem; font-weight: 700; color: var(--ueberschrift); }
+  .richtwert-label { margin: 0 0 0.6rem; font-weight: 600; color: var(--ueberschrift); }
   .tabelle-huelle { overflow-x: auto; }
   .richtwert-tabelle { width: 100%; min-width: min(40rem, 100%); border-collapse: collapse; font-size: 1rem; }
   .richtwert-tabelle th, .richtwert-tabelle td { text-align: left; vertical-align: top; padding: 0.85rem; border-bottom: 1px solid var(--linie); }
-  .richtwert-tabelle thead th { background: var(--anker); color: var(--hintergrund); font-weight: 800; }
+  .richtwert-tabelle thead th { color: var(--ueberschrift); border-bottom: 1.5px solid var(--ueberschrift); font-weight: 600; }
   .richtwert-tabelle thead th span { display: block; font-size: 0.85rem; font-weight: 500; opacity: 0.85; }
-  .richtwert-tabelle thead th:first-child { border-radius: var(--r) 0 0 0; }
-  .richtwert-tabelle thead th:last-child { border-radius: 0 var(--r) 0 0; }
   .richtwert-tabelle tbody th { color: var(--ueberschrift); }
   .richtwert-tabelle td { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .richtwert-tabelle tbody tr:nth-child(even) > * { background: var(--sekundaer); }
 </style>

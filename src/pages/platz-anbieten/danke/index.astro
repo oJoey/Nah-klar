@@ -1,7 +1,8 @@
 ---
 import Basis from '../../../layouts/Basis.astro';
 import Empfehlung from '../../../components/Empfehlung.astro';
-import { site, whatsappLink, emailHref } from '../../../config/site';
+import { site } from '../../../config/site';
+import { kontaktHtml } from '../../../lib/kontakt';
 import { link } from '../../../config/seiten';
 ---
 <Basis titel="Danke für Ihr Angebot" beschreibung="Ihre Flächenmeldung ist bei uns angekommen." noindex>
@@ -17,7 +18,7 @@ import { link } from '../../../config/seiten';
       </ol>
       <p>Ehrlich gesagt: Wie schnell wir einen Mieter finden, hängt von Art und Lage ab. Wir sagen Ihnen offen, wie die Nachfrage in Ihrer Gegend aussieht.</p>
       <p class="kostenlos">Für Vermieter immer kostenlos</p>
-      <p>Fragen? Schreiben Sie uns per <a href={whatsappLink} rel="noopener">WhatsApp</a> oder <a href={emailHref}>E-Mail</a>.</p>
+      <p>Fragen? Schreiben Sie uns <Fragment set:html={kontaktHtml} />.</p>
       <Empfehlung />
     </div>
   </section>

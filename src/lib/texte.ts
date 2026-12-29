@@ -1,6 +1,7 @@
 // Texte, die davon abhängen, ob die Zahlung über Stripe schon läuft (site.zahlungLive).
 import { site } from '../config/site';
 import { zahlung } from '../config/zahlung';
+import { kontaktText } from './kontakt';
 
 const live = site.zahlungLive;
 // Servicegebühr wird erhoben: über Stripe (live) oder im Übergang manuell. live hat Vorrang.
@@ -93,10 +94,9 @@ export function abschlussHtml(art?: string): string {
 export function ersetze(text: string): string {
   return text
     .replaceAll('{NAME}', site.name)
-    .replaceAll('{WHATSAPP}', site.whatsappAnzeige)
     .replaceAll('{REGION}', site.region)
     .replaceAll('{IN_REGION}', site.regionIn)
-    .replaceAll('{EMAIL}', site.email)
+    .replaceAll('{KONTAKT}', kontaktText)
     .replaceAll('{MIETER_PRUEFUNG}', site.mieterPruefung
       ? 'Vor der Besichtigung prüfen wir jeden Mieter: Ausweis, bei Fahrzeugen auch Fahrzeugschein und Nachweis der Kfz-Versicherung.'
       : 'Sie lernen jeden Interessenten bei der Besichtigung kennen und entscheiden selbst, ob Sie vermieten.')

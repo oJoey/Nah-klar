@@ -18,7 +18,6 @@ const kacheln = mietArten.map((a) => ({
   icon: a.icon,
   href: link(a.seite),
   bild: a.bild,
-  linkText: link(a.seite)?.startsWith('/suchauftrag/') ? 'Suchauftrag anlegen' : 'Mehr erfahren',
 }));
 
 const schritte = mieterSchritte;
@@ -28,12 +27,10 @@ const schritte = mieterSchritte;
   beschreibung="Abstellplatz, Garage, Auto-Stellplatz, Platz für Wohnwagen oder Lagerraum privat mieten in Baden-Württemberg. Der Suchauftrag ist kostenlos und unverbindlich: Wir suchen aktiv in Ihrer Nähe."
   brotkruemel={[{ name: 'Mieten', pfad: '/mieten/' }]}
 >
-  <section class="held-formular abschnitt-grau">
-    <div class="held-muster" aria-hidden="true"></div>
+  <section class="held-formular">
     <div class="wrap held-raster">
       <div class="held-text">
-        <p class="kicker">Stellplatz, Garage und Lagerraum mieten</p>
-        <h1>Sie sagen, was Sie suchen. Wir finden den <span class="markiert">Platz</span>.</h1>
+        <h1>Sie sagen, was Sie suchen. Wir finden den Platz.</h1>
         <p class="einleitung">Kein Durchklicken durch Inserate: Wir fragen gezielt bei Vermietern in Ihrer Nähe nach und melden uns mit passenden Vorschlägen.</p>
         <ul class="held-punkte">
           <li><span class="held-icon"><Icon name="check" /></span>Suchauftrag kostenlos</li>
@@ -53,37 +50,27 @@ const schritte = mieterSchritte;
     </div>
   </section>
 
-  <section class="abschnitt abschnitt-tertiaer">
-    <div class="wrap suchauftrag-hinweis">
-      <span class="symbol-flaeche" aria-hidden="true"><Icon name="mail" /></span>
-      <div>
-        <h2>Gerade kein passender Platz frei?</h2>
-        <p>Mit einem Suchauftrag müssen Sie nicht immer wieder nachsehen. Wir melden uns, sobald ein passender Platz in Ihrer Nähe frei wird. Der Suchauftrag ist kostenlos und unverbindlich, Sie können ihn jederzeit löschen.</p>
-        <a class="btn btn-primaer btn-gross" href={link('suchauftrag')}>Suchauftrag anlegen</a>
-      </div>
-    </div>
-  </section>
-
   <section class="abschnitt">
     <div class="wrap">
       <div class="kopfzeile">
         <h2>Worauf Sie achten sollten</h2>
         <p class="einleitung">Zufahrt, Maße und Zugang entscheiden, ob ein Platz wirklich passt. Das Wichtigste je Kategorie:</p>
       </div>
-      <ul class="raster kat-infos">
-        {kategorien.filter((k) => link(k.seite)).map((k) => (
-          <li class="karte">
-            <span class="symbol-flaeche" aria-hidden="true"><Icon name={k.icon} /></span>
-            <h3>{seiten[k.seite].titel}</h3>
-            <dl class="kat-dl">
-              <div><dt>Zufahrt</dt><dd>{k.zufahrt[0]}</dd></div>
-              <div><dt>Maße</dt><dd>{k.masse[0]}</dd></div>
-              <div><dt>Zugang</dt><dd>{k.zugang[0]}</dd></div>
-            </dl>
-            <a class="weiter" href={link(k.seite)}>Mehr zu {seiten[k.seite].titel}</a>
-          </li>
+      <div class="klapp-liste pruefliste">
+        {kategorien.filter((k) => link(k.seite)).map((k, i) => (
+          <details class="klapp" open={i === 0}>
+            <summary><span class="pl-titel"><Icon name={k.icon} />{seiten[k.seite].titel}</span></summary>
+            <div class="klapp-inhalt">
+              <dl>
+                <div><dt>Zufahrt</dt><dd>{k.zufahrt[0]}</dd></div>
+                <div><dt>Maße</dt><dd>{k.masse[0]}</dd></div>
+                <div><dt>Zugang</dt><dd>{k.zugang[0]}</dd></div>
+              </dl>
+              <a class="weiter" href={link(k.seite)}>Mehr zu {seiten[k.seite].titel}</a>
+            </div>
+          </details>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 
@@ -94,32 +81,30 @@ const schritte = mieterSchritte;
     </div>
   </section>
 
-
-
-  <section class="abschnitt abschnitt-grau">
+  <section class="abschnitt">
     <div class="wrap">
       <Faq seite="mieten" />
     </div>
   </section>
 
-  <section class="abschnitt zentriert">
-    <div class="wrap">
-      <h2>Sagen Sie uns, was Sie suchen.</h2>
-      <p class="einleitung">Wir melden uns mit passenden Plätzen in Ihrer Nähe.</p>
-      <p class="mt"><a class="btn btn-primaer btn-gross" href={link('suchauftrag')}>Suchauftrag anlegen</a></p>
-      <p class="unter-hinweis">Der Suchauftrag ist kostenlos und unverbindlich.</p>
+  <section class="abschnitt abschnitt-dunkel">
+    <div class="wrap abschluss-zeile">
+      <div>
+        <h2>Gerade kein passender Platz frei?</h2>
+        <p>Der Suchauftrag läuft weiter. Wir melden uns, sobald in Ihrer Nähe etwas Passendes dazukommt. Löschen können Sie ihn jederzeit.</p>
+      </div>
+      <a class="btn btn-primaer btn-gross" href={link('suchauftrag')}>Suchauftrag anlegen</a>
     </div>
   </section>
   <FormSkript />
 </Basis>
 <style>
-  .vermieter-zeile { margin-top: 1.5rem; font-size: 1rem; color: var(--text); }
-  @media (min-width: 40rem) { .kosten > div { grid-template-columns: 11rem 1fr; } }
-  .suchauftrag-hinweis { display: grid; gap: 1rem; max-width: 50rem; }
-  .suchauftrag-hinweis p { color: var(--text); }
-  .kat-infos { gap: 1.25rem; }
-  .kat-dl { margin: 0 0 1rem; }
-  .kat-dl > div { padding: 0.5rem 0; border-bottom: 1px solid var(--linie); }
-  .kat-dl dt { font-weight: 700; color: var(--ueberschrift); }
-  .kat-dl dd { margin: 0; color: var(--text); }
+  .vermieter-zeile { margin: 0; color: var(--text-leise); }
+  .pruefliste { max-width: 56rem; }
+  .pl-titel { display: inline-flex; align-items: center; gap: 0.75rem; }
+  .pl-titel :global(.symbol) { width: 1.5rem; height: 1.5rem; color: var(--anker); }
+  .pruefliste dl { display: grid; gap: 1rem 2rem; margin: 0 0 0.5rem; }
+  @media (min-width: 48rem) { .pruefliste dl { grid-template-columns: repeat(3, 1fr); } }
+  .pruefliste dt { font-weight: 600; color: var(--ueberschrift); }
+  .pruefliste dd { margin: 0; }
 </style>

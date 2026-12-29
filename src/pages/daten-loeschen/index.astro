@@ -4,7 +4,7 @@
 import Basis from '../../layouts/Basis.astro';
 import FormVersteckt from '../../components/FormVersteckt.astro';
 import FormSkript from '../../components/FormSkript.astro';
-import { site, emailHref } from '../../config/site';
+import { kontaktHtml } from '../../lib/kontakt';
 ---
 <Basis titel="Daten löschen" beschreibung="Suchauftrag oder angebotenen Platz löschen lassen." noindex>
   <section class="abschnitt abschnitt-grau">
@@ -19,7 +19,7 @@ import { site, emailHref } from '../../config/site';
         </div>
         <button class="btn btn-primaer btn-gross btn-voll" type="submit">Löschung beantragen</button>
       </form>
-      <p class="mt">Alternativ per E-Mail an <a href={emailHref}>{site.email}</a>.</p>
+      <p class="mt">Alternativ schreiben Sie uns <Fragment set:html={kontaktHtml} />.</p>
     </div>
   </section>
   <FormSkript />

@@ -1,5 +1,5 @@
 ---
-// Ablauf als Zeitstrahl: links die Schritte (verbunden durch die gestrichelte Route), rechts eine UI-Karte zum aktiven Schritt.
+// Ablauf als Zeitstrahl: links die Schritte, rechts eine UI-Karte zum aktiven Schritt.
 // Ohne JavaScript und mobil steht jede Karte direkt unter ihrem Schritt. Beispielwerte sind als „Beispiel“ gekennzeichnet.
 import { mieterSchritte, vermieterSchritte } from '../data/ablauf';
 import richtwerte from '../data/richtwerte.json';
@@ -20,8 +20,9 @@ const gruppen = [
 
   {gruppen.map((g, gi) => (
     <div class="ablauf" id={`ablauf-${g.id}`} role="tabpanel" aria-labelledby={`tab-${g.id}`} data-gruppe={g.id} hidden={gi > 0 ? true : undefined}>
+      <div class="schritte-huelle">
+      <span class="fortschritt" aria-hidden="true"></span>
       <ol class="schritte">
-        <span class="fortschritt" aria-hidden="true"></span>
         {g.schritte.map((s, i) => (
           <li class:list={['schritt', { aktiv: i === 0 }]} data-schritt={i}>
             <button type="button" class="schritt-kopf" aria-expanded={i === 0 ? 'true' : 'false'}>
@@ -82,7 +83,7 @@ const gruppen = [
                   <p class="mock-kopf"><strong>Interessent für Ihren Platz</strong><span class="beispiel-label">Beispiel</span></p>
                   <p class="mock-zeile">Wohnwagen, 6,8 m lang, ab Oktober</p>
                   <ul class="mock-liste">
-                    <li><span class="check" aria-hidden="true"></span>Angaben geprüft</li>
+                    <li><span class="check" aria-hidden="true"></span>Zeitraum passt</li>
                     <li><span class="check" aria-hidden="true"></span>Maße passen zu Ihrem Tor</li>
                     <li><span class="offen" aria-hidden="true"></span>Ihre Entscheidung</li>
                   </ul>
@@ -107,6 +108,7 @@ const gruppen = [
           </li>
         ))}
       </ol>
+      </div>
     </div>
   ))}
 </div>
@@ -119,7 +121,12 @@ const gruppen = [
     tabs.forEach((tab, i) => tab.addEventListener('click', () => {
       tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
       panels.forEach((p, j) => (p.hidden = i !== j));
+      tabs.forEach((t, j) => (t.tabIndex = i === j ? 0 : -1));
     }));
+    tabs.forEach((tab, i) => { tab.tabIndex = i ? -1 : 0; tab.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.click(); n.focus(); }
+    }); });
     const breit = window.matchMedia('(min-width: 56rem)');
     panels.forEach((panel) => {
       const schritte = [...panel.querySelectorAll<HTMLElement>('.schritt')];
@@ -164,20 +171,21 @@ const gruppen = [
 </script>
 
 <style>
-  .umschalter { display: inline-flex; gap: 0.25rem; padding: 0.25rem; margin-bottom: 2.5rem; border: 1px solid var(--linie); border-radius: var(--r-knopf); background: var(--hintergrund); }
+  .umschalter { display: inline-flex; gap: 0.25rem; padding: 0.25rem; margin: 1rem 0 2.5rem; border: 1px solid var(--linie); border-radius: var(--r-knopf); background: var(--hintergrund); }
   .umschalter button { min-height: 2.75rem; padding: 0.4rem 1.25rem; border: 0; border-radius: 8px; background: transparent; font: inherit; font-weight: 600; color: var(--text-leise); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
   .umschalter button[aria-selected='true'] { background: var(--anker); color: var(--hintergrund); }
   /* Ohne JavaScript: beide Abläufe untereinander */
   :global(html:not(.js)) .umschalter { display: none; }
   :global(html:not(.js)) .ablauf[hidden] { display: block; margin-top: 3rem; }
 
-  .schritte { list-style: none; margin: 0; padding: 0; position: relative; }
+  .schritte-huelle { position: relative; }
+  .schritte { list-style: none; margin: 0; padding: 0; }
   .schritt { position: relative; padding: 0 0 2.25rem 3.75rem; }
-  /* Route zwischen den Nummern */
-  .schritt:not(:last-child)::before { content: ''; position: absolute; left: 1.2rem; top: 2.6rem; bottom: 0.2rem; border-left: var(--route-strich) dashed var(--route-farbe); }
+  /* Linie zwischen den Nummern */
+  .schritt:not(:last-child)::before { content: ''; position: absolute; left: 1.2rem; top: 2.6rem; bottom: 0.2rem; border-left: 1.5px solid var(--linie); }
   .schritt-kopf { display: flex; align-items: center; gap: 1rem; margin-left: -3.75rem; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: inherit; cursor: pointer; }
-  .nr { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1.5px solid var(--linie); background: var(--flaeche); font-weight: 800; color: var(--text-leise); transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease; }
-  .schritt-titel { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.02em; color: var(--text-leise); transition: color 250ms ease; }
+  .nr { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1.5px solid var(--linie); background: var(--flaeche); font-weight: 640; color: var(--text-leise); transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease; }
+  .schritt-titel { font-size: 1.25rem; font-weight: 640; letter-spacing: -0.01em; color: var(--text-leise); transition: color 250ms ease; }
   .schritt-text { margin: 0.4rem 0 0; color: var(--text-leise); max-width: 30rem; }
   /* Fortschritt: durchgezogene Linie wächst entlang der Route bis zum aktiven Schritt */
   .fortschritt { position: absolute; left: calc(1.2rem - 1.5px); top: 1.25rem; width: 4px; height: var(--hoehe, 0); border-radius: 2px; background: var(--gold); transition: height 420ms var(--ease-out); z-index: 1; }
@@ -191,7 +199,7 @@ const gruppen = [
   /* Breite Bildschirme mit JavaScript: Karten rechts, nur die aktive sichtbar */
   @media (min-width: 56rem) {
     :global(.js) .ablauf { position: relative; min-height: 26rem; }
-    :global(.js) .schritte { width: 52%; }
+    :global(.js) .schritte-huelle { width: 52%; }
     :global(.js) .schritt-karte { position: absolute; top: var(--oben, 0); left: calc(100% + 4rem); width: min(24rem, 80%); margin: 0; opacity: 0; pointer-events: none; transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out); transform: translateY(18px) scale(0.98); }
     :global(.js) .aktiv .schritt-karte { opacity: 1; transform: none; }
     :global(.js) .schritt:not(.aktiv) .schritt-text { color: var(--text-leise); }
@@ -205,9 +213,9 @@ const gruppen = [
   .mt-s { margin-top: 0.35rem; }
   .mock-feld { display: grid; gap: 0.1rem; padding: 0.55rem 0.75rem; border: 1px solid var(--linie); border-radius: 8px; color: var(--ueberschrift); font-weight: 600; }
   .mock-feld span { font-size: 0.75rem; font-weight: 600; color: var(--text-leise); }
-  .mock-knopf { margin-top: 0.2rem; padding: 0.6rem; border-radius: var(--r-knopf); background: var(--sekundaer); color: var(--ueberschrift); font-weight: 700; text-align: center; }
+  .mock-knopf { margin-top: 0.2rem; padding: 0.6rem; border-radius: var(--r-knopf); background: var(--sekundaer); color: var(--ueberschrift); font-weight: 600; text-align: center; }
   .mock-zeile { margin: 0; color: var(--text-leise); }
-  .mock-preis { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ueberschrift); }
+  .mock-preis { margin: 0; font-size: 1.6rem; font-weight: 640; letter-spacing: -0.02em; color: var(--ueberschrift); }
   .mock-preis span { font-size: 0.95rem; font-weight: 500; color: var(--text-leise); }
   .mock-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
   .mock-liste li, .bestaetigt { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-weight: 600; color: var(--ueberschrift); }

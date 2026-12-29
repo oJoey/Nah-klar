@@ -1,11 +1,11 @@
 ---
 import Ratgeber from '../../layouts/Ratgeber.astro';
 import { site } from '../../config/site';
+import Vorstellung from '../../components/Vorstellung.astro';
 import { link } from '../../config/seiten';
 
-// TODO: Persönliche Vorstellung (Name, Foto, warum Sie das machen) ergänzen. Das schafft am meisten Vertrauen.
 const grundsaetze = [
-  { titel: 'Persönlich statt anonym', text: 'Hinter jedem Vorschlag steht ein Mensch, kein Algorithmus. Sie haben einen festen Ansprechpartner per WhatsApp und E-Mail.' },
+  { titel: 'Persönlich statt anonym', text: 'Hinter jedem Vorschlag steht ein Mensch, kein Algorithmus. Sie haben einen festen Ansprechpartner.' },
   { titel: 'Ehrlich über die Chancen', text: 'Wenn es in Ihrer Gegend gerade wenig Angebote gibt, sagen wir Ihnen das, statt Sie hinzuhalten.' },
   { titel: 'Kostenlos für Vermieter', text: 'Wer Platz zur Verfügung stellt, zahlt bei uns nichts und erhält die volle vereinbarte Miete.' },
   { titel: 'Regional', text: `Wir konzentrieren uns auf ${site.region}, von Mannheim bis zum Bodensee, und kennen die Gegebenheiten vor Ort.` },
@@ -17,11 +17,10 @@ const grundsaetze = [
   typ="AboutPage"
   titel={`Über uns: Wer hinter ${site.name} steht`}
   beschreibung={`${site.name} bringt Menschen mit freiem Platz und Menschen mit Platzbedarf ${site.regionIn} zusammen: persönlich, regional und kostenlos für Vermieter.`}
-  kicker="Über uns"
   einleitung="Nachbarn helfen sich: ungenutzter Platz gegen einen fairen Nebenverdienst."
   verwandt={['soFunktionierts', 'sicherheit', 'kontakt']}
 >
-  <Fragment slot="h1">Platz ist da. Er muss nur <span class="markiert">gefunden</span> werden.</Fragment>
+  <Fragment slot="h1">Platz ist da. Er muss nur gefunden werden.</Fragment>
 
   <section class="abschnitt">
     <div class="wrap inhalt">
@@ -33,6 +32,8 @@ const grundsaetze = [
       <p>Wie das genau abläuft, steht unter <a href={link('soFunktionierts')}>So funktioniert's</a>.</p>
     </div>
   </section>
+
+  <Vorstellung />
 
   <section class="abschnitt abschnitt-grau">
     <div class="wrap">

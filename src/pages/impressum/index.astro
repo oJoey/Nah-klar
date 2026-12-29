@@ -1,10 +1,11 @@
 ---
 import Basis from '../../layouts/Basis.astro';
 import { site, betreiber, whatsappLink, emailHref } from '../../config/site';
+import Anbieter from '../../components/Anbieter.astro';
+import { anbieterVollstaendig as fertig } from '../../lib/startklar';
 import { alleNachweise } from '../../lib/bilder';
 // ENTWURF zur anwaltlichen Prüfung. Angaben in src/config/site.ts (betreiber). Offene Punkte: docs/rechtstexte-pruefung.md
-// noindex bleibt, bis die Platzhalter ersetzt sind (wird automatisch entfernt, sobald kein „[“ mehr im Namen steht).
-const fertig = !betreiber.name.includes('[');
+// noindex bleibt, bis die Angaben vollständig sind (src/lib/startklar.ts).
 ---
 <Basis titel="Impressum" beschreibung={`Impressum von ${site.name}: Anbieter, Anschrift und Kontakt.`} brotkruemel={[{ name: 'Impressum', pfad: '/impressum/' }]} noindex={!fertig}>
   <section class="abschnitt">
@@ -12,10 +13,10 @@ const fertig = !betreiber.name.includes('[');
       <h1>Impressum</h1>
 
       <h2>Angaben gemäß § 5 DDG</h2>
-      <p>{betreiber.name}<br />{betreiber.zusatz}<br />{betreiber.strasse}<br />{betreiber.plzOrt}<br />Deutschland</p>
+      <Anbieter />
 
       <h2>Kontakt</h2>
-      <p>E-Mail: <a href={emailHref}>{site.email}</a><br />WhatsApp: <a href={whatsappLink} rel="noopener">{site.whatsappAnzeige}</a></p>
+      <p>{emailHref && <>E-Mail: <a href={emailHref}>{site.email}</a><br /></>}{whatsappLink && <>WhatsApp: <a href={whatsappLink} rel="noopener">{site.whatsappAnzeige}</a><br /></>}<a href="/kontakt/#nachricht">Kontaktformular</a></p>
 
       {(betreiber.ustId || betreiber.wirtschaftsId) && (
         <>
@@ -34,8 +35,12 @@ const fertig = !betreiber.name.includes('[');
         </>
       )}
 
-      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>{betreiber.name}, Anschrift wie oben</p>
+      {fertig && (
+        <>
+          <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+          <p>{betreiber.name}, Anschrift wie oben</p>
+        </>
+      )}
 
       <h2>Verbraucherstreitbeilegung</h2>
       <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
@@ -44,13 +49,13 @@ const fertig = !betreiber.name.includes('[');
       <p>{site.name} bringt Mieter und Vermieter von Stellplätzen, Garagen und Lagerflächen zusammen. Vertragspartner des Mietvertrags sind ausschließlich Mieter und Vermieter. Näheres regeln unsere <a href="/agb/">AGB</a>.</p>
 
       <h2 id="bildnachweise">Bildnachweise</h2>
-      <p>Ein Teil der Fotos ist eigenes Material, die übrigen stammen von Pexels, Unsplash und Wikimedia Commons. Sie wurden für diese Website verkleinert und zugeschnitten.</p>
+      <p>Ein Teil der Fotos ist eigenes Material, die übrigen stammen von Pexels und Wikimedia Commons. Sie wurden für diese Website verkleinert und zugeschnitten.</p>
       <ul>
         {alleNachweise.map(([, n]) => (
           <li><a href={n.quelle} rel="noopener">{n.titel}</a>, Foto: {n.fotograf}, Lizenz: <a href={n.lizenzUrl} rel="license noopener">{n.lizenz}</a></li>
         ))}
       </ul>
-      <p>Kartendaten im Hintergrund: © OpenStreetMap-Mitwirkende, <a href="https://www.openstreetmap.org/copyright" rel="noopener">ODbL</a>.</p>
+      <p>Kartengrundlage der Regionskarten: © <a href="https://www.bkg.bund.de" rel="noopener">GeoBasis-DE / BKG</a> 2026, Daten verändert, Lizenz: <a href="https://www.govdata.de/dl-de/by-2-0" rel="license noopener">dl-de/by-2-0</a>.</p>
     </div>
   </section>
 </Basis>

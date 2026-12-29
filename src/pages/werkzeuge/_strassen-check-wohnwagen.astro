@@ -16,12 +16,11 @@ const fragen = [
   seite="strassenCheck"
   titel="Wohnwagen an der Straße parken: Was ist erlaubt? (2-Wochen-Regel)"
   beschreibung="Darf Ihr Wohnwagen, Anhänger oder Wohnmobil an der Straße stehen? Der Straßen-Check prüft die 2-Wochen-Regel und das Nachtparkverbot im Wohngebiet nach § 12 StVO."
-  kicker="Werkzeug · Straßen-Check"
   einleitung="Ein paar kurze Fragen, eine klare Antwort: Darf Ihr Wohnwagen, Anhänger oder Wohnmobil auf der öffentlichen Straße stehen, und wie lange?"
   stand="2026-11-01"
   verwandt={['einwinterung', 'winterplatzVergleich', 'mieten']}
 >
-  <Fragment slot="h1">Darf mein Wohnwagen an der <span class="markiert">Straße</span> stehen?</Fragment>
+  <Fragment slot="h1">Darf mein Wohnwagen an der Straße stehen?</Fragment>
 
   <section class="abschnitt">
     <div class="wrap check-raster">
@@ -93,8 +92,8 @@ const fragen = [
   @media (min-width: 60rem) { .check-raster { grid-template-columns: 1.2fr 1fr; align-items: start; } .ergebnis { position: sticky; top: calc(var(--kopf-hoehe) + 1.5rem); } }
   .check [hidden] { display: none; }
   .ergebnis :global(.ergebnis-leer) { padding: 1.5rem; border: 1.5px dashed var(--linie); border-radius: var(--r-gross); margin: 0; }
-  .ergebnis :global(.antwort) { padding: 1.5rem; border-radius: var(--r-gross); border: 1.5px solid var(--ueberschrift); box-shadow: 6px 6px 0 var(--ueberschrift); background: var(--hintergrund); }
-  .ergebnis :global(.antwort-titel) { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ueberschrift); margin-bottom: 0.5rem; }
+  .ergebnis :global(.antwort) { padding: 1.5rem; border-radius: var(--r-gross); box-shadow: var(--schatten-karte); background: var(--hintergrund); }
+  .ergebnis :global(.antwort-titel) { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ueberschrift); margin-bottom: 0.5rem; }
   .ergebnis :global(.antwort-ja) { background: var(--sekundaer); }
   .ergebnis :global(.antwort-teils) { background: var(--tertiaer); }
   .ergebnis :global(.antwort-nein) { background: var(--hintergrund); }

@@ -2,7 +2,8 @@
 import Basis from '../../layouts/Basis.astro';
 import FlaecheMelden from '../../components/FlaecheMelden.astro';
 import FormSkript from '../../components/FormSkript.astro';
-import { site, whatsappLink, emailHref } from '../../config/site';
+import { site } from '../../config/site';
+import { kontaktHtml } from '../../lib/kontakt';
 ---
 <Basis
   titel="Platz anbieten: Garage, Stellplatz, Scheune oder Lagerraum vermieten"
@@ -12,7 +13,7 @@ import { site, whatsappLink, emailHref } from '../../config/site';
   <section class="abschnitt abschnitt-grau formular-seite">
     <div class="wrap schmal">
       <h1>Platz anbieten</h1>
-      <p class="einleitung">Wenige kurze Schritte. Wir prüfen Fotos und Angaben und melden uns persönlich, {site.antwortzeit}. Fragen? Schreiben Sie uns per <a href={whatsappLink} rel="noopener">WhatsApp</a> oder <a href={emailHref}>E-Mail</a>.</p>
+      <p class="einleitung">Wenige kurze Schritte. Wir prüfen Fotos und Angaben und melden uns persönlich, {site.antwortzeit}. Fragen? Schreiben Sie uns <Fragment set:html={kontaktHtml} />.</p>
       <FlaecheMelden />
     </div>
   </section>

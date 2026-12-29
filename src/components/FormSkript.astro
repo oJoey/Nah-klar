@@ -8,11 +8,9 @@
 ---
 <script>
   const params = new URLSearchParams(location.search);
-  let herkunft = '';
-  try {
-    const h = JSON.parse(sessionStorage.getItem('herkunft') ?? '{}');
-    herkunft = Object.entries(h).map(([k, v]) => `${k}=${v}`).join('; ');
-  } catch {}
+  // Herkunft (Flyer, Kampagne) steht in der Adresszeile, siehe Basis.astro
+  const HERKUNFT = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'quelle', 'ref'];
+  const herkunft = HERKUNFT.filter((k) => params.get(k)).map((k) => `${k}=${params.get(k)!.slice(0, 80)}`).join('; ');
 
   const MAX_GESAMT = 7.5 * 1024 * 1024;
 
@@ -36,7 +34,7 @@
 
     // Vorausfüllen
     for (const [k, v] of params) {
-      if (['form-name', 'bot-feld', 'quelle'].includes(k)) continue;
+      if (['form-name', 'bot-feld', ...HERKUNFT].includes(k)) continue;
       const werte = v.split(',').map((w) => w.slice(0, 60));
       form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(`[name="${k}"], [name="${k}[]"]`).forEach((feld) => {
         if (feld instanceof HTMLInputElement && (feld.type === 'radio' || feld.type === 'checkbox')) feld.checked = werte.includes(feld.value);
@@ -141,15 +139,15 @@
 </script>
 <style is:global>
   .fortschritt { display: flex; gap: 0.5rem; list-style: none; margin: 0 0 1.75rem; padding: 0; counter-reset: s; }
-  .fortschritt li { flex: 1; font-size: 0.875rem; font-weight: 700; color: var(--text); counter-increment: s; }
+  .fortschritt li { flex: 1; font-size: 0.875rem; font-weight: 600; color: var(--text); counter-increment: s; }
   .fortschritt li::before { content: ''; display: block; height: 5px; border-radius: 3px; background: var(--linie); margin-bottom: 0.45rem; }
   .fortschritt li[data-aktiv], .fortschritt li[data-fertig] { color: var(--ueberschrift); }
   .fortschritt li[data-aktiv]::before, .fortschritt li[data-fertig]::before { background: var(--anker); }
-  .form-schritt { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
+  .form-schritt { border: 0; padding: 0; margin: 0; min-width: 0; }
   .form-schritt[hidden], [data-wenn][hidden] { display: none; }
   .form-schritt > h3 { font-size: 1.35rem; margin-bottom: 1.25rem; outline: none; }
   .form-gruppe { margin-bottom: 1.5rem; }
-  .form-gruppe > legend, .form-gruppe > .gruppen-titel { display: block; font-weight: 700; margin-bottom: 0.6rem; }
+  .form-gruppe > legend, .form-gruppe > .gruppen-titel { display: block; font-weight: 600; margin-bottom: 0.6rem; }
   .form-knoepfe { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
   .form-knoepfe .btn { flex: 1; }
   .form-knoepfe [data-zurueck] { flex: 0 0 auto; }

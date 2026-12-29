@@ -1,0 +1,53 @@
+---
+// Hero-Foto mit eingezeichnetem freien Platz (Maße perspektivisch auf dem Kies) und einem Beispiel-Vorschlag.
+// Die Zeichnung ist an das Motiv kategorie-wohnmobil-wohnwagen.jpg (1024 × 1024) angepasst. Neues Foto = Koordinaten anpassen.
+import Foto from './Foto.astro';
+import { gesamtpreisText, texte } from '../lib/texte';
+const miete = 70;
+---
+<div class="hero-bild">
+  <div class="rahmen">
+    <Foto name="kategorie-wohnmobil-wohnwagen" alt="Wohnmobil auf dem Kieshof eines Bauernhauses, daneben ist noch ein Platz frei" seiten="1 / 1" breiten={[480, 720, 1024]} sizes="(min-width: 60rem) 48vw, 100vw" eager class="hero-foto" />
+    <svg viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="flaeche" d="M300 690 L479 682 L545 778 L300 801 Z" />
+      <path class="linie" d="M301 824 L548 801 M300 813 L302 835 M547 790 L549 812" />
+      <path class="linie" d="M278 691 L276 802 M268 691 L288 691 M266 802 L286 802" />
+      <text x="428" y="850" text-anchor="middle">3 m</text>
+      <text x="258" y="758" text-anchor="end">8 m</text>
+      <text class="frei" x="402" y="752" text-anchor="middle">frei</text>
+    </svg>
+  </div>
+  <div class="ui-karte vorschlag">
+    <p class="kopf"><strong>Stellplatz auf dem Hof</strong><span class="beispiel-label">Beispiel</span></p>
+    <p class="wo">Ortsteil von Herrenberg, 8 × 3 m, befestigt</p>
+    <p class="preis">{gesamtpreisText(miete)}</p>
+    <p class="wo">{texte.servicegebuehr && 'Servicegebühr enthalten, '}monatlich kündbar</p>
+  </div>
+</div>
+<style>
+  .hero-bild { position: relative; padding-bottom: 6.5rem; }
+  .rahmen { position: relative; border-radius: var(--r-karte); overflow: hidden; }
+  .rahmen :global(.foto) { border-radius: 0; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .flaeche { fill: rgb(255 138 76 / 0.28); stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
+  .linie { fill: none; stroke: #fff; stroke-width: 3.5; }
+  text { font: 600 30px var(--schrift); fill: #fff; }
+  .frei { font-size: 34px; }
+  .vorschlag { position: absolute; right: 1rem; bottom: 0; width: min(21rem, calc(100% - 2rem)); padding: 1.25rem; }
+  .kopf { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin: 0 0 0.25rem; }
+  .kopf strong { font-size: 1.0625rem; font-weight: 640; }
+  .wo { margin: 0; color: var(--text-leise); }
+  .preis { margin: 0.6rem 0 0.1rem; font-size: 1.5rem; font-weight: 640; letter-spacing: -0.02em; line-height: 1.2; color: var(--ueberschrift); }
+  @media (max-width: 40rem) {
+    .hero-bild { padding-bottom: 0; }
+    .rahmen svg text { font-size: 40px; }
+    .vorschlag { position: relative; right: auto; margin: -1.75rem 0 0 auto; }
+  }
+  /* Einmaliger Auftritt: erst das Foto, dann wird der Platz eingezeichnet */
+  @media (prefers-reduced-motion: no-preference) {
+    .flaeche, .frei, .linie, text { animation: einzeichnen 500ms var(--ease-out) 350ms both; }
+    .vorschlag { animation: hoch 500ms var(--ease-out) 600ms both; }
+  }
+  @keyframes einzeichnen { from { opacity: 0; } }
+  @keyframes hoch { from { opacity: 0; transform: translateY(12px); } }
+</style>

@@ -1,5 +1,5 @@
 {
-  "anhaenger": {
+  "kategorie-anhaenger-boot": {
     "fotograf": "Johann Jaritz",
     "lizenz": "CC BY-SA 4.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -12,40 +12,5 @@
     "lizenzUrl": "https://www.pexels.com/de-de/lizenz/",
     "quelle": "https://www.pexels.com/photo/24524484/",
     "titel": "Pexels-Foto 24524484"
-  },
-  "stellplatz": {
-    "fotograf": "strannik-sk",
-    "lizenz": "Pexels-Lizenz",
-    "lizenzUrl": "https://www.pexels.com/de-de/lizenz/",
-    "quelle": "https://www.pexels.com/photo/34602470/",
-    "titel": "Pexels-Foto 34602470"
-  },
-  "hof": {
-    "fotograf": "strannik-sk",
-    "lizenz": "Pexels-Lizenz",
-    "lizenzUrl": "https://www.pexels.com/de-de/lizenz/",
-    "quelle": "https://www.pexels.com/photo/36795874/",
-    "titel": "Pexels-Foto 36795874"
-  },
-  "garage-einfahrt": {
-    "fotograf": "strannik-sk",
-    "lizenz": "Pexels-Lizenz",
-    "lizenzUrl": "https://www.pexels.com/de-de/lizenz/",
-    "quelle": "https://www.pexels.com/photo/33117283/",
-    "titel": "Pexels-Foto 33117283"
-  },
-  "lager": {
-    "fotograf": "Tom Ru",
-    "lizenz": "Unsplash-Lizenz",
-    "lizenzUrl": "https://unsplash.com/de/lizenz",
-    "quelle": "https://unsplash.com/photos/faijtX7QWSE",
-    "titel": "Unsplash-Foto faijtX7QWSE"
-  },
-  "start-hero": {
-    "fotograf": "hellochemo",
-    "lizenz": "Pexels-Lizenz",
-    "lizenzUrl": "https://www.pexels.com/de-de/lizenz/",
-    "quelle": "https://www.pexels.com/photo/28960714/",
-    "titel": "Pexels-Foto 28960714 (gespiegelt)"
   }
 }

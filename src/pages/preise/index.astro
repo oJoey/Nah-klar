@@ -17,11 +17,10 @@ const beispielArt = 'wohnmobil-wohnwagen';
   typ="WebPage"
   titel="Preise: Was kostet ein Stellplatz, eine Garage oder ein Lagerraum?"
   beschreibung={`Für Vermieter kostenlos. Für Mieter ein fester Monatspreis, die Servicegebühr ist enthalten. Was Stellplatz, Garage und Lagerraum ${site.regionIn} üblicherweise kosten.`}
-  kicker="Preise"
   einleitung="Für Vermieter immer kostenlos. Für Mieter ein fester Monatspreis: Was Sie zahlen, steht vor dem Abschluss fest."
   verwandt={['soFunktionierts', 'verdienstrechner', 'winterplatzVergleich']}
 >
-  <Fragment slot="h1">Klare <span class="markiert">Preise</span>, keine Überraschungen</Fragment>
+  <Fragment slot="h1">Klare Preise, keine Überraschungen</Fragment>
 
   <section class="abschnitt">
     <div class="wrap preis-raster">
@@ -74,9 +73,9 @@ const beispielArt = 'wohnmobil-wohnwagen';
 </Ratgeber>
 <style>
   .preis-raster { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-  .preis-karte { border: 1.5px solid var(--ueberschrift); box-shadow: 4px 4px 0 var(--ueberschrift); }
+  .preis-karte { box-shadow: var(--schatten-karte); }
   .preis-karte .haken { margin: 0; }
-  .preis-wer { margin: 0 0 0.25rem; font-weight: 700; font-size: 0.95rem; }
+  .preis-wer { margin: 0 0 0.25rem; font-weight: 600; font-size: 0.95rem; }
   .beispiel-raster { display: grid; gap: 2rem; align-items: start; }
   @media (min-width: 56rem) { .beispiel-raster { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 </style>

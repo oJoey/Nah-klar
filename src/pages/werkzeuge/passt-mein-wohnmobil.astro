@@ -21,11 +21,12 @@ const faq = [
   typ="WebPage"
   titel="Passt mein Wohnmobil? Maße prüfen"
   beschreibung="Passt mein Wohnmobil durch Tor und Zufahrt? Länge, Breite und Höhe von Wohnmobil, Wohnwagen oder Anhänger mit dem Stellplatz vergleichen. Kostenlos."
-  kicker="Werkzeug"
   einleitung="Tragen Sie die Maße Ihres Fahrzeugs und des Platzes ein. Sie sehen sofort, wo es passt, wo es knapp wird und wo nicht."
+  bild="wohnmobil"
+  bildAlt="Wohnmobil in der Einfahrt eines Wohnhauses"
   verwandt={['mietenWohnmobil', 'mietenAnhaenger', 'mietenGarage', 'diebstahlschutz']}
 >
-  <Fragment slot="h1">Passt mein <span class="markiert">Wohnmobil</span>?</Fragment>
+  <Fragment slot="h1">Passt mein Wohnmobil?</Fragment>
 
   <section class="abschnitt">
     <div class="wrap">
@@ -97,9 +98,9 @@ const faq = [
   .passt { max-width: 46rem; }
   .passt-kopf { display: none; }
   .passt-zeile { border: 0; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0 1rem; }
-  .passt-zeile legend { font-weight: 800; font-size: 1.15rem; color: var(--ueberschrift); margin-bottom: 0.5rem; }
+  .passt-zeile legend { font-weight: 600; font-size: 1.15rem; color: var(--ueberschrift); margin-bottom: 0.5rem; }
   @media (min-width: 40rem) { .passt-zeile { grid-template-columns: 1fr 1fr; } }
-  .passt-ergebnis { grid-column: 1 / -1; margin: 0; padding: 0.7rem 1rem; border-radius: var(--r); font-weight: 700; background: var(--sekundaer); }
+  .passt-ergebnis { grid-column: 1 / -1; margin: 0; padding: 0.7rem 1rem; border-radius: var(--r); font-weight: 600; background: var(--sekundaer); }
   .passt-ergebnis[data-stand='ja'] { background: #dff3e4; color: #14532d; }
   .passt-ergebnis[data-stand='knapp'] { background: #fff4c2; color: #6b4e00; }
   .passt-ergebnis[data-stand='nein'] { background: #fde2e1; color: #7f1d1d; }

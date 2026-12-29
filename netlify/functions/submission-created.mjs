@@ -47,6 +47,13 @@ const FORMULARE = {
     ],
     schluss: 'Ihre Adresse wird nicht veröffentlicht. Interessenten erfahren nur den Ortsteil.',
   },
+  kontakt: {
+    betreff: 'Ihre Nachricht ist angekommen',
+    einleitung: 'vielen Dank für Ihre Nachricht. Wir antworten Ihnen persönlich.',
+    schritte: [],
+    schluss: 'Wenn Ihnen noch etwas einfällt, antworten Sie einfach auf diese E-Mail.',
+    ohneLoeschLink: true,
+  },
   loeschanfrage: {
     betreff: 'Ihre Löschanfrage ist angekommen',
     einleitung: 'wir haben Ihre Löschanfrage erhalten und löschen Ihre Angaben in den nächsten Tagen.',

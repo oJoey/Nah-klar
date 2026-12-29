@@ -44,8 +44,9 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   seite="winterplatzVergleich"
   titel="Winterplatz für Wohnmobil und Wohnwagen: Halle, Garage oder Carport?"
   beschreibung="Halle, Scheune, Garage, überdachter Stellplatz oder Freifläche: Welcher Winterplatz passt zu Ihrem Wohnmobil oder Wohnwagen? Vergleich mit Vor- und Nachteilen und Richtpreisen."
-  kicker="Ratgeber · Vergleich"
   einleitung="Halle, Garage, überdacht oder im Freien: Was schützt Ihr Fahrzeug wirklich, was kostet es, und worauf sollten Sie achten?"
+  bild="scheune-wohnwagen"
+  bildAlt="Zwei Wohnwagen in einer offenen Holzscheune"
   stand="2026-11-02"
   autor="Redaktion"
   lesezeit={4}
@@ -53,7 +54,7 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   kurz={kurz}
   verwandt={['einwinterung', 'diebstahlschutz', 'passtWohnmobil', 'mietenWohnmobil']}
 >
-  <Fragment slot="h1">Welcher <span class="markiert">Winterplatz</span> passt zu Ihrem Fahrzeug?</Fragment>
+  <Fragment slot="h1">Welcher Winterplatz passt zu Ihrem Fahrzeug?</Fragment>
 
   <section class="abschnitt" id="vergleich">
     <div class="wrap">
@@ -101,9 +102,9 @@ const zeilen: [string, keyof (typeof plaetze)[number]][] = [
   .tabelle-huelle { overflow-x: auto; margin-bottom: 0.75rem; }
   .vergleich-tabelle { width: 100%; min-width: 48rem; border-collapse: collapse; font-size: 1rem; }
   .vergleich-tabelle th, .vergleich-tabelle td { text-align: left; vertical-align: top; padding: 0.9rem 0.85rem; border-bottom: 1px solid var(--linie); }
-  .vergleich-tabelle thead th { background: var(--anker); color: var(--hintergrund); font-weight: 800; }
+  .vergleich-tabelle thead th { background: var(--anker); color: var(--hintergrund); font-weight: 600; }
   .vergleich-tabelle thead th:first-of-type { border-radius: var(--r) 0 0 0; }
   .vergleich-tabelle thead th:last-child { border-radius: 0 var(--r) 0 0; }
-  .vergleich-tabelle tbody th { font-weight: 700; color: var(--ueberschrift); width: 17%; }
+  .vergleich-tabelle tbody th { font-weight: 600; color: var(--ueberschrift); width: 17%; }
   .vergleich-tabelle tbody tr:nth-child(even) td { background: var(--sekundaer); }
 </style>

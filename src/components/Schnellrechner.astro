@@ -1,0 +1,58 @@
+---
+// Kurzer Ertragsüberblick für Vermieter: Fläche wählen, Spanne pro Jahr sehen. Werte aus src/data/richtwerte.json.
+import richtwerte from '../data/richtwerte.json';
+import { link } from '../config/seiten';
+const spanne = (art: string, klasse: string) => (richtwerte.arten.find((a) => a.wert === art)!.preise as Record<string, number[] | null>)[klasse]!;
+const qm = 15;
+const lager = richtwerte.arten.find((a) => a.proQm)!.proQm!;
+const eintraege = [
+  { wert: 'garage', titel: 'Garage', fuer: 'Garage bis 5 m', monat: spanne('garage', '5') },
+  { wert: 'stellplatz-frei', titel: 'Einfahrt', fuer: 'Stellplatz im Freien bis 5 m', monat: spanne('stellplatz-frei', '5') },
+  { wert: 'halle-scheune', titel: 'Scheune', fuer: 'Platz in Halle oder Scheune bis 7 m, pro Fahrzeug', monat: spanne('halle-scheune', '7') },
+  { wert: 'lagerraum', titel: 'Keller', fuer: `trockener Raum mit ${qm} m²`, monat: lager.map((p) => p * qm) },
+];
+const zahl = (n: number) => (Math.round((n * 12) / 10) * 10).toLocaleString('de-DE');
+const text = (e: (typeof eintraege)[number]) => ({ jahr: `${zahl(e.monat[0])} bis ${zahl(e.monat[1])} €`, monat: `${e.monat[0]} bis ${e.monat[1]} € im Monat, ${e.fuer}` });
+const erster = text(eintraege[0]);
+---
+<div class="schnell" data-schnell>
+  <fieldset>
+    <legend>Was haben Sie frei?</legend>
+    <div class="auswahl">
+      {eintraege.map((e, i) => <label class="chip"><input type="radio" name="schnell-art" value={e.wert} checked={i === 0} data-jahr={text(e).jahr} data-monat={text(e).monat} />{e.titel}</label>)}
+    </div>
+  </fieldset>
+  <div class="ergebnis" aria-live="polite">
+    <p class="wofuer">Möglich im Jahr</p>
+    <p class="jahr" data-ziel-jahr>{erster.jahr}</p>
+    <p class="monat" data-ziel-monat>{erster.monat}</p>
+  </div>
+  <a class="btn btn-primaer btn-gross btn-voll" href={`${link('platzAnbieten')}?flaechen_art=${eintraege[0].wert}`} data-ziel-link>Platz anbieten</a>
+  <p class="notiz">Richtwerte für den {richtwerte.region}, keine Zusage. <a href={link('verdienstrechner')}>Genauer rechnen</a></p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-schnell]').forEach((box) => {
+    const setze = () => {
+      const f = box.querySelector<HTMLInputElement>('input:checked')!;
+      box.querySelector('[data-ziel-jahr]')!.textContent = f.dataset.jahr!;
+      box.querySelector('[data-ziel-monat]')!.textContent = f.dataset.monat!;
+      const a = box.querySelector<HTMLAnchorElement>('[data-ziel-link]')!;
+      const url = new URL(a.href); url.searchParams.set('flaechen_art', f.value); a.href = url.pathname + url.search;
+    };
+    box.addEventListener('change', setze);
+    setze();
+  });
+</script>
+<style>
+  .schnell { background: var(--hintergrund); color: var(--text); border-radius: var(--r-karte); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: var(--schatten-karte-hoch); }
+  legend { font-weight: 600; color: var(--ueberschrift); }
+  .auswahl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+  .auswahl .chip { justify-content: center; padding-inline: 0.5rem; }
+  @media (max-width: 30rem) { .auswahl { grid-template-columns: 1fr 1fr; } }
+  .ergebnis { margin-bottom: 1.5rem; }
+  .ergebnis p { margin: 0; }
+  .wofuer { font-weight: 560; }
+  .ergebnis .jahr { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; font-weight: 640; letter-spacing: -0.03em; color: var(--ueberschrift); }
+  .monat { min-height: 3.1em; color: var(--text-leise); }
+  .notiz { margin: 1rem 0 0; font-size: 0.9375rem; color: var(--text-leise); }
+</style>

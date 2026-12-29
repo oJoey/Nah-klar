@@ -3,6 +3,10 @@
 // pflicht bei Radio: erstes Feld bekommt required (Browser prüft die ganze Gruppe).
 // pflichtWennSichtbar: required wird per Skript gesetzt, sobald die Gruppe sichtbar ist.
 // meldung: eigener Hinweis, wenn nichts gewählt ist. bedingt: einzelne Optionen nur bei bestimmter Auswahl zeigen.
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+// Symbole nur bei der großen Auswahl (Art des Platzes)
+const symbole: Record<string, IconName> = { 'auto-motorrad': 'auto', garage: 'garage', 'wohnmobil-wohnwagen': 'wohnmobil', 'anhaenger-boot': 'anhaenger', lagerraum: 'lager', 'stellplatz-frei': 'einfahrt', 'stellplatz-ueberdacht': 'carport', 'halle-scheune': 'hof' };
 type Option = { wert: string; titel: string };
 interface Props { name: string; optionen: Option[]; mehrfach?: boolean; pflicht?: boolean; pflichtWennSichtbar?: boolean; gross?: boolean; vorwahl?: string; meldung?: string; bedingt?: Record<string, { wenn: string; werte: string }> }
 const { name, optionen, mehrfach = false, pflicht = false, pflichtWennSichtbar = false, gross = false, vorwahl, meldung, bedingt = {} } = Astro.props;
@@ -19,7 +23,8 @@ const { name, optionen, mehrfach = false, pflicht = false, pflichtWennSichtbar =
         checked={vorwahl === o.wert}
         data-meldung={i === 0 ? meldung : undefined}
       />
-      {o.titel}
+      {gross && symbole[o.wert] && <Icon name={symbole[o.wert]} />}
+      <span>{o.titel}</span>
     </label>
   ))}
 </div>

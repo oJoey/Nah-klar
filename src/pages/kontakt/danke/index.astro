@@ -1,0 +1,14 @@
+---
+import Basis from '../../../layouts/Basis.astro';
+import { site } from '../../../config/site';
+import { link } from '../../../config/seiten';
+---
+<Basis titel="Nachricht erhalten" beschreibung="Ihre Nachricht ist angekommen." noindex>
+  <section class="abschnitt">
+    <div class="wrap schmal">
+      <h1>Ihre Nachricht ist angekommen.</h1>
+      <p class="einleitung">Danke. Wir antworten {site.antwortzeit} an die E-Mail-Adresse, die Sie angegeben haben.</p>
+      <p><a href={link('start')}>Zur Startseite</a></p>
+    </div>
+  </section>
+</Basis>

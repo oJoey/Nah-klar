@@ -2,15 +2,16 @@
 import { site } from '../config/site';
 import Logo from './Logo.astro';
 import { seiten, istLive, link, type SeitenSchluessel } from '../config/seiten';
-const navPunkte: SeitenSchluessel[] = ['start', 'mieten', 'vermieten', 'werkzeuge', 'regionen', 'hilfe'];
+const navPunkte: SeitenSchluessel[] = ['mieten', 'vermieten', 'soFunktionierts', 'preise', 'werkzeuge', 'hilfe'];
 const sichtbar = navPunkte.filter(istLive);
 const aktuell = Astro.url.pathname;
-const navTitel = (k: SeitenSchluessel) => (k === 'start' ? 'Start' : seiten[k].titel);
-const aktiv = (k: SeitenSchluessel) => (k === 'start' ? aktuell === '/' : aktuell.startsWith(seiten[k].pfad));
+const kurz: Partial<Record<SeitenSchluessel, string>> = { werkzeuge: 'Ratgeber', hilfe: 'Hilfe' };
+const navTitel = (k: SeitenSchluessel) => kurz[k] ?? seiten[k].titel;
+const aktiv = (k: SeitenSchluessel) => aktuell.startsWith(seiten[k].pfad) || (k === 'werkzeuge' && aktuell.startsWith('/ratgeber/')) || (k === 'hilfe' && aktuell.startsWith('/kontakt/'));
 ---
 <header class="kopf">
   <div class="wrap kopf-innen">
-    <a href="/" class="marke"><Logo /> <span>{site.name}</span></a>
+    <a href="/" class="marke"><Logo groesse={34} /> <span>{site.name}</span></a>
     <nav class="nav-gross" aria-label="Hauptnavigation">
       <ul>
         {sichtbar.map((k) => <li><a href={seiten[k].pfad} aria-current={aktiv(k) ? 'page' : undefined}>{navTitel(k)}</a></li>)}
@@ -25,41 +26,48 @@ const aktiv = (k: SeitenSchluessel) => (k === 'start' ? aktuell === '/' : aktuel
       </summary>
       <nav aria-label="Hauptnavigation mobil">
         <ul>
-          <li class="nav-klein-cta">
-            <a class="btn btn-dunkel btn-gross btn-voll" href={link('platzAnbieten')}>Platz anbieten</a>
-          </li>
           {sichtbar.map((k) => <li><a class="nav-link" href={seiten[k].pfad} aria-current={aktiv(k) ? 'page' : undefined}>{navTitel(k)}</a></li>)}
-          <li><a class="nav-link" href={link('suchauftrag')}>Platz finden</a></li>
+          <li class="nav-klein-cta"><a class="btn btn-primaer btn-gross btn-voll" href={link('suchauftrag')}>Platz finden</a></li>
+          <li><a class="btn btn-rahmen btn-gross btn-voll" href={link('platzAnbieten')}>Platz anbieten</a></li>
         </ul>
       </nav>
     </details>
   </div>
 </header>
+<script>
+  // Menü schließen: mit Escape, bei Klick daneben
+  const menue = document.querySelector<HTMLDetailsElement>('.nav-klein');
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menue?.open) { menue.open = false; menue.querySelector('summary')?.focus(); } });
+  document.addEventListener('click', (e) => { if (menue?.open && !menue.contains(e.target as Node)) menue.open = false; });
+</script>
 <style>
   /* Deckende Leiste ohne backdrop-filter: der Weichzeichner wurde bei jedem Scroll-Frame neu berechnet und hat geruckelt */
   .kopf {
     position: sticky; top: 0; z-index: 20;
-    background: var(--flaeche);
+    background: var(--flaeche); border-bottom: 1px solid var(--linie);
   }
   .kopf-innen { display: flex; align-items: center; gap: 0.5rem; min-height: var(--kopf-hoehe); padding-block: 0.5rem; }
-  .marke { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--schrift-titel); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.03em; color: var(--ueberschrift); text-decoration: none; margin-right: auto; padding-block: 0.5rem; white-space: nowrap; }
+  .marke { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--schrift-titel); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.03em; color: var(--ueberschrift); text-decoration: none; margin-right: auto; padding-block: 0.5rem; white-space: nowrap; }
   .marke :global(svg) { flex: none; }
-  /* Sehr schmale Handys: nur das Zeichen, Name bleibt für Screenreader lesbar */
-  @media (max-width: 24.5rem) {
-    .marke span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .kopf-cta .btn { padding-inline: 1rem; font-size: 1rem; }
+  /* Handy: Markenname bleibt sichtbar, Knopf kompakter. Unter 375 px steht der Knopf nur im Menü */
+  @media (max-width: 30rem) {
+    .marke { font-size: 1.125rem; gap: 0.45rem; }
+    .marke :global(svg) { width: 1.75rem; height: 1.75rem; }
+    .kopf-cta .btn { padding-inline: 0.75rem !important; font-size: 0.9375rem !important; }
   }
   .nav-gross { display: none; }
   .nav-gross ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
   .nav-gross a {
     display: flex; align-items: center; min-height: 3rem; padding-inline: 0.8rem; white-space: nowrap;
-    color: var(--text); text-decoration: none; font-size: 1.05rem; border-radius: var(--r-klein);
+    color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 500; border-radius: var(--r-klein);
     transition: background-color 150ms ease;
   }
   .nav-gross a:hover { background: var(--sekundaer); color: var(--ueberschrift); }
-  .nav-gross a[aria-current='page'] { font-weight: 600; background: var(--sekundaer); }
+  .nav-gross a[aria-current='page'] { color: var(--ueberschrift); background: var(--sekundaer); }
   .kopf-cta { display: flex; align-items: center; }
-  .kopf-cta .btn { min-height: 2.75rem; padding: 0.45rem 1.1rem; font-size: 1.05rem; white-space: nowrap; }
+  .kopf-cta .btn { min-height: 2.75rem; padding: 0.45rem 1.1rem; font-size: 1rem; white-space: nowrap; }
+
+  @media (max-width: 23.4rem) { .kopf-cta { display: none; } }
 
   .nav-klein > summary {
     list-style: none; display: grid; place-items: center; width: 3rem; height: 3rem;
@@ -74,14 +82,14 @@ const aktiv = (k: SeitenSchluessel) => (k === 'start' ? aktuell === '/' : aktuel
     border-bottom: 1px solid rgb(0 0 0 / 0.08); box-shadow: 0 24px 40px rgb(0 0 0 / 0.08);
   }
   .nav-klein ul { list-style: none; margin: 0; padding: 1rem var(--rand-seite) 1.5rem; }
-  .nav-klein-cta { padding-bottom: 1.25rem; margin-bottom: 0.5rem; text-align: center; }
+  .nav-klein-cta { padding-block: 1.5rem 0.75rem; }
   .nav-link {
     display: flex; align-items: center; min-height: 3.5rem; border-bottom: 1px solid var(--linie);
-    color: var(--text); text-decoration: none; font-family: var(--schrift-titel); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em;
+    color: var(--text); text-decoration: none; font-family: var(--schrift-titel); font-size: 1.25rem; font-weight: 560;
   }
   .nav-link[aria-current='page'] { color: var(--ueberschrift); }
 
-  @media (min-width: 75rem) {
+  @media (min-width: 66rem) {
     .nav-gross { display: block; margin-right: 0.75rem; }
     .nav-klein { display: none; }
   }
